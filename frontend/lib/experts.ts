@@ -104,7 +104,7 @@ export const ANNOUNCEMENTS: readonly Announcement[] = [
 
 export const SLOTS = ["Tomorrow, 10:00 am", "Tomorrow, 6:30 pm", "Saturday, 11:00 am", "Saturday, 4:00 pm", "Sunday, 10:30 am"] as const;
 
-export const DISCLAIMER = "Experts explain information. FINN and its experts do not give buy/sell recommendations unless SEBI-registered.";
+export const DISCLAIMER = "Experts explain information. Stockwise does not give investment advice. Views on a portfolio come only from SEBI-registered advisers.";
 
 export function initials(name: string): string {
   return name

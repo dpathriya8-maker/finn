@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ResearchScreen } from "@/components/research/ResearchScreen";
 
-export const metadata: Metadata = { title: "Research · FINN" };
+export const metadata: Metadata = { title: "Research · Stockwise" };
 
 export default function ResearchPage() {
   return (

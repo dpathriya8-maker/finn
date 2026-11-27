@@ -1,4 +1,4 @@
-# FINN — Financial Investment Agent (ENAM AI Engineer Build Challenge)
+# Stockwise — Financial Investment Agent (ENAM AI Engineer Build Challenge)
 
 Owner: DP (GitHub: dpathriya8-maker). Deadline: 15 Nov 2026, submit by ~21:00 IST.
 You are the coding agent. A separate planning chat writes your step prompts. Do ONE step per prompt.
@@ -8,7 +8,7 @@ You are the coding agent. A separate planning chat writes your step prompts. Do 
 If anything is stuck > 20 min: STOP, explain, propose a fallback. Never fake data silently — label any sample/cached data in the UI.
 
 ## 1. What we are building (from the brief)
-Mobile-first web app with two modes:
+What it is: **Stockwise** (called FINN until 28 Nov 2026; folder, package and storage names keep the old one), a mobile-first web app with two modes:
 - **PUSH** — (a) windowed digest of all portfolio announcements (default last 24h, user picks window), prioritised, routine filings collapsed; (b) triggered alerts: material announcement types the user cares about + unusual EOD moves (volume > N× 20-day avg, |price move| > X%). Thresholds user-configurable.
   - Management change card → short bio of incoming person (web search enrichment allowed).
   - Quarterly results card → Revenue, EBITDA, PBT, PAT: QoQ and YoY, from the actual results filing.

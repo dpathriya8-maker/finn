@@ -32,7 +32,7 @@ def define(scenario) -> None:
             ("no feed until something is followed", f"!{FEED}"),
             (
                 "the honest note names the number of companies",
-                "/FINN follows filings from the 22 companies it tracks\\. Any NSE company is next\\./.test(document.querySelector('[data-testid=follow-note]').textContent)",
+                "/Stockwise follows filings from the 22 companies it tracks\\. Any NSE company is next\\./.test(document.querySelector('[data-testid=follow-note]').textContent)",
             ),
             ("no Preview badge on following", "![...document.querySelectorAll('#panel-interested span')].some(e => e.textContent.trim() === 'Preview')"),
             ("the word news is never used", "!/\\bnews\\b/i.test(document.getElementById('panel-interested').textContent)"),
@@ -123,7 +123,7 @@ def define(scenario) -> None:
                 "a person's full name can be followed even if not listed",
                 f"(() => {{ window.__setVal({BOX}, 'Ravi Kumar'); return new Promise(r => setTimeout(() => {{ const b = window.__byText('[data-testid=suggestions] button', 'Ravi Kumar'); if (!b) return r(false); b.click(); setTimeout(() => r(JSON.parse(localStorage.getItem('finn.follow.v1')).people.includes('Ravi Kumar')), 300); }}, 350)); }})()",
             ),
-            ("something FINN does not track says so, honestly", type_and("zzzz", "document.querySelector('[data-testid=suggestions]').textContent.includes('Any NSE company is next')")),
+            ("something Stockwise does not track says so, honestly", type_and("zzzz", "document.querySelector('[data-testid=suggestions]').textContent.includes('Any NSE company is next')")),
             (
                 "tapping the x stops following",
                 "(() => { document.querySelector('button[aria-label=\"Stop following Kaynes Technology India\"]').click(); return new Promise(r => setTimeout(() => r(!JSON.parse(localStorage.getItem('finn.follow.v1')).companies.includes('KAYNES')), 300)); })()",

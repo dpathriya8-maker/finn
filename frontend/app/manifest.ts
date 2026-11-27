@@ -3,8 +3,8 @@ import { BAR_COLOUR } from "@/lib/themeBoot";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FINN",
-    short_name: "FINN",
+    name: "Stockwise",
+    short_name: "Stockwise",
     description: "A calm morning brief for your portfolio, and research grounded in company filings.",
     start_url: "/",
     scope: "/",

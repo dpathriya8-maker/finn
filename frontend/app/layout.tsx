@@ -11,15 +11,15 @@ import { BAR_COLOUR, THEME_SCRIPT } from "@/lib/themeBoot";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FINN",
+  title: "Stockwise",
   description:
     "A calm morning brief of what changed in your portfolio, and research grounded only in company filings.",
-  applicationName: "FINN",
+  applicationName: "Stockwise",
   icons: {
     icon: "/icons/icon-192.png",
     apple: "/icons/apple-touch-icon.png",
   },
-  appleWebApp: { capable: true, title: "FINN", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Stockwise", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 
@@ -54,9 +54,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <header className="px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
             {/* Fixed row height: the pill grows from 32px to 44px when it becomes a Retry button. */}
             <div className="flex min-h-11 items-center justify-between gap-3">
-              <p className="flex items-center gap-2.5 text-xl font-bold tracking-[0.18em]">
+              <p className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
                 <FinnMark />
-                FINN
+                Stockwise
               </p>
               <StatusPill />
             </div>

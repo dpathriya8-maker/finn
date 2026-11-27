@@ -106,7 +106,7 @@ export function AlertsScreen() {
 
       <CaughtUp generatedAt={brief.generated_at} className="mt-10" />
       <p className="mx-auto mt-4 max-w-xs text-center text-xs leading-5 text-ink-faint">
-        FINN checks when you open it. Push notifications to your phone are not part of this version.
+        Stockwise checks when you open it. Push notifications to your phone are not part of this version.
       </p>
     </PricesProvider>
   );

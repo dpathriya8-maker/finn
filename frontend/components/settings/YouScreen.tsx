@@ -241,7 +241,7 @@ function HoldingRow({
           ) : saved?.buyPrice !== undefined ? (
             "No price yet for this company, so no profit or loss."
           ) : (
-            "Add a purchase price to see profit or loss. Without it, FINN shows only today's move."
+            "Add a purchase price to see profit or loss. Without it, Stockwise shows only today's move."
           )}
         </p>
       )}
@@ -277,7 +277,7 @@ function Watching() {
 
 const PRINCIPLES = [
   { lead: "Bad news first.", text: "Risks and misses rank above good news, and every card says why it ranked where it did." },
-  { lead: "Every claim has a source.", text: "Numbers and quotes link back to the filing and the page. If the documents do not say it, FINN says so." },
+  { lead: "Every claim has a source.", text: "Numbers and quotes link back to the filing and the page. If the documents do not say it, Stockwise says so." },
   { lead: "No gamification.", text: "No streaks, scores or badges. The Brief ends, and tells you when you are all caught up." },
 ];
 
@@ -332,7 +332,7 @@ export function YouScreen() {
         id="muted"
         title="My portfolio"
         count={`${companies.length} companies${muted.size > 0 ? ` · ${muted.size} muted` : ""}`}
-        hint="The companies FINN watches for you. Switch one off to leave it out of the Brief and of Alerts."
+        hint="The companies Stockwise watches for you. Switch one off to leave it out of the Brief and of Alerts."
       >
         <h3 className="mt-4 text-sm font-semibold">Show in my brief</h3>
         <Card>
@@ -355,7 +355,7 @@ export function YouScreen() {
         id="investments"
         title="My investments"
         count={total > 0 ? `Total invested ${formatInr(total)}` : undefined}
-        hint="Optional. What you put into each company and, if you know it, the average price you paid. Kept on this phone only. With a purchase price FINN shows profit and loss; without one, only today's move. For understanding only, not advice."
+        hint="Optional. What you put into each company and, if you know it, the average price you paid. Kept on this phone only. With a purchase price Stockwise shows profit and loss; without one, only today's move. For understanding only, not advice."
       >
         <div className="mt-3 card p-3">
           {sampleOn && (
@@ -515,7 +515,7 @@ export function YouScreen() {
         </div>
       </Section>
 
-      <Section id="why" title="Why FINN" hint="Five things it does.">
+      <Section id="why" title="Why Stockwise" hint="Five things it does.">
         <ul className="mt-3 space-y-2">
           {WHY_FINN.map((line) => (
             <li key={line} className="card px-4 py-3 text-sm font-medium">
@@ -523,7 +523,7 @@ export function YouScreen() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs leading-5 text-ink-faint">FINN shares factual information from company filings. It does not give buy/sell recommendations.</p>
+        <p className="mt-3 text-xs leading-5 text-ink-faint">Stockwise shares factual information from company filings. It does not give investment advice.</p>
         <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 w-full">
           Read the case
         </a>
@@ -532,7 +532,7 @@ export function YouScreen() {
         </button>
       </Section>
 
-      <Section id="how" title="How FINN works" hint="Three rules it keeps.">
+      <Section id="how" title="How Stockwise works" hint="Three rules it keeps.">
         <ol className="mt-3 space-y-3">
           {PRINCIPLES.map((p, i) => (
             <li key={p.lead} className="flex gap-3 card p-4">
@@ -563,7 +563,7 @@ export function YouScreen() {
         Reset preferences and muted companies
       </button>
       <p className="mx-auto mt-4 max-w-xs text-center text-xs leading-5 text-ink-faint">
-        No account needed. Your settings stay on this phone. FINN keeps nothing about you on a server.
+        No account needed. Your settings stay on this phone. Stockwise keeps nothing about you on a server.
       </p>
     </div>
   );

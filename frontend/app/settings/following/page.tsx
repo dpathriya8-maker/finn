@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FollowingScreen } from "@/components/follow/FollowingScreen";
 
-export const metadata: Metadata = { title: "Following · FINN" };
+export const metadata: Metadata = { title: "Following · Stockwise" };
 
 export default function FollowingPage() {
   return (

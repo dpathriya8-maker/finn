@@ -91,7 +91,7 @@ function Search({ brief, follow }: { brief: Brief; follow: Follow }) {
           })}
           {results.length === 0 && (
             <li className="px-4 py-3 text-sm leading-6 text-ink-soft" role="status">
-              No match among the {brief.companies.length} companies FINN follows, or the people and topics in their filings. Any NSE company is next. To follow a person, type their full name.
+              No match among the {brief.companies.length} companies Stockwise follows, or the people and topics in their filings. Any NSE company is next. To follow a person, type their full name.
             </li>
           )}
         </ul>
@@ -231,7 +231,7 @@ function Feed({ brief, follow, hours, chosen, chips }: { brief: Brief; follow: F
 
 /**
  * Follow a company, a person or a topic, and see their filings. Following is kept in this browser only. It picks which filings
- * appear here; it sends no push notification. FINN reads filings, not news.
+ * appear here; it sends no push notification. Stockwise reads filings, not news.
  */
 export function FollowSection({ brief, hours, chosen, researchMissing }: { brief: Brief; hours: number; chosen: boolean; researchMissing: boolean }) {
   const follow = useFollow();
@@ -244,7 +244,7 @@ export function FollowSection({ brief, hours, chosen, researchMissing }: { brief
       <div className="mt-3">{chips.length > 0 ? <Chips chips={chips} /> : <StarterTopics follow={follow} />}</div>
       {chips.length > 0 && <Feed brief={brief} follow={follow} hours={hours} chosen={chosen} chips={chips} />}
       <p className="mt-6 text-xs leading-5 text-ink-faint" data-testid="follow-note">
-        FINN follows filings from the {brief.companies.length} companies it tracks. Any NSE company is next.
+        Stockwise follows filings from the {brief.companies.length} companies it tracks. Any NSE company is next.
         {researchMissing ? " The filings of the research companies are not available right now." : ""}
       </p>
     </section>

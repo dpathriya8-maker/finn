@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Design tokens: the one place that says what FINN looks like. Components use the token names (bg-surface, text-ink-faint,
+  Design tokens: the one place that says what Stockwise looks like. Components use the token names (bg-surface, text-ink-faint,
   rounded-card, btn-primary ...) and never a literal colour, so the light and dark themes switch the whole app at once.
 
   Colour carries meaning only (CLAUDE.md section 9): green = up or good, red = down or bad, amber = watch. Indigo is for

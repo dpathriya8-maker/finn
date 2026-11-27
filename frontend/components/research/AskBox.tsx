@@ -37,7 +37,7 @@ function Result({ result }: { result: AskResult }) {
     return (
       <div role="status" className="card p-4">
         <p className="text-base font-semibold">Not found in the documents</p>
-        <p className="mt-1 text-sm leading-6 text-ink-soft">The filings FINN has read do not say. It does not guess, and it does not use anything outside them.</p>
+        <p className="mt-1 text-sm leading-6 text-ink-soft">The filings Stockwise has read do not say. It does not guess, and it does not use anything outside them.</p>
       </div>
     );
   }
