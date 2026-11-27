@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FollowingScreen } from "@/components/follow/FollowingScreen";
+
+export const metadata: Metadata = { title: "Following · FINN" };
+
+export default function FollowingPage() {
+  return (
+    <section className="pt-4">
+      <Link href="/settings" className="inline-flex min-h-11 items-center text-sm font-medium text-ink-soft">
+        ← You
+      </Link>
+      <h1 className="text-2xl font-semibold tracking-tight">Following</h1>
+      <div className="mt-3">
+        <FollowingScreen />
+      </div>
+    </section>
+  );
+}

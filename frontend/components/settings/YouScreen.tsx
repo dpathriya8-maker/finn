@@ -387,6 +387,13 @@ export function YouScreen() {
         <Watching />
       </Section>
 
+      <Section id="following" title="Following" hint="Companies, topics, people and news sources you want to hear about.">
+        <Link href="/settings/following" className="mt-3 flex min-h-12 items-center justify-between rounded-2xl border border-line bg-surface px-4 text-sm font-medium">
+          Choose what you follow
+          <span aria-hidden="true" className="text-ink-faint">›</span>
+        </Link>
+      </Section>
+
       <Section id="preferences" title="Preferences" hint="You decide what is worth your attention. Changes apply at once.">
         <h3 className="mt-4 text-sm font-semibold">Time window</h3>
         <p className="mt-0.5 text-xs text-ink-faint">How far back the Brief and Alerts look. The same window on both.</p>

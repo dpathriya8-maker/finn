@@ -11,6 +11,7 @@ import { companySections, groupItems, selectItems, staleNotes, summaryParts, win
 import { updateSettings } from "@/lib/settings";
 import type { Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
+import { NewsSection } from "@/components/brief/NewsSection";
 import { useWindow } from "@/lib/useWindow";
 
 export function MorningBrief() {
@@ -110,6 +111,8 @@ export function MorningBrief() {
           </Link>
         </p>
       )}
+
+      <NewsSection />
 
       <CaughtUp generatedAt={brief.generated_at} className="mt-10 pb-2" />
     </PricesProvider>
