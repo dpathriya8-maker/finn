@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { canAddStock } from "@/lib/plan";
 import type { PriceView } from "@/lib/prices";
 
 /**
@@ -119,6 +120,7 @@ function save(next: Holdings): void {
  * is removed. Editing an entry makes it the reader's own, so the SAMPLE tag comes off that company.
  */
 export function setHolding(symbol: string, change: { amount?: number | null; buyPrice?: number | null }): void {
+  if (typeof change.amount === "number" && change.amount > 0 && !canAddStock(symbol)) return; // Free plan: the 11th stock opens the plans sheet
   const next = parseHoldings(readRaw());
   const holding: Holding = { ...next[symbol] };
   if (holding.sample) {

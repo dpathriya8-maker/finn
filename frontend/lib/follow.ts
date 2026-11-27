@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { plainName } from "@/lib/people";
+import { canAddStock } from "@/lib/plan";
 
 /**
  * What the reader follows: company symbols, people (by full name) and topics (by id). Kept in this browser only (localStorage), like
@@ -66,6 +67,7 @@ export function toggled(list: readonly string[], id: string): string[] {
 
 export function toggleFollow(kind: keyof Follow, id: string): void {
   const current = parseFollow(readRaw());
+  if (kind === "companies" && !current.companies.includes(id) && !canAddStock(id)) return; // Free plan: the 11th stock opens the plans sheet
   const next: Follow = { ...current, [kind]: toggled(current[kind], id) };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));

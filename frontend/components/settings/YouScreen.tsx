@@ -30,12 +30,34 @@ import {
 import { priceView } from "@/lib/prices";
 import type { ResearchIndex } from "@/lib/research";
 import { nameInitials, setProfileName, useProfileName } from "@/lib/profile";
+import { backToFree, openUpgrade, requirePro, usePlan } from "@/lib/plan";
 import { resetSettings, setAlertCategory, setMuted, updateSettings, useSettings } from "@/lib/settings";
 import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
 function Card({ children }: { children: ReactNode }) {
   return <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">{children}</div>;
+}
+
+function PlansRow() {
+  const plan = usePlan();
+  return (
+    <div className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-2">
+      <span className="min-w-0 text-sm">
+        <span className="block font-medium">{plan.pro ? "Pro (demo)" : "Free"}</span>
+        <span className="block text-xs text-ink-faint">{plan.pro ? "50 stocks, custom lines, instant alerts" : "10 stocks, daily digest, default lines"}</span>
+      </span>
+      {plan.pro ? (
+        <button type="button" onClick={backToFree} className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-medium">
+          Back to Free
+        </button>
+      ) : (
+        <button type="button" onClick={() => openUpgrade("plans")} className="min-h-11 shrink-0 rounded-full bg-accent-bg px-4 text-sm font-medium text-on-accent">
+          See plans
+        </button>
+      )}
+    </div>
+  );
 }
 
 /** A top-level section of this screen: a heading, a line that says what it is for, then its content. */
@@ -394,6 +416,10 @@ export function YouScreen() {
         </Link>
       </Section>
 
+      <Section id="plans" title="Plans" hint="Free or Pro. A demo: no payment is taken.">
+        <PlansRow />
+      </Section>
+
       <Section id="preferences" title="Preferences" hint="You decide what is worth your attention. Changes apply at once.">
         <h3 className="mt-4 text-sm font-semibold">Time window</h3>
         <p className="mt-0.5 text-xs text-ink-faint">How far back the Brief and Alerts look. The same window on both.</p>
@@ -414,7 +440,7 @@ export function YouScreen() {
             value={settings.priceMovePct}
             defaultValue={config.defaults.price_move_pct}
             hint={`Alert when a stock closes more than ${settings.priceMovePct}% up or down on the day.`}
-            onChange={(priceMovePct) => updateSettings({ priceMovePct })}
+            onChange={(priceMovePct) => requirePro() && updateSettings({ priceMovePct })}
           />
           <RangeSetting
             id="volume-multiple"
@@ -426,7 +452,7 @@ export function YouScreen() {
             value={settings.volumeMultiple}
             defaultValue={config.defaults.volume_multiple}
             hint={`Alert when more than ${settings.volumeMultiple} times the usual number of shares trade. Usual is the ${config.defaults.volume_lookback_days}-day average.`}
-            onChange={(volumeMultiple) => updateSettings({ volumeMultiple })}
+            onChange={(volumeMultiple) => requirePro() && updateSettings({ volumeMultiple })}
           />
         </Card>
         <p className="mt-3 rounded-xl bg-line px-3 py-2 text-sm leading-6" role="status" data-testid="preview">
@@ -443,7 +469,7 @@ export function YouScreen() {
               label={c.label}
               hint={c.why}
               checked={settings.alertCategories[c.id] ?? c.default_alert}
-              onChange={(on) => setAlertCategory(c.id, on, c.default_alert)}
+              onChange={(on) => requirePro() && setAlertCategory(c.id, on, c.default_alert)}
             />
           ))}
         </Card>
