@@ -5,7 +5,7 @@ import type { Follow } from "@/lib/follow";
 import { canAddFollow, followKey } from "@/lib/plan";
 
 /** News the capture script (scripts/capture_news.py) took from a public RSS feed. Never written by hand. */
-export type NewsTag = { kind: "company" | "topic" | "person"; id: string };
+export type NewsTag = { kind: "company" | "topic" | "person"; id: string; label?: string };
 export type NewsItem = { headline: string; source: string; time: string; link: string; tags: NewsTag[] };
 export type NewsFile = { schema: number; captured_at: string; items: NewsItem[] };
 
@@ -86,6 +86,20 @@ export function followsAnything(follow: Pick<Follow, "companies" | "people">, ne
   return follow.companies.length + follow.people.length + news.topics.length + invested.length > 0;
 }
 
+/** Does this tag belong to something the reader follows? */
+function followed(tag: NewsTag, companies: Set<string>, people: Set<string>, topics: Set<string>): boolean {
+  return (tag.kind === "company" && companies.has(tag.id)) || (tag.kind === "person" && people.has(tag.id.toLowerCase())) || (tag.kind === "topic" && topics.has(tag.id));
+}
+
+/** The names of what the reader follows that this headline is about, for "Because you follow: ...". At most two. */
+export function becauseNames(item: NewsItem, follow: Pick<Follow, "companies" | "people">, news: NewsFollow, invested: readonly string[] = []): string[] {
+  const companies = new Set([...follow.companies, ...invested]);
+  const people = new Set(follow.people.map((p) => p.toLowerCase()));
+  const topics = new Set(news.topics);
+  const names = item.tags.filter((t) => followed(t, companies, people, topics)).map((t) => t.label ?? t.id);
+  return [...new Set(names)].slice(0, 2);
+}
+
 /**
  * The captured headlines about what the reader follows, newest first. A headline matches when it was found for a followed company
  * (followed or invested), person or topic. If the reader follows news sources, only those sources are kept.
@@ -96,7 +110,7 @@ export function matchNews(items: readonly NewsItem[], follow: Pick<Follow, "comp
   const topics = new Set(news.topics);
   const sources = new Set(news.sources.map((s) => s.toLowerCase()));
   return items
-    .filter((item) => item.tags.some((t) => (t.kind === "company" && companies.has(t.id)) || (t.kind === "person" && people.has(t.id.toLowerCase())) || (t.kind === "topic" && topics.has(t.id))))
+    .filter((item) => item.tags.some((t) => followed(t, companies, people, topics)))
     .filter((item) => sources.size === 0 || sources.has(item.source.toLowerCase()))
     .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
 }

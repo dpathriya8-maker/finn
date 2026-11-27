@@ -4,7 +4,7 @@ import Link from "next/link";
 import { whenLabel } from "@/lib/brief";
 import { useInvested } from "@/lib/invested";
 import { useFollow } from "@/lib/follow";
-import { followsAnything, matchNews, useNewsFollow, type NewsFile } from "@/lib/news";
+import { becauseNames, followsAnything, matchNews, useNewsFollow, type NewsFile } from "@/lib/news";
 import { useJson } from "@/lib/useJson";
 
 const SHOWN = 5;
@@ -48,6 +48,7 @@ export function NewsSection() {
                   <span className="mt-1 block truncate text-xs text-ink-faint">
                     {item.source} · {whenLabel(item.time, file.captured_at)}
                   </span>
+                  <span className="mt-0.5 block break-words text-xs leading-5 text-ink-faint">Because you follow: {becauseNames(item, follow, news, invested).join(", ")}</span>
                 </a>
               </li>
             ))}

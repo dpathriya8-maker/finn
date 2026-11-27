@@ -1,2 +1,2 @@
-/** The write-up of why FINN exists. Placeholder until the real address is known. */
-export const CASE_URL = "https://example.com/finn-case";
+/** The write-up of why FINN exists. The product case, published as a page. */
+export const CASE_URL = "https://claude.ai/artifact/VqNTWSwXHUNmoRXM8h3kNR";

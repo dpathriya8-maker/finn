@@ -1,731 +1,1242 @@
 {
- "schema": 1,
- "captured_at": "2026-11-27T08:45:52.568817+00:00",
+ "schema": 2,
+ "captured_at": "2026-11-27T09:05:06.247060+00:00",
  "source": "Google News RSS",
  "items": [
   {
-   "headline": "Defence index surges 3%; BEML, Data Patterns, Solar, Paras soar up to 11%",
-   "source": "Business Standard",
-   "time": "2026-11-27T05:38:44+00:00",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSWJheWU4Snk5WGNNOV9HdWphWHJpRDZad2dvOE5QUG5LTXhGczAxZHRrRG5NV2VxSjZveHNfM1Z6SWxmd0stMU9fbUs3cmswVnJfcVpGMWFVR3VMcEtralRJeW5qRXFaU1ZuSjFFSzlwUU5KVlgycW9jZlRzWk5uM25OLUc1eTRoNW45Z3JlSHpfTnJFVWxsQk1EUDhwSG9XNmJnM3hwZnM4bWlGaU56dmRWd3dLcVJkbGlDNTV6UmRnMktQSjhGeXZfUnVFUUk?oc=5",
+   "headline": "Banks’ Biggest Opportunity Is Acting Faster on What They Already Know",
+   "source": "PYMNTS.com",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaE9CVnBGWGtUWDBvc254X3V1QjU2NG9JRkRrRHR5QTdMeW5kUXVLMURWbjVBZGVPTlFKQ3l6ZzZ5RDB5X2pMNXhLTGR1YlU4UU5WZjhxQ3RfRmF4X0xwMFVqRklwVGdJTHBadzIwcmktQy16eVo5MmFTdkhlVzlYOTR0V0oybm45ZHdLaG5nUW43NnJJSEpwcTBGS2ZVMXlheFZ1QWRoVkRMV3BMekdz?oc=5",
    "tags": [
     {
      "kind": "topic",
-     "id": "defence"
+     "id": "banking",
+     "label": "Banking"
     }
-   ]
+   ],
+   "time": "2026-11-27T09:03:56+00:00"
   },
   {
-   "headline": "Best-Selling Electric Cars in October 2026 – Tata Punch EV Creates History With 5,000+ Sales",
-   "source": "Autopunditz",
-   "time": "2026-11-27T00:48:23+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ROHBhbkNCUXRUUXVjZEJKT3hpRGZMNngtSGE2dGhiUHlkNHhGb1AwV05fUHVmTEg2dlNYMXEyX1o1YWNrX2R2MlRfOVEwR2YtX2x3MlR3OC1TY1dWTTNSQTZEcnp5azkwcU5wRG9hVFlCNFUxaGZtLVpn?oc=5",
+   "headline": "shownews - Indo-Japanese defence ties in ascending trajectory",
+   "source": "FW-MAG Future Warfare Magazine",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSmNRRi1YRTlQTnNYbm0yTHdnR0hXQk41NDJCWkVFR013bFZoRlZEUGJNczhocEotZEcxdDRRSzlmUkg0RElGajVyOWRNcVdOUUl2SWU1VUhZd18xS3l6OXVUNHdOeFc4d1ZuSFJOYmxPTktkVjAxdG1wVFZlOWFPM3I1cFhtT09lc2owRlpfLU0?oc=5",
    "tags": [
     {
      "kind": "topic",
-     "id": "ev"
+     "id": "defence",
+     "label": "Defence"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:59:01+00:00"
   },
   {
-   "headline": "RBI keeps repo rate unchanged; Projects India’s real GDP growth for current fiscal at 6.9% | Akashvani News",
-   "source": "News On AIR",
-   "time": "2026-11-27T00:35:04+00:00",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTGFSNzg0VzlJdnMwYWh2TzliX3libXhnd0pFajdsbW05R3dZU3Y5V3BjRU5uV2Q0aDVOZWZNX3dDdHpvNXpGOXRTQlNnQVRScklzNU5QdjVmV2YzOWlFVWZXMXFSZWxscFJIdFY0UHhleHZreWhkRmhqNGpCeTBYTVlpZ3AxcFN5X0h6SkFqSHJzSTBhWER6N1lkQXB3cnlLRXU4TF95ZjNWdC01XzBkTm0zOGN3RmpXc1lQSkdR?oc=5",
+   "headline": "RBI accepts Rs 8,002.80 cr in state bond switch auction",
+   "source": "Nagaland Post",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSFZpVWt0YTVZUXlFQkhsTXp5THhtOXZybmxnazFJM0YxeFFFaEhXMHVTb3pab0k3b2ZHNlNLRFBlMVRZYjY5Y3piMUMwQ1ZoN2J4dlBSeUVTVWF0c2R4NWVYZzA0MUhLWVliOHAzN3B3NEExejJ5Q25xaEFUcUNoUndGazZNVm8?oc=5",
    "tags": [
     {
      "kind": "topic",
-     "id": "rbi"
+     "id": "rbi",
+     "label": "RBI policy"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:55:25+00:00"
   },
   {
-   "headline": "Trent Boult Auction Price & Team - IPL 2026",
-   "source": "Cricbuzz",
-   "time": "2026-11-26T15:15:26+00:00",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5WUGk0WU9ibEF0RC1BUWdLNTZ5cUhmY0lRMmtZcHlkSl90T095X2VrUktFQnpxQkFsVGpMcVhfMXRIY0NHc2lNTGpxM2ZHSG1wNDUxdDFyZVBTUnB3Um1nMFBnYkJHNlBqeERsX09tVlIzMlNmdVl5dQ?oc=5",
+   "headline": "Banks risk software duplication as AI cheapens coding",
+   "source": "Asian Banking & Finance",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMUJJekh6MUF0RVp6TnMtcHBRV3Y0anVYTURqdGd1c3I5VHRTYzdTM2VLQnl4WlM0OXBEN3ZwdFZTRnUwWFlHdnd3dzVZdXhKbUl6VEhDckppejhaajczYnBaSmdDc2RCaVN3TU9pcWItamc2eUE1NkZ5dkpuTl9lVUV5VmFkeV85eUhlcVF3b1V0QU11VWc0?oc=5",
    "tags": [
     {
-     "kind": "company",
-     "id": "TRENT"
+     "kind": "topic",
+     "id": "banking",
+     "label": "Banking"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:54:19+00:00"
   },
   {
-   "headline": "Sun Pharmaceutical Industries Limited lifts EBITDA margin to 30.3%",
-   "source": "Multibagg AI",
-   "time": "2026-11-26T14:43:35+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWdWenZLeVVwd010RW9qQkNYQXhUXzNaaV8tX0RzaHFsY2I5VUpEMGx6ejhSVlpMalUxOElBeEVleDd5aXB3OXVKbmVOOGxEZHI1TVFxOElYVmtsSVJZUmdYa0NPY0tJVGVhQjdnR2dIVkNtTUNnR1VsaVdjYWtjNmxaQ3FTdGVLUWo2d1RrN0ZRQWwyOHRFWlBNamxfZ08wRFlOSTFhQmpDQQ?oc=5",
+   "headline": "India’s Electronics Exports Expected to Cross USD 60 Billion in FY27",
+   "source": "KNN India",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUXFqbUhtYWoxTkV4UWpIaVZFZ1VTRU9EaUh0OGJDMG9ZYVR6WWZwRVp5eXUxYWxoSDNtRFppdVdXN1M1d21uN0VYdTBBTXBqQ0Q2azM5YWY3NVNxcEFqVU9MQklnQ0VVbEt3b0c0Y3R2d1RtNlRFZjNYeHZDbFNXVWxBTFFwZG85VGpfbXZ0R1NlV1pza0hJeGpDMFJtMXRUMWowZlJKR1JmaHplX0J4dGEwUUdfQQ?oc=5",
    "tags": [
     {
-     "kind": "company",
-     "id": "SUNPHARMA"
+     "kind": "topic",
+     "id": "semis",
+     "label": "Electronics"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:51:37+00:00"
   },
   {
-   "headline": "Trent Share Price",
+   "headline": "200 EMA breakout stocks: Siemens, Exide Industries, Dixon Technologies and Tata Technologies ride the positive momentum",
    "source": "Upstox",
-   "time": "2026-11-26T14:34:27+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rMko0cG80WFpzNFh4clB2SXR6Zzh0QVpxdGlVdnh1QXo3aG9EVjh2d1EzUW1YZldSWDZCeGtySXZ1ZmJrbnNyZV9Gb2RtbzFtYWhKalVrRWpOMWJf?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNNWQzRmt5aFotb1F2X2JTMHZxQjZOcWx3dUFHbXo5a2VMTHpOclZfZDJtREJoTjVyUmJaUUVjd3NzMUg2RWU5djQ2Tmt6a0lySzdIM3IwdDRjbUJPZEtQYXBVY194SnJlZzQxQmFQV3ZpSGxFeTQxQlBRN1d3TmR6STM4UHpfQmRXMG1wM3FrZ1FCZmQzRVJJUFJNWFNJM1BrVTVMa0d3N1dRbEczZFVfU0lzeVU3UmFiWkd0QllKRGw1N3czWlh4VFIzb2ZOVWdSSTc2X0lnMTBWYXhnWk5rd0NDbmg4SXFlUWNtcWpqSUZmUGZfNUVBNlAwbEItNXdYcUY3dWZR?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "TRENT"
+     "id": "DIXON",
+     "label": "Dixon Technologies"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:44:18+00:00"
   },
   {
-   "headline": "Report Finds Indian Banks Lagging on Climate-Ready Lending Practices",
-   "source": "The CSR Universe",
-   "time": "2026-11-26T10:22:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQzlXS3JUMDh2UVljVl9vbTZULUJFTndTMEtWUkVteUpJSGRqTFk4Rm52UnR3aUVLSUkxTkF5YjdtOUZjSXM2d3hueU5qNmNJWThlMmYzOFNDNU1mQlEzMEYxblNoUXpTWktKTUdKSjNpdmZEM2NfMVUtTk1WRkZoQ1RQNUEyM1RZZ2ZxZGdMNjhCaHN1ZTMyeHRMX3ZqcFZlbDlUUVduOA?oc=5",
+   "headline": "What is subvention scheme fraud? Why has SC directed HDFC Bank, ICICI Bank to sanction prosecution of officials",
+   "source": "Livemint",
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNcmJlcGJTQkQtbE5hRWZaZl9QS1hHeHJ1RWQ1WUxydkY5TGh3ZTVWQmU0SWZ2eFFCQmtnQkdLTXlYQWlrbmE2N1pBOGdreVFJODNnYVNIQy1DWm5xbm5oaVpuaURYRkxVVWg4dG50QzV5aWlsaURmYUlhaWlTam5BZkZWZWtsQTIxRlFLNi1mM1haaDYydHlzT1dPZ1JucUpxcTZGclAxbTMzZW1MX2ZMYjRfT3hIYmc3RlVaMTBuZHRyS1JWZzRGVEtoUXdXV096Yk5SUnJSbUhmSlpJQmdjZjdoWThhQnlhVF90LTNfeV9Zb1htek1xTdIB_gFBVV95cUxPMkgzMVJxN05wbnZKU2l0RkVLeVhUMnprdHFjV3BGUXdFREx4WXFTR2UzekhYMjFrQVlOQk9NMzhOLXdXSHFYX0U2dU50ZnBmN1dfMjhRYmNkYmJfcHExOGdFZ2pkT3lWN2Q3OFNpU3RYV3dpaDVBeV8xUmVXYW1SQm9UczFjNEJlN1R1R0pLX1YtanpkY3pmdEFVRlZOaVByY0ltYUhaY0RwcXZsdmNCR0diNE1CS2ZZMVJuajh4YTlua05xaGhmVWlQU1EyVExJYVVlSnczdGtlSVpXLW1XWnpVRmlwX2FoZWtIeHltMVdSQnBaVU5id19IOExodw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "HDFCBANK",
+     "label": "HDFC Bank"
+    }
+   ],
+   "time": "2026-11-27T08:44:17+00:00"
+  },
+  {
+   "headline": "Russia Passes Biggest Defence Budget Since Soviet Era Amid Trump's Peace Call",
+   "source": "NDTV",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRndOYUgtUllyU1htSXJjZWQ5S2RsSU8xejFfT3NDb1ZGQlJkNTMzMEpMSkN6RnlSLTc2ZnlwQUh6MFZDaVEtUGZSWUxzbVI1djl3YjBGSjhPZVVjaG1kUEdGeTJqTDJoWVR6NUtZZjhnckRoWDcxR2lIcHJhRm1kSDNNa3NGdTNFMHNRRy05LUY5SXR0RmFxZjNxVHhIYVJyQ3p3WUlQOHhwTHg0TTN0NTNtUHFZTlBx0gHAAUFVX3lxTE1vY3ZXSVdiNnFSUzNFWXRLZzRCYU8yYXBaVjZrd0NIMWZJbXdRTFY0c2cwVGRYWS1DX0plSUtjV0hrQUI4b1dmS2pWVHZTaVMtMXZTV0VRUHkwSlA5YTFfZ1FnRHA1VnR2VlREOW9WREhuZFk1OVJDWHFscjdmVlhWVHZPcmJXZGVJaEhQaU5BQkRQMEVXTGhFM045SmhrM1lCUFhGNVktek4zV0RFWXJZSURCVHdvNzYteXNkR0Z2OQ?oc=5",
    "tags": [
     {
      "kind": "topic",
-     "id": "banking"
+     "id": "defence",
+     "label": "Defence"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:44:15+00:00"
   },
   {
-   "headline": "HDFC Bank vaults 30% from Oct low; surpasses Airtel in market cap ranking",
+   "headline": "HDFC Bank to internalize major digital apps to reduce third-party risks",
+   "source": "FlipItMoney",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVWs0aVhvM0FETnVycXhmY091eWdGd2xHVkJ5NkwwczZobkp0dVRIUjJtZjZoXzA4QUQtLVRrLURaeXB5c3YzS21aY2xLYkV2N3B6Z1BHdlpzdDFnYXJXbnVkLTZpeklfelVKNk1XYWZUMmhxaU1rX2pSWVdGQ0dBSXNYS05HVFRtdUMtS0h3X09tZDM2M3loTXVYMC02WWM?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "HDFCBANK",
+     "label": "HDFC Bank"
+    }
+   ],
+   "time": "2026-11-27T08:42:58+00:00"
+  },
+  {
+   "headline": "SC directs HDFC Bank, three others to approve prosecution of employees",
+   "source": "FlipItMoney",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWDRCbHpxWHJpVTEwZkpHTzRmSlFCaTJYSU14NksxRHl0T1h0dld4RmRsZXBXaWw5cm5Eb1ZRcW1jQTNQN0dhdUpFdW9sU2s1WUNTRTlsRW53QTlXVlhnNTlnVHpmN3MyZklMbDlKMFota2tVdGFoLUk3SjFBLUpKZWFpaHluOEJzREhTTVFVOTJQcG9RR3YyaU9ERzc?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "HDFCBANK",
+     "label": "HDFC Bank"
+    }
+   ],
+   "time": "2026-11-27T08:42:54+00:00"
+  },
+  {
+   "headline": "Bulgaria's c-bank cuts systemic risk buffer to 2%",
+   "source": "SeeNews",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUUFmdXZBME9talpZM0dsYkdrdkNjYU1WUnFxc19YSnpacFliT01jZGtERFZvdG1HcUtERkhSWHc4SEFoTXJ1aEg3SmhHRzhLV1JxWWh5WnpJZzNyRWs5VldVWGh4YjcyakVLMS1OTmQyd2FlellHVjRMX25hX25rY1B1LVdTTFcyaWRqSlZvMm41QQ?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "banking",
+     "label": "Banking"
+    }
+   ],
+   "time": "2026-11-27T08:40:28+00:00"
+  },
+  {
+   "headline": "Signing ceremony of two agreements to finance Morocco’s defense industry",
+   "source": "Daily News Hungary",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOb1NDU3laSnI1QldMZDJjLXZ6N1IxdDhyMHpLVTNVWldNQW8tbkF2V292NnRhTHNLUnR6UkZvRWZvZTN6S0xsek92ZktxMXNwVXZBOE13VER2emw4X2R1MElxRHplMzZTTEx2czJyRkFWbmlzRWNkVWdvTmNKZUJJUmlFTXJ5YVB6ZXFrZnY0cndxVXpmMXg5UjZKQTZROHB0Nllr?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "defence",
+     "label": "Defence"
+    }
+   ],
+   "time": "2026-11-27T08:39:54+00:00"
+  },
+  {
+   "headline": "Anoop Chand Moves from Razorpay to Kotak Mahindra Bank",
+   "source": "IMPACT Magazine",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbVhWUGZFd1FaWGFOWlhjYV81Ym10STBRTWc4MVlBNEFiQjF0YnBnQ0xuTFBienJkU3JybE9qbEk4dGRQR1ZCbVR0MlhSUEdELU1qcVpORDhkdGkyOENfVVY2OXE3RE9qNjBmX0FXOHNyZDc1cVZaLWJrTDM1Nll1RHlwSDE4SDR2cHEzT3lwQ19RZU5kcVJfbGtTa28wQWVxcEl2WE5fY2lMODI5TVUw?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "banking",
+     "label": "Banking"
+    }
+   ],
+   "time": "2026-11-27T08:38:15+00:00"
+  },
+  {
+   "headline": "Royal Enfield Plans Rs. 1,000 Crore EV Investment In Tamil Nadu",
+   "source": "CarAndBike",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQnBDRG1mQ1g3d0Q2Q3REVTN2czJmQXpOWGVWWnhVTWJMV3NrU3FhczB2QWV5SEI4UmFWa1FUdkF1VEhpdVYzSmdBLTVYT1NkeXhFSXFfTFBKUUNNVWRNX25haG9kcDUyMVhIZ0FIQ1BmbzZLVG5Tb0ktOXBkQ01kUjRGREJQQ1E4SnVQUjRucUQxUlh1dGZEZFJDUTFKd1FqOWNR0gGrAUFVX3lxTFBzc2llZEZWRF9mb0NackJ1eHF5N0FFdm5nSm1UdG9pODMwc3pTN242UjBzLTBocGk2eklHTk9lTFlpUkRMSGVRTXNycmRpZFJRR0F5N3p0VmdHQzFsNU9yRUhzZzMxUnhRTXZCX3BKLUp4QmYxcWp0TUdvNzhrb2hPOVd6Mmt2eXU5X3JvN0p1UkY2Q2N2NWtWVlV0UHZTVlQzam13VTBtYTN0TQ?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "ev",
+     "label": "EV"
+    }
+   ],
+   "time": "2026-11-27T08:35:48+00:00"
+  },
+  {
+   "headline": "SMEs play a significant role in the security and defence industry",
+   "source": "idw - Informationsdienst Wissenschaft",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95WlJwUUxwNzNhaGUyUGw1Q2M1Q3Y1YWpGTmtBbk9ZUVY1MzBGV1FLcWh0Wmt4QnBPbUhGSFlmbld1UTVYOEJ0V0ExWQ?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "defence",
+     "label": "Defence"
+    }
+   ],
+   "time": "2026-11-27T08:35:00+00:00"
+  },
+  {
+   "headline": "Xiaomi profit slumps 57% as electric vehicle sales decline",
+   "source": "PRESS Insider",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZ3J5bHNWTXF5SXhFNi1qVHYxcmFyTlV5eDN3S1F6UlJxeUZzbGp4LWFrQWxrb2szdjJ2VGxaUExJUVIwU3dyaVByOHNMQXM1Q1Y5SGZJc1VvMlVCNkhUdjhLRElGOUhybk9kQ3Q1WktfZU4tUnlGd1RMVU95VHpQbVp3VlpYQUE?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "ev",
+     "label": "EV"
+    }
+   ],
+   "time": "2026-11-27T08:34:05+00:00"
+  },
+  {
+   "headline": "Honda Alpha EV Teased Ahead Of December 2 India Debut",
+   "source": "V3Cars",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5yUjlwanEtZzA2R05mTUk1YmYtaE1TMExLdWw3VGVCUEdVZmtRb1FlN1M0VDBCbnc5eWtIanc0WlRTR0lMcWJTSTh4VnpsbEhuWUdZY0xlakJST3pKMld1VUphaG5wVHZzaVkza2hiMmxOS3dGMlY2UjRaLWM?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "ev",
+     "label": "EV"
+    }
+   ],
+   "time": "2026-11-27T08:30:00+00:00"
+  },
+  {
+   "headline": "Beyond Hip Replacement: Apollo Hospitals Navi Mumbai Spotlights Faster Recovery and Mobility with the Direct Anterior Approach",
+   "source": "Odisha Diary",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcy1SdTdMejM4dTV4WHBxZ3ZuTEhLeHQ3akhYWkdINDZWSVI5XzAtb2JXVFVFRmNPUzdVV2NqUXNVVHpnWFRENzFYM3AzMm1xZVB4S0MtSDMyVkRHMGJ1Z2FRbENKa2JVeHVhbWtxdFVkam5Kbmp1dE9UUUhIdkdwTzRaZFZyMWJNQXVGN2dJcnlSZnU0SGtMblE5dTJETjBqTUFlSzdSNzdMYkJTaEZ4c1BNeTJsbnJVMmE4Z0d2SHowYTlVeHVmTzBNS1NNUkdqc2Rxb2JoOXp1S3lJZThNSlhpcVg?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "APOLLOHOSP",
+     "label": "Apollo Hospitals"
+    }
+   ],
+   "time": "2026-11-27T08:28:24+00:00"
+  },
+  {
+   "headline": "Jake Dixon crashes whilst testing the new Honda at Jerez: “It’s all part of the job”",
+   "source": "SPEEDWEEK.com",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSXpvTkg4NlpnOXB6VnVBdEg4ZUtLbTRpQ3VSNGVEbjdvTElEd0tRcXkwaXVjUEJLZTItRlpZOXRLaEdXcFdPRWxzeWs2WGlkY3JqcjRvd2M1NXBXaVBuWWM0ODBSVWUxQzBIYlJGQWlIQ3p6UFlTamRuZ2RUU0VINl9oQ2pFSWdETVFYUGkzWQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "DIXON",
+     "label": "Dixon Technologies"
+    }
+   ],
+   "time": "2026-11-27T08:19:01+00:00"
+  },
+  {
+   "headline": "Will Shell stock extend gains amid persistent bullish momentum and short-term overbought signals?",
+   "source": "Traders Union",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbGtZSlo1MEJRVUxrVFhsQ3dELUQteTdzV29FSXZ0eDU0VmdBQlVuMV9JY3FET1RmX01vcmI5eXQxUy1acWd3Y1dicHlKZHY4VGhXQTlGQjlQTnhwcF84QUs2TVhHby1oYVdJYWpLOFpEdG1uWHF3Zmt1WndJN2ZoS0NrMjZFcHBpZDZJNTd3?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "PERSISTENT",
+     "label": "Persistent Systems"
+    }
+   ],
+   "time": "2026-11-27T08:18:46+00:00"
+  },
+  {
+   "headline": "Indian firms utilising only 20%-30% of free trade agreement benefits, RBI governor says- Moneycontrol.com",
+   "source": "LinkedIn",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNG1KbTlwSGZkcWFwYUhhSWxuT3hhR0hoSnN4bjRSclVkNUFvZ2xJWV82T3AyYXdydjFHNW9HMkhHaXNIUjhyenBZaGJsSTNOc1c3czgzZEpGTzZrMy1kTGI3b3NSS0EyWHVqSm9EWHRERmkwV1Y3Sks0SmUwbHY5Mm5jZXFRQ1cycWs0RERpcVBFblpzZ2dEWlFuWXA0cW4tWjBsTEVWSDFGQjJ0N3hmcnNFbHVIV3YwOTNn?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "rbi",
+     "label": "RBI policy"
+    }
+   ],
+   "time": "2026-11-27T08:16:06+00:00"
+  },
+  {
+   "headline": "REG - Severn Trent PLC - Director/PDMR Shareholding",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQUVoal92TXk4THMtdEVVbmNCOGp3N29GOS05S2xxa0JqTWpLRzVKbWd2c0J6WkhDUjJiTHYxT0RSLTgtWmZsR05WaUpwRWpXeVJxVXAxQTV0VUQ5NmVwVjU0eDF2WkR3bzR1a2twWVRYRmFWTUdlSzdYZW1VTmxJZ3BVQ3dVcE44TlV3dmNGb2U1SFlHN2t4QTg5WV9sWlBIb05KRW1Tb1VaMy1NOTdnVDUtSGVHd0pqamhBOHdYSHY?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TRENT",
+     "label": "Trent"
+    }
+   ],
+   "time": "2026-11-27T08:12:21+00:00"
+  },
+  {
+   "headline": "Assam Government and Bharti Airtel sign MoU to set up Advanced Data Centres in Assam",
+   "source": "Convergence Now",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNm9oZ2NiUGdGekkxdE56WlY3Y25SVEtsQVVGNEZWcW00X2hJNmtYU1E0U3ZYTGFoUk9vM0lUV3BaZkVQU0EyOFJabUVMVEFuelJwckhNUkE5Zk9kWjhUdlo1WlRCZEthd2ZzcGhCZEJySGVkTjQ1c09YaE1xN2FnYVdFV3hVb0JZbHBZSXFQX0JmX1laUmJjYVBPZ1Npb25neGs5Q0d6cXVSWjJPa2pHMHJPT2Q3eEh3cFJCWkoyTHRlMHR4T1dCTUhlMVFBT0NOR09IQlMwVDQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "BHARTIARTL",
+     "label": "Airtel"
+    }
+   ],
+   "time": "2026-11-27T08:09:52+00:00"
+  },
+  {
+   "headline": "RBI Governor Malhotra announces five measures to boost MSME growth and efficiency",
+   "source": "Fortune India",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdGswaGtuSGNXT21wUVRYUW5fY3l2LXEyOC1XM2owSkVxRjU2dGR3VU9xQzdWTll4X3NlbERnenh6TG5HNE5YZDFmRlVRX3ZRN0FlRExlSloyZjZUU2J4TGFOWXE0Zk8temtPdkFoSV9PYWZnMnJjaV9KYWVLb05SRWIzdGRKOHN0SUNLa0M4V3lqNEtSd0VfQ0FnZmNSc2JTWFN6UlpyNkxqcTJFSHBVYW5EZG5KSVBobmxaUXBIeEhDOFnSAdABQVVfeXFMTlF5RWxPeWM1R1FwcWdTLUpxaG1iV3ZMQzdqcmNBRzFicFBxNm5iMUxQQkdFTTJkSXp4OTlpOVk0NU03LXVGeDRpTmNpalJ1aGo2aVRVLWI5NVBKNUV4MFd2OW1oc1dPQ2F5ZkJMZ2FSSGE4V214eDNyRnNfRTRGVC1obzhJQWNDNC1ZV253eTNsRGRacktGcDF2NDZMY1VwUDJCd2xHWFpaYlhZZW12Yk44T2VnNS02QnFJQmFOM0hSNW5jVHpBR3lLNzZMd0FhcA?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "rbi",
+     "label": "RBI policy"
+    }
+   ],
+   "time": "2026-11-27T08:02:46+00:00"
+  },
+  {
+   "headline": "Only 20-30% of eligible Indian exports use FTA benefits: RBI Governor",
    "source": "Business Standard",
-   "time": "2026-11-26T06:18:34+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWEMyaE5fV1JHZmlCQUhhUW9xdW5EbGpfRnhTYkt3bW1xaEFaT1BxN1FtUmRLRU0wREs1Q1cwczlOMmxZaVQxZXdsUXQtb1JJRDZ0WjFFY0JwejJqWGlKeEMyTlpEV3dRdktwTFIwMS1sSGpmYmxId0YxVklhWFRxWUVqeGJkZ21sdFRJci1xNmYzb1gtLTBqWTN6SW40Mk12aVRWWmVtY2FWeGo1S3dLeVR4cHZfZFpLemFLa2QwQWttb0FJVGJyamVYYkZZYnJZWS0yTGdMbVBnZUhsSGVuZ3o5LUd4ZjdpdXdkRU1ua3luUdIB9wFBVV95cUxQeGh0Sk9XX25INGx5bHU2OVpzTmo0dnVjQTBCMm53bjVNQjhWTnZCZm5DWFpNMEdpSHdGbWJ0YU9YbEx1d0t3ZFRzVkl3QWhZMF9CekpmcWhiM1NkdWpWXzVrbF9oZjVta1k3Mk5UbmxRQnZ2SDRzTnNPdk5qT210QUVWTmdYSld4bFYtWFlBWTV4ZzJWOTlJOHhoeXRxb2JwZU1WTTFjRWVfZ2FPSlJtdzlvSkRNOHpfMXlsRmdVUUVJckcwT241UFhfTWtUZGpaM0x6LThIS0RqUU1qZW5raVhkbEgxeG1OSmFqX1ZqXzZUOWpSMER3?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "HDFCBANK"
-    }
-   ]
-  },
-  {
-   "headline": "Larsen & Toubro bags 300-MW battery deal in Gujarat",
-   "source": "Renewables Now",
-   "time": "2026-11-26T06:04:27+00:00",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNb0MzNWROcGR2MEMxNXR2SXcxZ0dqVkFvMlRIaXp2dFR1a2RMRzBlYkR1clVwaGprc3lNeVk5aGhVdENaQzlIMWJndGt5SkwxODlhYVl6UjdFWG1haUxQNC1icGFrVzNqYjlvMUdBRG9IYlRXZFNTWVd5UWgtRG83SE5QQmVXWUE4Qk9BQ3NQaVRXX3c?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "LT"
-    }
-   ]
-  },
-  {
-   "headline": "Infosys Limited (INFY) stock price, news, quote and history",
-   "source": "Yahoo Finance Singapore",
-   "time": "2026-11-26T05:09:52+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81Vk82d2I1M1JmYWJ2QktDV01ncWo2TVgwbzlfU0FyQ1VodnJnZmw1THBTdkNLcjNRalFtM0QxMGtuNFNSaEV0ZUZiUUlPUjNYemc?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "INFY"
-    }
-   ]
-  },
-  {
-   "headline": "India's electronics exports cross $38.4 billion in first seven months of FY27, as per MeitY",
-   "source": "tele.net",
-   "time": "2026-11-26T04:56:39+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORW01anZFZm9XTXJoWm9sX2w5VE1qR0VVMVRDQnp0bzVGRzdtaURJQ1JuYjZiSUV2SDMyOXMtR3l3aFVxSFRxb1ZqUkFaS2NmSjhJTVZqYjYzYnBuMFVuVGVvYlkwbXVmUUU0WHdwV2xvVHd0QTJUZnk0bVRsWkIzT2NuQm9WNGtUcDFEaWRXRnU1XzNYRlVYN05qUW9nVFZ3MVNXWk9kR19nY2FoMjhPTTBzSHJwLTBJWWlJQmlaNS1zbmQzSjJ3bFFn?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPaUxBak5SUjkyNkFKbk9pSzJjSFJ0ZnlxQXpKWHltbDFuMVJNTXYwUmUwd200U3JYMk9JOUl2bW9SZzJBcDhFU2R5dDF5MTdyN3U5TTB4MjMycVdSRjlMcnF0bW4xWEpCb2J4bFBTaGdFSmhXLU90S3JFRVdwUlR4d1lRNTFTQ1Q3T0sxc2REWjBzZ1FYMnc3VHp6SmxHZk5kZFR4YnVXcUVtTVRFa1d3cVlKWHMxbGYtWXhN0gHAAUFVX3lxTFBVWUJBOUs2ek9ITDEtR2FCUV90OGlmQlkweTVvZ3dJR1VodURUSVpRb19VZHRUVUNPaWljbnozekh0aHhPSVJjZ1pCdWlnQ1E0MW8xa1NVaGRBbU5GeGcwS2VXaVJvTjN5WmhSWC0ta0ZlVU9odDdVTlBnZFJvZERqN19CU3phZVFvTDJqYUlvdXdDQXd0aU16bXA4OWVObk1ucXlHcG1CdUR3Z0hiMjhabTMtM0dIV0JIRE1kLWxUcA?oc=5",
    "tags": [
     {
      "kind": "topic",
-     "id": "semis"
+     "id": "rbi",
+     "label": "RBI policy"
     }
-   ]
+   ],
+   "time": "2026-11-27T08:01:16+00:00"
   },
   {
-   "headline": "HDFC Bank Share Price - Live NSE: HDFCBANK Stock Price & Chart",
+   "headline": "SEBI summons APL Apollo officials over Tata Steel deal, examines possible RPT rule violations- Moneycontrol.com",
+   "source": "LinkedIn",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVEVFNThjWGZrY2M5blpfa3NOTlVpRi0yVjBMa1dveWplMERtQm9JNlJkSmUwSmd1dEg0dHVsWmFxUWwtaUlVLVA0bC1XSTRhS3JKd2luaGxBOHN6cHVWTGFNWlREQ3otWmRseWdNTDliOXB3cGxKYjM5cXF6cER6dGRLMDlYQ2lJbnNKNDU1RVphWU13THhaTTJDRy1JMWtRajJ3OTVKS04tcElWVjdCS3ZIU05hUjdJTG1IZFp3?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TATASTEEL",
+     "label": "Tata Steel"
+    }
+   ],
+   "time": "2026-11-27T07:59:27+00:00"
+  },
+  {
+   "headline": "Jefferies sees telecom tariff hike in April next year; Airtel top pick",
+   "source": "Business Standard",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPcGdJYnpQcjhfeS1RZHpXUVZ4eUtCUFAweXBHZU1PcHlfX1pKU0xTZHZuR2g0Ymk4V1VEYUVidmpHSWxJZzRSX3BPM2xOVnNBejVCVVZBOTBUMjR0bHp0bmVITmlmY0ZsRWJOYnkwcjkwU3FyVkpLazk4a2xJYUlRTEZEZ2dsQ01EdUIySWNId1VpLWhJSFdJc3VxbVJWUGxaMjZpbE93Rlo1emlvVC1uR3N1RjZuWEd1MXBtdkV1RjI2cjNmREYteUZKX3dGZFFzSXfSAdcBQVVfeXFMT2JqZmFZd094T1ZoX3V5cVJPbnIzZ1YwOEFXaTZnTEwtYXpSbTh3TVNtZzlvdHl6QlhVWmFsUktjcFVNRl9VbWlLLS0zWFBqLUZtX3JLNFI1NXdUWHZmTlVRQTdHa1FfdDI5QzBDam83VVlwOHRvTnhoRW1XajBOUC11b1hodi1MSVV2c1FrNDc1NXpmbTFZYUJ2SXhhZ3ZYN0VmdU5VcExsU1BBcjU0MXZJRkdqWV9YdTJzOVFIRG5IOVpiSU9GbG1CRDhlMElES0x2U2RSTEE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "BHARTIARTL",
+     "label": "Airtel"
+    }
+   ],
+   "time": "2026-11-27T07:58:32+00:00"
+  },
+  {
+   "headline": "HDFC Bank Share Price Rallies Nearly 25% in November, Reclaims India's Second-Largest Market Cap Spot",
+   "source": "Kotak Neo",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOVU2UHZZUXdOVjRVSlZEc2psdzhQX1RtZzd0QmtHSHJJMnZKUWRDU0ctYl82aDZZUVczdlVmSmlKNC05S21qTVlGa2tmd0UxRzRBSWpQaC1UakZMSUhjR2FEWFA1ZUtVc1ZUczcyS1o3Y0ZYV0pRbXhUSGJUZkx6bnpTSUxLWnktT0lTdWFQRVRwZ2c1alNfOW1VSUlNV0RJUWlVdDQxb0daRl9vX3RlMkZQN2c0Ym4zTHQ3cm1OVE9CbTJYZmNwaTBnODc?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "HDFCBANK",
+     "label": "HDFC Bank"
+    }
+   ],
+   "time": "2026-11-27T07:54:14+00:00"
+  },
+  {
+   "headline": "Airtel Africa Says Board Approves Repurchase Of Up To 1% Of Issued Share Capital",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZnhBekoybkxFaVVmdWhXRndBcVo2TzM1ZjJnWjJIWkZESDVVSnRrRkJHS3NPd01aX2tYVm9uc04yMGZvQXg0c0JyTnZCWm5mVmp1WVhsM0VwOU1fcnl4cjUtMnlzU1NZSDZtZlJhTG14NWFvdnpqMWhCVUo0eXBGTTRQVXZucVdRQ1FHQzRYNXdjbXhuWkhSQUZpamhqdnhtcGZwX2RSTC1hamFYRFJVX0ZCYmVETXlESTBOSDVLV0JhWkVybm9NRTFsaEpNYUFFWWg2VDlld21rblNFRnp2b25vcw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "BHARTIARTL",
+     "label": "Airtel"
+    }
+   ],
+   "time": "2026-11-27T07:35:00+00:00"
+  },
+  {
+   "headline": "AI Boom Rewrites Trade Map as Semiconductor Exports Surpass Oil and Gas for First Time",
+   "source": "BigGo Finance",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9uTjhNSnZ2a1ZIY2xtNXFMV241d3N3TlUxajh4aldWZ2hMWVVEbWRIaW1OUlVNbmwzb2pOTVJYczlrQUpVTVNRWkNLV2xTdUhyenhhNzZEVnQxY2hTaWxJRTJjS0dEbjBiMEFJTHRyZVg5LW4xaWc?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "semis",
+     "label": "Electronics"
+    }
+   ],
+   "time": "2026-11-27T07:35:00+00:00"
+  },
+  {
+   "headline": "Can Semiconductor Demand Sustain AI Investment Growth Through 2027",
+   "source": "KuCoin",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOekFiMFViTmJUWDhuQXpVSGJpMEVGMHJRYW9kWm83UG05dFE3U1hMTmZLOF9GV24zTmtsNjNDa1pLcXFHTTkwRUVpZUtlMkNOUDFaek5NcjJLNFpSWGxUYy1GZkFNX09zdE5pY3lQT1ZXTjlsbHF2dDFSRnp5bmhLNERRbHFtTDRYM1E?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "semis",
+     "label": "Electronics"
+    }
+   ],
+   "time": "2026-11-27T07:29:02+00:00"
+  },
+  {
+   "headline": "FMCG Stocks Dabur, HUL, ITC, Britannia have had a good week - Here's why they are in the news - CNBC TV18",
+   "source": "LinkedIn",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTmRiRnZONy1tdWR4VW43RXNCZzY1dFhick5od1YwMnhzaHNVMmtsRmdmVXIxZTY4cDRhMGhMN29qZVV4VWhBREk2RUxUQkdmbWhKa002SUJjbVB0UEVEbWhSLWUzMVR1ZzAxYW5HNVZKT2NpWHh3VklMdWFaUGtxSWEwSEdhVmJ4WUI3d3Y0NExDeFZmbDR4dklTTTJNbWtzZDRoWXFjNVdULXJWOERPaGRFMXd1UQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "ITC",
+     "label": "ITC"
+    }
+   ],
+   "time": "2026-11-27T07:23:53+00:00"
+  },
+  {
+   "headline": "Apollo Hospitals Navi Mumbai Adopts Muscle-Sparing Hip Replacement Technique for Faster Recovery",
+   "source": "The Indian Practitioner",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNWJxVU50bGV1SHM4c3NSWF9XLXZWZW1JcWdwbVM0YzlhMTdpd1UwX1J3RHExZzVvNHZTMk14ejRITjhhQklWV0RQRVVvUDZZeEVNUmlrWmFXemNWc0pjZEJFc1RqT2JtcUVTdkFhRXNYVG5jT1QwVExiM3VtTXRlUkNXZExpekVaNEtXNk9kQ1NVS0xnTnI3TGt1SmRLTENIT0VmN01KeHp3UzJ0VHY1QVYtdlBBV05KZWNRTkU1OTZWalpYR0w3MXJvTQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "APOLLOHOSP",
+     "label": "Apollo Hospitals"
+    }
+   ],
+   "time": "2026-11-27T07:21:27+00:00"
+  },
+  {
+   "headline": "Sebi looking into Tata Steel-APL Apollo deal, says minority interests key",
+   "source": "Business Standard",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbGF6MHJtVnU3SEd5cWMtWXFkMWdVY2NJdFdWSWZGOXpCUkxhWEZmbkI5eVBBWEFJYVN0NkVQU0hpSThsMC05d0xnUS1FS1IwYW1kQWx1QmVnZkNtY2RZOXIwNnFDZG54c0FYU3Y3dG95UWJ5amh4RDJGWndRbzhnUWxHZDFKVFdxWFJnVlRyeE15TFJxeW1HVWJQS1F6d005ZjZ5ZFJFRFVCWUh1Y3lrUkpIR1ZXUlBjYzIySXp6dDhIckYzODU5bTVjMmpTXzJxVnN2QzZR0gHbAUFVX3lxTE1fWDFaRVBXNE9vMDdxdERva0VLWXR3TFF3dlY5dk92SFFoSDNCZ1B5b0VtbUk2TVkwMlcyakhTeHN1SFBMU0lyMGVMZjJnOXkwc204Q0RmdmJLMXA2Q2RDSGRYLUM1aHhuNWJzeVFnekFaTHRxbjhUamwzUnNUbmdBRHlOdHhiUHJPMjNrSEVHUzZ6S29rSlVVaDlOYnpaRlRuc0MzVTZpZnN1eFpnRVhyTHlSLXNOSzA4eENEazJtcnlMM213SkJvU2tXeVpmU0xIdXlLWnREM09pdw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TATASTEEL",
+     "label": "Tata Steel"
+    }
+   ],
+   "time": "2026-11-27T07:21:22+00:00"
+  },
+  {
+   "headline": "Reliance Digital Launches Black Friday Sale with Up to 50% Discounts",
+   "source": "India News Network",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdXFOTEV6ODctSTJrQWtXNmlodHl0YnhhUERSWVV1SzdVaW9hS21JSnAzNGJqdEFpRjhXX3Y2WFItOUY2NWZ2N0J0ZW5GS2stUnBQVXAtRmlHaVI4NFNpOXRmUDd1VkZXeHY5R1E2bkpoaWdiQWpqdjZGcFhGUlNkWDBJckxUNk5lenByRzdYYlVEZ0w3aFBLRDFMRHJXVmpGM1Zva0hLNA?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "RELIANCE",
+     "label": "Reliance Industries"
+    }
+   ],
+   "time": "2026-11-27T07:20:35+00:00"
+  },
+  {
+   "headline": "Weekend weather forecast for Stoke-on-trent - 27 Nov to 29 Nov",
+   "source": "Stoke Nub News",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQY0tiSUdBVHpuVmJMOHg5QzczS2dSREpzQnBJUFlrYjBzaUhhXzd1SUVSNHRvcUFrU1FpV2h5eW5tQWdpdml0UDlPcXhqT3BFdnJzTlZ3QmgxUlhsc0ZObmdOQmt1R2l4Y1hoT1lFZlgtSUdidmU1QktEZWhCZHFxZVozUTdyV1ZyMjZZVEpEbGxUR05Ob3JhNFByTU5UQzZPaWJOcVFPb0NRenVz?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TRENT",
+     "label": "Trent"
+    }
+   ],
+   "time": "2026-11-27T07:17:05+00:00"
+  },
+  {
+   "headline": "REG - Airtel Africa PLC - Launch of share buyback programme",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYUtnVzNZeWk1ZmNBcExsaTZEcXZrdjFYajJHcDJ0RU9zZUxBQ0JjNnNZNUNSN2V2czB0ZVN4MlBXUWJRSkJJYWlWU3FnYWxpaVlRQ3VqSWpZQ0JkZGJIdDRGd2xBWEtXODhCNl9fMFpQZGd5enk3b21tUHNFRGVyaTduV1NyOExFM1pDWmVhb3JDb0R5QU5wMkZkczNlNURvZjhDcWRBSFBaaE91cldwbTJ3eTNfLW5xcGQwZ0RRR3lDQkcxWFkwSHduNA?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "BHARTIARTL",
+     "label": "Airtel"
+    }
+   ],
+   "time": "2026-11-27T07:05:00+00:00"
+  },
+  {
+   "headline": "Shivtek Spechemi Enters Semiconductor Chemicals Market with Electronic Grade Manufacturing Facility",
+   "source": "Chemical Industry Digest",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQU9LY2ppa1pKY3JNRW80aGxGMTZhdmxiR3l3c1M5MThpTGJlcTBBQ3FHdVdHa2hRSms3cVpENmg5eGtmSGhyVFhZYWNJZ09GSGpmSHhUcHBJR1BqUk5KbVRhVkZpUTJDR0Y1RHNibko4RWFWSGtpNi1wYXA0TDZIWWg4WnBRaW5selFxc3JoLXh5Z1I3d1pDTHNwT2Y0MzNiQVBoSzZCLUZXRC0xUU5PNmZRdjdBdjg1Qi1xOE80NGJQT0k?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "semis",
+     "label": "Electronics"
+    }
+   ],
+   "time": "2026-11-27T06:56:08+00:00"
+  },
+  {
+   "headline": "Tata Steel's APL Apollo deal draws investor backlash as shares slide",
+   "source": "BusinessLine",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVHZGal9Eb2ZyV05tT3VSM01nQlpLZC1iMmZzVkpfNl9YTUtYV1BBYXBYN3pGNU5QbUFjTUhzQjBDR01QLTZtdFFDdlNGNzR2dVJrS1JadEo2NS1BSE5zSU1rSFp0dmhvaFg3WmtNMzZvS296R0hyVGE4cmZWLVQwX3dFUlY0Z0N6OEhYRlBEeE4zQUxyV1FBeEVOdy1yOUNPVm1UYk1CcFY3NUk4Y043TFhPenNRbUtaR2d3WUw1LXBVT3lNSG5SSXZ4M0FVOFJYR05IbXRFNWs2OFRxT2Q40gHmAUFVX3lxTFBESmhMWVFScWh6SUdzX2M0bm9RNTBmT3d6SWNydUxEWV9tZ2pGWHFTWFRWdXVUVDhZSVIxU0w0R1pubWg4WE1vVkNBbzdVZ1hFUnBKLUl4N0VfUzdTQ0VrOTdVdjZqTVVKdml5RFhJZHJFVGc3VXJEQmx4TGNmb3pzdWxUM2swZFkxdHhMR0IxRm1iaG00WFhuaUx6a1NhR3ZqWVBwMjhtM2s0aVNTRTl1ODZCZHFIbnVWNHdTM3psU1lYVnFTUEVnLW5ObmxpSEJacllMZGQ1YVM1NHRnRVpsLURyNVh3?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TATASTEEL",
+     "label": "Tata Steel"
+    }
+   ],
+   "time": "2026-11-27T06:54:04+00:00"
+  },
+  {
+   "headline": "Sebi looking into Tata Steel-APL deal, says Tuhin Kanta Pandey",
+   "source": "Fortune India",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZjhZM0pOdnQyWGh0UnEzRkFhR1lzZ1U1T0k5MkhOa2E4QWVwc28wZ0hBLWRrdW9mVUpWdG9UUzdLTm9pRDhVMngwa2U5anRYTFpxN2h3eFFha2s1VUhFZlJlMlVNMEEzOUxXNlB4ZVhUZFRreGxoc2Z4UnBWT2IyVEhyZEJzY2FXaUE4azNHTEFpcmhCMHdCN3Z6cHM0TnJXeXJ5endpdnnSAbYBQVVfeXFMTkpJVWlBTFFwZDVsVHhhejRZZVg4LWdrdXJfdUNqbG5FZ2hvZlVzUTQyQWZFMHUwVlpUS1M4VkNrWDNNZ21iOXVTXzhYRmQ1dklGYzBEeHh3NkNuNkNHUW9OdjctNjl3SzFfY0ZZWVM4UzAyYjBwOGVnNFFZQV9PMEU1RFNTME1JWlJOVllCcGlGR2FDYjVSWjNVOXN6MUVvQy1BOTdnVWdvM2pmOVctdUgxT1cyT3c?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TATASTEEL",
+     "label": "Tata Steel"
+    }
+   ],
+   "time": "2026-11-27T06:42:42+00:00"
+  },
+  {
+   "headline": "Central Depository Services (India) Ltd Sees Significant Open Interest Surge Amid Bullish Market Positioning",
+   "source": "MarketsMojo",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOSmE5djhYYXJpOUltNHFwVGRvdDVBYWo1M2dhMzdubGk0MWlLbTA1SUVGc3VaMUNZM2JXeHJKMlVscHVfQlhDMHUwd3RaamFPczJsOFhIQWMzU05qR0xrTl9ZRm92bmtLQnFhYUE4ZzZUdFlDMzQ4RDJ1cUM3cExYWWtxcURkRzRDWjk5bV8yV1hLUEhXWVlRQThuTWpESEd6LXlXcDBIQ2RfUDBjMVM5MFo4YU9zRGtkRWRoaHV4b2lXMkh2dzdHbk9vVTg5T1Z5N0FrNXdIeGxkTE53ckFiWlFXajc4QUVrX3FPT1IySU5PWHIySGMw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CDSL",
+     "label": "CDSL"
+    }
+   ],
+   "time": "2026-11-27T06:40:44+00:00"
+  },
+  {
+   "headline": "How Regulatory Reliance Can Help Expand Access to Cancer Medicines and Diagnostics - UICC",
+   "source": "Oncodaily",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9IejRuOTI1c1Nfd0h2SzEzdDZWWnljT1dOTUtCU0pSc09XVTMwbUVMZDBwbURrdm5JSW1naEJSTmd2Nk9qelI4X3hWbHJVakZzY1Vv?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "RELIANCE",
+     "label": "Reliance Industries"
+    }
+   ],
+   "time": "2026-11-27T06:31:52+00:00"
+  },
+  {
+   "headline": "How Stoke-on-Trent College is keeping Neets in education",
+   "source": "BBC",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nZ21XdGZ5LVVDS0ZLYmNjMU5HbklkbEtkeEFiaFhYOHNaeHBNVFVEdjJXc2xTem1lcm0zeDMwWXYzYlo4UjQ5YWdKQ0lERGMwRXNvQlliMnRqaG8w?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TRENT",
+     "label": "Trent"
+    }
+   ],
+   "time": "2026-11-27T06:30:44+00:00"
+  },
+  {
+   "headline": "US Warns of India's Reliance on China for Antibiotic Ingredients",
+   "source": "India News Network",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZWptaHJFemE5VG1ZREFra2czSnVoWk4tVU5UOFNJbXhPZUZkR2lkOWJiTHpIeXJ4RVozWEczQ2p5bjF5MjlSN3VsRDNEcVpUV1dIWHNzb1RISjE4VmhYc3ZTbGlfZEh0YjBqZGRoSVozaWQ0OFJES3VGeVNLNGdSTF9LMlo5T1VOcDAzUzlSQ0xsQmI1S0VuZnlLbktTQQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "RELIANCE",
+     "label": "Reliance Industries"
+    }
+   ],
+   "time": "2026-11-27T06:30:35+00:00"
+  },
+  {
+   "headline": "Lady Bay buses to divert on Sunday during Trent Boulevard closure",
+   "source": "West Bridgford Wire",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOLW51OVF3TXNOeW9BQXdvVWpkVmJxbkNZZDNFUlE1NHl1bzZIaERqQ3RpVVFvbExRZUJDS1hpSzk3YkY0M1lnV1B3RVFpVEZHUEkyaWdndzJqdVo0bGlnVEZqNU95V2syRTRNbVdHaXNhQ3Nkb1lEV2tBeWE2aXV1YVdXNlZHZ1pLVlhjT2o2eFgyRFc1ZEY4Vk9lOXo?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "TRENT",
+     "label": "Trent"
+    }
+   ],
+   "time": "2026-11-27T06:26:48+00:00"
+  },
+  {
+   "headline": "Maruti Ertiga Prices Increased For All Variants",
+   "source": "CarWale",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdHBlQXRXNDJybU1GNkc2QjlONHdyOTdSUURwekk2bldBTTFoaVVYbVBwWlFrNms3VFVSYTlYdm9BbDdCS1RKZ0Z5UkZHck5ON2hYRTZzUFduVlpmckdiZEhRcEtvaFpkVm1ac3g1cGh4Nk80ZWctdHRrenlwQm5VNm1CMA?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "MARUTI",
+     "label": "Maruti Suzuki"
+    }
+   ],
+   "time": "2026-11-27T06:25:40+00:00"
+  },
+  {
+   "headline": "Suzuki unveils Ignis EV with 310km range, battery charges up to 80% in 25 minutes - CNBC TV18",
+   "source": "LinkedIn",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSzVGMGpJZzNld2p3Wm1WQkg3SS03QWd1ejdRZ2tWbDJSLUNEdkdDSTV1SWpMcWFOWktwcndKOGdXLWExbnhTZUhUSWs4NWx1OC1qWVpMOTBzZkJmWldmcE42cUp0QWlWXzNrZV9ubGxFZk1ZcnNMb1gtU2hfTWhHQWF1UWUyNk55MVNINjk4UkRXejZRYzdQWVVtZ2FFaUw3WnMtNU9mMkVEaEl1dDl2OWo3TV93Zw?oc=5",
+   "tags": [
+    {
+     "kind": "topic",
+     "id": "ev",
+     "label": "EV"
+    }
+   ],
+   "time": "2026-11-27T06:19:29+00:00"
+  },
+  {
+   "headline": "Dixon Technologies Share Price Rises Nearly 3%; Read What’s Driving the Gains",
+   "source": "Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbnlLaWQwOHZaZENOaUl3N3hTS2JGRVZpRFhoMlNmOENuZjVNeE1XaDhrUllodF9PUEltSE9zZHJtVnFnSjUzWjYzWk4zZlV6TG9sSFJ2OG1rcGJmcUQ1SW9SX1hvNTBaNUNOYjkyc2FuRXdBUWpGLTB3VmMycWo5VFBNTVNnRHlZaWpRX2pVY2ZJS3FhYmU2d0JyYW9UdXRuYmJXd1hmcw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "DIXON",
+     "label": "Dixon Technologies"
+    }
+   ],
+   "time": "2026-11-27T06:08:16+00:00"
+  },
+  {
+   "headline": "Regulate the Reliance, Not the Tool: The Constitutional Case Against Banning Hallucinating AI in India",
+   "source": "www.iconnectblog.com",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdk5zcm9pdEJkZEpkRUNxVTNpb3Q2OUo5ekVlbWRjcTRhVzlucG1nOXR0ZnhOaTdOd0wtZnR3dGFGdG1nclJ2Y0lzSTNaZmYxX2tXYk15NGI5aEpVVnVLVE9yUy1xMFlHQWJTMDBaNmpRTG9pUUFtaF8wMzI1R0xVYWVGdlp3cnpUcXlLeThPS1hxajJnNWxvanV3XzJqRFpSbUpLei1CRmhEQVl3ZXRCSFdPc0xkMUs2elpnbmFsZmZzR2E2V09HOEZR?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "RELIANCE",
+     "label": "Reliance Industries"
+    }
+   ],
+   "time": "2026-11-27T06:06:12+00:00"
+  },
+  {
+   "headline": "Maruti Invicto Becomes Dearer: Prices Revised",
+   "source": "CarWale",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8xWW5lSFFPUll5V1NQdWE2ajB6SzFiQUJGVTNmMUQxQjNZRF9nTEo2cVBBSWtjRDVfcTVGOVNHd0lCQUFBUkN5Um9pdnhtR3A0T05uMlQ5UDN4eUUxa0RzYVNaTGNqS0FDWHRYQzJIa3Q0M2RKZ01HbWFKbXpIem8?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "MARUTI",
+     "label": "Maruti Suzuki"
+    }
+   ],
+   "time": "2026-11-27T05:10:01+00:00"
+  },
+  {
+   "headline": "IT Stocks Slide as TCS, Infosys Drop 2% on Profit Booking",
+   "source": "Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcllwbmJiX19fSDQ3SnZFTXFXMFFweXBaRGtuSUZHWFIxWjAxbnhMRTc3QUYyNTFuR0JEVTdNeFo1N1RKZEIwX05MWmVIc0ltTEVtZkxYai1PWF9CZVd1RTdFSXhQZWp0em8tcXh1d3ZQM0JQZUQxWl8yOFJNR3lqOGYtR0FwYXVDV0FmZFNB?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "INFY",
+     "label": "Infosys"
+    }
+   ],
+   "time": "2026-11-27T04:56:47+00:00"
+  },
+  {
+   "headline": "FEX: FY26 growth set a 5 million-ton FY27 target amid persistent cost pressures",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPYlRGazUzQnJ0b0I1ZTFZdWxjNW1UVUo1cGtRLUdIUG9fMUNWZjVKU2IyTkVubnZYcjdOY0JxY3dDZTduQXNJU2tYUnl0Y2VSeWczX0YtTllFRHhLODEtcENIbGVKenlraklfSktaLXdwLVJKVC11ZjFpZUhHMEhiQ2IzdmVDVnB5bi1rc21Qb0syb0RDRk1QV0VaNWZUMk1BMFNkaThNYWtCN0Fkblc0Wk9Ob2hTLWprSHNjclprNjk2R1NsNEd3TGlRcWdJR0VUTTVEd1huamZ1OG11ekRNMk8xVEhibjY0WkhVSk84R0t4OWRKeUpDdQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "PERSISTENT",
+     "label": "Persistent Systems"
+    }
+   ],
+   "time": "2026-11-27T04:51:00+00:00"
+  },
+  {
+   "headline": "ITC takes inclusive packaging forward",
+   "source": "Packaging South Asia",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQWl2Q3FNd0xmZlBjR2dfaTQ5YmcwTzg1OGVJSHN5eS1qZjBtc0l4aUZIVGNaNF9kX3kyS3V1UjJEN1R6SXZiZjNxR3FBVnR1azVnN3dQVVZlNXFrdUlKZWh5YVZ3QU1xdjh2YW1nWUNWXzIyYmk2dmFfQk5qQ1VXZkxwSWI4MGVYcVRsMVFXa2FUOTNRdU5GUExB?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "ITC",
+     "label": "ITC"
+    }
+   ],
+   "time": "2026-11-27T04:50:58+00:00"
+  },
+  {
+   "headline": "Video | Pharma Stocks To Buy | Vishal Manchanda Picks Sun Pharma, Cipla",
+   "source": "NDTV Profit",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTDNWYm1BSVBmb2Z0TWhwNzZHaG9rXzE0OWJ0RU8zWk9nalk4NVU1TTZCQUttOWljZ2JWTHFzYktENnpzUm00QUlCcEh6TlZHUWZsck56bFlTUXc0UEZtTXoxaEVNQmVobnZMZnRjZ0RYTTZFUHpwdGdsUUtsbGtVcGxZeWhaLXRDQXdzRW1CWW5XR29aRVkxSmdrNlVBYzlLU19YMHJtam9rWWsyY3VMTg?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "SUNPHARMA",
+     "label": "Sun Pharma"
+    }
+   ],
+   "time": "2026-11-27T04:43:43+00:00"
+  },
+  {
+   "headline": "Sensex Today Trades Lower | Nifty Below 25,850 | TCS & Infosys Top Losers",
+   "source": "Equitymaster",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNS29qbHZCcmtEQjRjU3R4RjFsVDlybHdHazNGcEZVRW9mazJfOG4zNWJmSzU1a0EwX2l0aGNjdWRVb0NRSllxcll0QlpSekpHTlFHbXlxSEphdHpwdVhodDVaMWlkUVRMWmxLOTVpVFpCemxYeVV6LWwwd0hyTU9RUm1sNVdXRmoyRHNENkNmMmUwZXZhNjFMYUhGSUJzOU9veEJTRzl6VEYzRnR4Ung3dGN4QVRtV3h4RnhEQ0U4UTJuWkIzZXd0b0pB?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "INFY",
+     "label": "Infosys"
+    }
+   ],
+   "time": "2026-11-27T04:30:58+00:00"
+  },
+  {
+   "headline": "Top stock picks: SBI Securities, Bonanza Portfolio recommend Wockhardt, Infosys, KFin Tech; Indus Towers a sel",
+   "source": "CNBC TV18",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaDViTHYtNUdPRFFBMVVEeDBiSm9ZdEFBUHFleVVMQ1NYY1JEbDkzLUFUV0FNajl6UDVISXVBblhlWThyTGRHUlhuLXhQd0V2Mzl0WmZiekJ6OGt1aXlUSFVKemZpdXFDM2o3MWV6UVBTSjhKWHNhMGVlWDU0aHNublgyTHlwU2ppNU15S2RpNTgwUEFXZjhNa2tzb1N4Rk1OdjFQQ05SNS1Db0N1cHdCcHBLWnY1azhMSGZPS1hfc1ozZThKOXhGTk9KVEdidXhuZGMzSFNsRzl5eTTSAdsBQVVfeXFMTmg1Ykx2LTVHT0RRQTFVRHgwYkpvWXRBQVBxZXlVTENTWGNSRGw5My1BVFdBTWo5elA1SEl1QW5YZVk4ckxkR1JYbi14UHdFdjM5dFpmYnpCejhrdWl5VEhVSnpmaXVxQzNqNzFlelFQU0o4SlhzYTBlZVg1NGhzbm5YMkx5cFNqaTVNeUtkaTU4MFBBV2Y4TWtrc29TeEZNTnYxUENOUjUtQ29DdXB3QnBwS1p2NWs4TEhmT0tYX3NaM2U4Sjl4Rk5PSlRHYnV4bmRjM0hTbEc5eXk0?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "INFY",
+     "label": "Infosys"
+    }
+   ],
+   "time": "2026-11-27T04:05:21+00:00"
+  },
+  {
+   "headline": "Britannia, Nestle, ITC: FMCG stocks decline as SC orders separate warning labels for high sugar, salt, fat",
    "source": "Upstox",
-   "time": "2026-11-26T01:52:12+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1haXVDV2V3Wm5yQXBKZFJjZjkyQ0syd3BZWnRJZmo5UEdhckVTeTViZWtfVnkyRF9LVGRwSXZwMEo4Q1lUSDZfUzFlQmM1bEJhaFZEMXhSRHQ3S0h0THNBdXBB?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQdWhEcXp6QzBCYU0tRUl4UzZSYVc3Q1ZaMnVXYlN0Yms3MXl6d1FnVlRpVDBGT1ZSazNNa1R6bjZiZHNPV3ZjZWx2THgxa1NMaFNvMjBndl9qeDg2OVhMYUUyMnB3elpFWWhjajhkUEp0aTlWTHlUcE1GNXUyMjVJNFdTUklGdkJQdWRlWUpBeHlHWEJQNXZGVDZKS25hNHdUakpTT0gtUzNXR2VCRDJHU0c1aGc3OHZ1bmpJX0NZM2lDc0dmbXc4cFpXMTV4V21FYTFfUm5kdHZkLTQ2T1pSTnBUSjA1ZHZPeDQ0OHJjMy1EV1U?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "HDFCBANK"
+     "id": "ITC",
+     "label": "ITC"
     }
-   ]
+   ],
+   "time": "2026-11-27T03:50:13+00:00"
   },
   {
-   "headline": "BHARTIARTL Share Price Today - Bharti Airtel on NSE/BSE",
+   "headline": "Infosys First To Reach Level 5 On CMMI AI Maturity Model",
+   "source": "SMBtech",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQd1lCNDlqOGVlWTk5dzVjS3daNzdYRm10aUVmR2I0T1l1c05UbG9XS2hjaVlJcGlKX3Q5OUdzVnpXa1UtSTZ0UndlLVVtdzVTN01wbDRoUFMtNllHV0JMeEh6VVcxQUxZN0RCWEhabG02WFBQYjR5QU9IRUJGUDhuUXZJVG15dWdW?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "INFY",
+     "label": "Infosys"
+    }
+   ],
+   "time": "2026-11-27T03:43:59+00:00"
+  },
+  {
+   "headline": "Tata Sierra EV vs Maruti e Vitara: Bharat NCAP scores compared",
+   "source": "Autocar India",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbExHcm9ITXp4NFREOUJjRTI0X0gxUGV4dGZ1a1NhOG96OVhtclVVMktjRUptZlpRWXRGel9uZ1oxWmRkZFlRc0tHcDVUajBPUWdJWVN1VDNERHQ0RkQxcEtFeHZHUVRvUU5VUk9DTFljLWFORi1OSU5tRU94MWxua2hhU0hSNGU0ejVTd2Y3SE1Bblh6c0ZYdC1TM3hWMGRFZVdtLWVIWmRoazZGUWFOcNIBtgFBVV95cUxQRjdGY2U4bnF5Ymh6b1M5dXdreS1OUy0yT1RzbXZ1RVF4NGh3V2lsZGJRV3NZdldpakdOZ3MxdklRM0VSZjc2bjhXd3FrNW9XdXNKNUxqWENoTThZVTdfM09oNTQ5Rk8tM0Z5TTNSU1l5UVppX0txeWFKZUowd2VRaTVUU2VfOUpCSDRzcnNjLVBlQlc4R0g1RVJYbkNoMXEzaHRwMkRDV0k4RWtBenljdEdpNWtkdw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "MARUTI",
+     "label": "Maruti Suzuki"
+    }
+   ],
+   "time": "2026-11-27T03:30:00+00:00"
+  },
+  {
+   "headline": "Kaynes Semicon, Vishay partner to boost India’s semiconductor manufacturing",
+   "source": "Communications Today",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWlRUNnh1Q0VJcVUwYm1FWC1MSVlyWWNRczZlakdITVZuZTFLMmUtNncxcXFvMmY2S0dLTjlNUFZyMTlSVWh1UFlYTGpkRWxMWk83czJ2enFUMHF3YXNKTEczb2oxMzdENUNSVHlyUGNTckhEem1DOFM5TzNVWlNOUUhUZ0FTS205NjlGaUVFN1RpajRDSHVId1hvb0VGbG5rVEZpZWZiZGpRTndZNUE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "KAYNES",
+     "label": "Kaynes Technology"
+    }
+   ],
+   "time": "2026-11-27T03:19:46+00:00"
+  },
+  {
+   "headline": "RV Stewards' Reports - Archie Alexander & Matthew Dixon",
+   "source": "Racing Victoria",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcVpkZnhhcG1YbXFTUHM3TXRKWERnRmU4UU85UlQzR014YXc3SkUyTC1Fckw5X3lWNEZQTGpiclY4U1k0amRwU2pneW13VTNVczdZbGtoYXJZZVA3NlNWWERJU1NtRlV4NTV2RVJaNmpacGlKSmQ0bGVsSklUVjRYMlQtb2pXc0szQU1uZkdxWQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "DIXON",
+     "label": "Dixon Technologies"
+    }
+   ],
+   "time": "2026-11-27T03:02:06+00:00"
+  },
+  {
+   "headline": "FMCG Stocks Dabur, HUL, ITC, Britannia have had a good week - Here's why they will be in focus today",
+   "source": "CNBC TV18",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPNzR2aHloYldfYVlsUktXU2hzN3JfQ3pEVDA5VWFzVEg1ZVhMaDhySlNmNVpmTUh4Sy1pYUxpZi1GSDhRbnZmYlB3VndTUl9VOFNFZkhQeHphNU1fTVpuOXNWa2EtLTZEWDJBQmgwT0pESHlnQmllU1FTcG9hbDZEX3RteXFWU0ZLMlBoU3pmd0kxTnlYREZGTTl0Y3lUSlZqVURUNlRTa1Y4NWsyZ1FoX2NZV09ZV21OZTFCWDE4ZERQeXZ3QnBJOGRDdG9QakJReFJILTVHRVBISUxhM1MyR1lDazVUUTFVa2dwdnFFRGZ6SE1Y0gH0AUFVX3lxTE83NHZoeWhiV19hWWxSS1dTaHM3cl9DekRUMDlVYXNUSDVlWExoOHJKU2Y1WmZNSHhLLWlhTGlmLUZIOFFudmZiUHdWd1NSX1U4U0VmSFB4emE1TV9NWm45c1ZrYS0tNkRYMkFCaDBPSkRIeWdCaWVTUVNwb2FsNkRfdG15cVZTRksyUGhTemZ3STFOeVhERkZNOXRjeVRKVmpVRFQ2VFNrVjg1azJnUWhfY1lXT1lXbU5lMUJYMThkRFB5dndCcEk4ZEN0b1BqQlF4UkgtNUdFUEhJTGEzUzJHWUNrNVRRMVVrZ3B2cUVEZnpITVg?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "ITC",
+     "label": "ITC"
+    }
+   ],
+   "time": "2026-11-27T02:53:35+00:00"
+  },
+  {
+   "headline": "Zydus Life, Sun Pharma, Alkem: Pharma stocks in focus today, NIFTY Pharma up 13% in one month; latest updates to know",
+   "source": "Upstox",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPeDRHd0wxNTdodURsU3V1RHBPdVJmYjF1LWtZQ3dFRU9lNWNOOVdHLWxHZGY1Q2J0R01KdERUYmpsWU8ySUgyMndHdkxZQkRtaThrNGlFOXRwOEpEbHhuZUZtQllja2F4M2FIck9qN3A0Z2N3RmQ1WkpiVnhCTzgtUnI0TFl5LWtYSTM3V005UHR6WFYzazNUcWtVQTZBbzJESkF3UkNzcUd4MFdhN2pNSThIUEVJNFIzNlhmdUFRNTZzazB3Ynp2aDl1cnhURVdGVFo5dlJUQnR3YTlVUERRNzVtWXlmUE5vc1VhdUk4ZjFOMU9TbVNILXVUbDRveEk?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "SUNPHARMA",
+     "label": "Sun Pharma"
+    }
+   ],
+   "time": "2026-11-27T02:53:27+00:00"
+  },
+  {
+   "headline": "F&O ban list 27 November 2026: Stocks in ban and MWPL watchlist, Kaynes Technology India at 99.74%",
    "source": "scanx.trade",
-   "time": "2026-11-25T21:18:21+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1NenFfV0tfelcwTUZ5SVFva2hGZUdqekowbmVqMXpIQnFRVkgwakU4MlpTUHNSVzU0Z2dXQzRpNW1zVl9pVndxWFVSRzhKTnhPWnVqa09hbUk?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd0pLWmIwR2ZOSi1xUHJVWFFGSk1MYi0xLUNvTDFMb3VqdWd4cVB5aFBWTEFxVENYaGlnTWxaNDFCUktvUWJ3ZU82aklnQktPZjdYcUd6S2ZhSVZiaEc3SVpjQ3dxVVlMUWxFSlEwQVpiRGRncUtBNm1YSnNGaHV6MHI3LWg5d0JMTC0wQVF5aExaTVNNSXRDa0E0aXNGUV9oX1dEaGdoNzhXSU5rT0l5OGw5SU5BNjFob1JYTG9YbVhpUQ?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "BHARTIARTL"
+     "id": "KAYNES",
+     "label": "Kaynes Technology"
     }
-   ]
+   ],
+   "time": "2026-11-27T02:08:01+00:00"
   },
   {
-   "headline": "RBI sees India’s growth resilient at 6.9 percent in FY27 despite West Asia conflict risks",
-   "source": "DD News",
-   "time": "2026-11-25T19:10:26+00:00",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQ1pBa3VGRVNNZzhfQkthWS1XOF9sSmxzR084NFkyVHBuNXVzS1VRY3hDbXFCTDlfRnhZV0Zma1pHdXFPdkdIZ3hIMkZxZF8wU0NJTmFwYWRwS3B0WFBDMGhpTV9zazNMLVVtNHduRGFNeXpGam5SZGd4RWJXTnJVak16dlYxQW1nQzM4WUZxTHFQOXotUXQtLWk3MXVsZ0h3V2VtQXFhbS16NF9BdVNqMGY3aXc?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "rbi"
-    }
-   ]
-  },
-  {
-   "headline": "India's Bharti Airtel signs $130 million data centre pact with northeastern state of Assam",
-   "source": "Reuters",
-   "time": "2026-11-25T15:27:44+00:00",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQlU0UjZ2NFU0cjJCWlRHNTlHNXpFU05kR0Q4QlFKemJWYzVBWEV1SEhjeVl6RGRCWGgydTREejJyN0RSME1vWHNPSjFIVUZSRE9FMFpXeDBLcW9jajNzYzQ2VEp4czQ3SXFFcUtSSXhDTlZadFlpa3NuaGJFa01EcnVEckxXNnFJRGhxNnZJTnJGMlh5WHBlNHpueEdjVmdJSm1VZ3JYOTJqSFhISVNIdkkwQTByczhPQTdXYnZXODRWbGNuX1E?oc=5",
+   "headline": "Sun Pharma stock: USD 4 billion loan planned for Organon deal",
+   "source": "ad-hoc-news.de",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZlhrU0U4V0k5SDFuaXVUY0JEOFI1cEFUTjFiVWx4VDZDMjI0ei0wekVIMGdaQnRGN3ROczM2MWJxSHZKOUhzbkoxUzNlblNIMWw0ZkR4VzZsclhTZUNRQ2Z6Y19oTkFDRnRoTWZQTndLMkR1Unp4OGJZOEJQU0ExSV9uSWhsTm0ySEhCVzg2VlNpX2xSLV85YUhHZ0kyYjd2WWhFakRWVDlnR2YtRmlmV1dCNTBRWTRra3Br?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "BHARTIARTL"
+     "id": "SUNPHARMA",
+     "label": "Sun Pharma"
     }
-   ]
+   ],
+   "time": "2026-11-27T01:43:53+00:00"
   },
   {
-   "headline": "Dixon Technologies to host virtual investor meet on November 30",
+   "headline": "Apollo Hospitals stock: CEO exit brings leadership reshuffle",
+   "source": "ad-hoc-news.de",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUUNkRHFnLXEzc3JlMWV6MnZEMFpzT1JFVlNUWFVMM0J4Rk53V1A0V1lDNS1wRUdJTXZPV2dXTnBybzhuWUZoanZiVGpxUXJYNVd5ZGduMldDUS1Yb0lvazktWHM0aEQ1MG9kS2lhLWkxNU5HdUhheUlsd0ZCY2QzaEZFMzV5NkR4Y0w5VVhsVWdfcTB6TDBkNThnMnhBWmpkUkRYYTZfYWkwS1NhekpXc0FSemZmR0swZXc?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "APOLLOHOSP",
+     "label": "Apollo Hospitals"
+    }
+   ],
+   "time": "2026-11-27T01:27:37+00:00"
+  },
+  {
+   "headline": "Kaynes Semicon plans fourfold capacity expansion through Vishay joint venture",
+   "source": "The Economic Times",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOUHZIMzNqSlJyRlRiNC04WEpiNkFJUU9LdjVLX0JFS3Q2b0E3eVpOeGtSWXN1WktaT1dWUUVURElSUGFKdWQxbFZVSTNZOFJKMk5hWE95amVwVUlmemdSQmFFeGJqcXk0b3N3UjRsUFZQZm5mNGQ5NjMwMFJadnJKN2VsUWhYcVVCdExVQjdjb09JRXNpdzJ6M29RalczQU11THNPU2F0UVljeXVVWENfaE55bjY1U0xIdnd4SHZ6WTFxVEd0VTlnendRbkNlbkdVS1BZNWllUFHSAd4BQVVfeXFMTkRNZEx3RkluVlpWbklSaUxZVUFHTWRmTllYZTc5dnRLUE1JX3I1cXVnUVhKUnNHS0JLcDJDUTRXUDlXMXhpSmVoajN1UzhPZ0p2OUFhenI0MzIyeU01eFBia3hIbTlvSkVMaEd0c1hfQWdFOFhPRi1CZ00tY0EtdGRNeW9mM1o3bHFNOXF2N25Id3Fpc0FJTTEyQTloY1FRUzNJSGRwYWF4TFUxdWZWRlVsLVdseDZIWWhsbVQzM2h0UkxySnhNWFNmSVhoVlFQLU1wRE5wdXRoa3FBN2x3?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "KAYNES",
+     "label": "Kaynes Technology"
+    }
+   ],
+   "time": "2026-11-27T00:30:00+00:00"
+  },
+  {
+   "headline": "Japan hails Oman’s “persistent” diplomatic efforts toward stability in the Middle East",
+   "source": "アラブニュース",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdkUzSTF4RlRudzB1eGFMdmNOUWRFc1BBZzRWUmlKb3AyUDhHQ1oxdU1EZkF2c0l2Y05MaUhhalZFWENFSVlRZWhvU1JrZENQMXdaUDd1ZXVCMERqVVlMbXJjU0FvX204V0ZBQUhtb2pVZjB5VHk3UlhjaThwcHNtcmxNOE9UWFpaRTdmM3dsQV9ocDNZWUdjQ3AxQnJGMGpWaklzYVpnMjhPSllYTENJRUdob2M2a05kZFRLVi1tUzVWZw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "PERSISTENT",
+     "label": "Persistent Systems"
+    }
+   ],
+   "time": "2026-11-26T23:52:59+00:00"
+  },
+  {
+   "headline": "L&T bags order for 300 MW/900 MWh battery storage project at Khavda, Gujarat",
+   "source": "Prop News Time",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaExYNTJkQmFYN1RFRkFvUi1WdzNDdWNZdmlrOUdubXZ1U2dWVzhHcUFubktCbmtSOFJnRlAtMktYVzJTX2hTcmNNX3A3Q3V4bzF1Qm85Z2RyT19NU2U3bXBnUVRuVl9ndUZBeWNoamF6ZUM5aGNodVhJbUFZbU1HNFBxeUktYUhzRmhXOElvUl9Oemp6bm9JMk1kTEE1SmhGeTY2TjJTNTQtWHlNWjZPdDhvNW9SZlRqVEJ0Zk9Kbld2cVRhTkE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "LT",
+     "label": "L&T"
+    }
+   ],
+   "time": "2026-11-26T23:49:45+00:00"
+  },
+  {
+   "headline": "Second Hand 2023 Maruti Suzuki Baleno Zeta Petrol Automatic (AMT) for sale at Rs. 6,90,000 in Rajkot.",
+   "source": "CarTrade",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQX00xeUtkd3I3MUEyMVU1RGIzc2c4WlpkV1M1RVNvWkZtTkg5a3lvd21XQXhTWGJiUkUxUl94b3NxSU8td0lZMUJFUlVEUUtia0F0QlFVckk0NlJ3VUVfUDN1RTJZVHlTVnVONFFCT1ZPcHIyVEhsUVl1cEJFZF9zYXB6alhIdw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "MARUTI",
+     "label": "Maruti Suzuki"
+    }
+   ],
+   "time": "2026-11-26T22:00:50+00:00"
+  },
+  {
+   "headline": "Equities: Tech losses narrow despite persistent AI risks - Commerzbank",
+   "source": "www.tmgm.com",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMEswWlJOOG1jTE5FdjN1QllSS0xHSmdLZEhVaG8xWHdST0NnRVNzVjNlX0lBSzZDSWd0Zkw5UWRNSGU2SXZ4UXJvOGgyX2dlbjFMcEZ2bjJ3aUw1bTNReDZQM0p1aF9CM21selI0bldIelpibDlIbTk0MVNSLS15cTRhSGg3cnBUSUFxaExEOHNkWTB0MDNrV200OXFMcnBVZHU3SFpOUUNUekthNFRqdmp6THV3MWRmMjN6QnlpUWZPM3R5WUNLZVpDYw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "PERSISTENT",
+     "label": "Persistent Systems"
+    }
+   ],
+   "time": "2026-11-26T18:05:20+00:00"
+  },
+  {
+   "headline": "Sun Pharma FY26 revenue up 12% to ₹582,201 mn; EBITDA margin hits 30.3%",
    "source": "scanx.trade",
-   "time": "2026-11-25T11:21:34+00:00",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWE43cmxsemFLYnlRcmlmaG4tdlhqSWtnOUZvMFhYa3FwY2VHRmdra2tyb2d2VWFOcTdrdWJSVkYyb0xVc0Q4VzAzYVdLRGFpOUhncXN2ZHN6eGNNZy0zbkppekE0T0RIR3pzcVc5ZVhjWWxUUWktMm1qVHc5d184bUtFZktyVXhzUFFqT0M0V0FuSk5VSk9tVTBWVjRXazIwZEVtcW1YQldlb1J1VllYMThic3Y?oc=5",
-   "tags": [
-    {
-     "kind": "person",
-     "id": "Aruna Jayanthi"
-    }
-   ]
-  },
-  {
-   "headline": "HDFC Bank Limited (HDFCBANK.NS) stock price, news, quote and history",
-   "source": "Yahoo Finance Australia",
-   "time": "2026-11-25T07:48:26+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80THE4Tnh0UmxseTFGd0VrenBtcFp6VVNNWHE3aEUtd0x0dDluMUstTUI2MUx5Q1hiek9HWGs2QXhRRUZ0bS1xM1FGZVNMY19jZmZyX09LSjZ6SmM?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdGdRSF9UVTlSYU4xUUl6b0hpbkFqS2dCSmlsTFNJS3VTcnVVM2RXNFhpZzI0RFhKVmwtazVmdHVuVllyZW1EV3lpWkZ0VmdLUkRZRi1pdXkxNlprUDJqckhITzd6R0VTdHV2YWhhOEV4aHNfU2t1V3NyeWFTUW9tQ19UVFNDVlltYTg1TG9OSHlyMm44dXVoemV5X3U1ZlQzZTlQeWtJb19semtOc0poZmRzRnVnTmlkbzVCbUl3?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "HDFCBANK"
+     "id": "SUNPHARMA",
+     "label": "Sun Pharma"
     }
-   ]
+   ],
+   "time": "2026-11-26T14:52:21+00:00"
+  },
+  {
+   "headline": "NIIF Infrastructure vs L&T Finance: Which AAA Bond Yields Higher Returns?",
+   "source": "FlipItMoney",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObTI3SVFMUXgwMnZGWmhXY1FQd0FYcUNQbXJmMFl4UVhOZkNBTDJwbXRWM1FGMncxS05ab2NXYlptMlhtWVBINTR5ODRLSW5iZHUwOF8yS1dkcXM5ZGZUMGVSa2NYOXpxbW5nZnlxcXlfRTc3UUY3ekJKN3J4bzJzWEZWV1o1YkltcTBUbTdXTWVfMmNXWlJEYlVUbVF3UQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "LT",
+     "label": "L&T"
+    }
+   ],
+   "time": "2026-11-26T12:32:13+00:00"
+  },
+  {
+   "headline": "Deepak Narang Appointed COO of Apollo Hospitals Gurugram, Dwarka",
+   "source": "eHealth Magazine",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFX19TSUdRVHpPNjVLUGptSnVtSmpkdUo3YzBUVV85aDdaMnZ3d2QyRkU5WnZpWFRqVmt4dlpXQTJJdVRXcldDNzFoY1VjWk5qaE9aTHJOZ0xyRS1LMGNJbU54YzNPcGhVb0ZhTGhxQU9aWEE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "APOLLOHOSP",
+     "label": "Apollo Hospitals"
+    }
+   ],
+   "time": "2026-11-26T10:50:16+00:00"
+  },
+  {
+   "headline": "Building Material Stocks Under Rs 10000: JK Cement, Supreme Industries and Polycab India",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB2Wm9qWE9iV3VvSVU3ejdXVGQ3TEVsVzFjaEdZM25hdmZHODRSUk9Pc2s5dVJJWXNOLWZMRkVjdDlxZVJvVWd3am12R3ctR1dCeko2bE1MWFVjbUlXQ1NVVjB5cTY4WllSYmZvVnl1cUtBQQ?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "POLYCAB",
+     "label": "Polycab"
+    }
+   ],
+   "time": "2026-11-26T10:26:18+00:00"
+  },
+  {
+   "headline": "Central Depository Services Share Price Target 2027: 7.2% Upside to Rs 1,515, Bull Rs 1,843",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcUtiSHBwOFFaNExHQkMzdk9sa2FUTEFsb1NsMUhqT2d3Z2JNRGZnY0Z1eVRoZXpCWHlISE5GM0ZYcHZyTVZoalExNzZoN1NqZ1B2V0VIclMweXR0cHRyUEdpMlltVHAzaUl2OFI2V3ZwTTJ4ODl1dkhCSTg5T0VqZXNR?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CDSL",
+     "label": "CDSL"
+    }
+   ],
+   "time": "2026-11-26T10:08:00+00:00"
+  },
+  {
+   "headline": "L&T Secures Order for 300 MW / 900 MWh Battery Energy Storage Project in Gujarat",
+   "source": "Machine Maker",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdHd2TFh5NU0zbUNEZzdzY2JHTnJjUEozWl9aZkxUS0RfaEMyR3J5VDF0dlBFcnpad0RvVURscEdqcjlGTmZQV2l6c01TN0Exa2w1Z2RZUXBXRmhvZW9zR3hjTEtXU2NwNUJGb1VMNVpDSHd6VDF2VjlqbHJxMk9VT3BnZ1lUTzVOM2pkaC1PVWdEeFBieXFUNEh5UDlFSHZYdEJzVVJxeGJuNzlOQm12eg?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "LT",
+     "label": "L&T"
+    }
+   ],
+   "time": "2026-11-26T09:54:53+00:00"
+  },
+  {
+   "headline": "L&T secures INR 2,500-5,000 crore order to deploy NVIDIA B300 GPUs at Chennai data centre",
+   "source": "Prop News Time",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNejVNYl9NcTRral9MckZONEJEWTJPOEgtQlBRTmh3NG41U3l0bG9ianVjc05xZ0hTX0tBRmpYbVBCN3RYWktUczJ6c1lTcnZtbGdnblJVcmFBWVMxRHdGUUdTOWtILTYzenF2LTkxUjg3dGN4YlZsTmZScHBoLTQ5cHpnV0RzTm1NTTRuZkNVV0lneHl6ZTFDSDNpOUNXS0xRRGU1bk92WFZuZVY2cmtaSUNQUDY4WXBabVFTdno0STh5dFBBaGlzRlpmRHpEWjFuRVBUcGFDLVk?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "LT",
+     "label": "L&T"
+    }
+   ],
+   "time": "2026-11-26T09:34:49+00:00"
+  },
+  {
+   "headline": "Cholamandalam vs Tata Capital: NBFC Stocks 2027",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1zTlpRWXdrZG9oenZKVlFTbUt3T1pSYkVrQnNuX1Z3aE5Ca2dSZzk4ZUZHN0lnSDVrcUwxaDU5WUhySVJCa2c2YnBVenVYZl9XYjZ0UzJXSkZneGIwLVRpaS1OX3FHX0ZId012a2RqZzdDYVk?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CHOLAFIN",
+     "label": "Chola"
+    }
+   ],
+   "time": "2026-11-26T07:27:00+00:00"
+  },
+  {
+   "headline": "Kaynes Technology India Ltd. 52 Week Low Streak Analysis",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZlF4NUhxV3dwMTc5T1BwcUVQdzVzRFRQTDFxaVJ1VzcxSzJ6Q3RTNjg3N1kwV0lKY3VvejZ4VXlPX0c0TVR5WVBDR1ZMNmdDVjFYWmprdmhEQk9HanBqZDBFdm4xOC1fOXZOY2JLXzNpWDExVTdFdG1SU0FVMDYwcENkeXY5SUZ5OEJ3YU9iQUV1dnFMbkE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "KAYNES",
+     "label": "Kaynes Technology"
+    }
+   ],
+   "time": "2026-11-26T07:24:00+00:00"
+  },
+  {
+   "headline": "NSDL Vs CDSL: One leads in profits, the other in custody value – mapping Q2 performance",
+   "source": "The Financial Express",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNS29TZmR0ak1WbFlIOTNPVDVaTjhUaDlhbDhqdnNhTG1aTjZVTnQzMEdTbjdjSW1wMjFodXhFUFJGMXFNN0I3c2tmSWdnY1RpNUlXdDU1bmRRcEdpRGo5X0tRZU9HcW5iTGV6aUxWWmhWSzllMmNEN1VUd1ZkNUlQc1hpMHZSTDAzTTJtcFhlbmJLRzlCM3JYLWVpWXFNRmlzWHFkSi10NXVjOUprSWtfWVlnYUE3MmZGZmpENTJTS1Vza1hLcFh4UEEyT1rSAdMBQVVfeXFMTi1Lc2NJY2pxNThNdUg1UWp2clhaYXowd1NwWC1uQ1JzTXJiY0pZRDljbElvYVN5Q2FUc2NTaV9xd0hHbk1DZFVxVWI4UVh5UGJSM3owaWNmUHlCZW55VTY5WG9mc0ZrYmRELW4tM0ZaUUx1anNQMW9rTFZmaDVYMGhhbERldG9PajdVeVY2c243ZU8xRXF1MEcxVndnUUMtSzZ5U0N3a3NVUVlvRkZYOXRYQkx1eG5ELUppaDNzbUQ3b3o0VlB2SlZjNUZfTlBTcUxuMA?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CDSL",
+     "label": "CDSL"
+    }
+   ],
+   "time": "2026-11-26T06:21:05+00:00"
+  },
+  {
+   "headline": "Large Cap NBFC Stocks to Watch in 2027: Bajaj Finance, Chola",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE55UVZuNnktVzRuV19SR0RKRWdoU0hXRDFlQjd0TEw4R3MtaWY5NjZHTktRaGNsYmY5eG1uMjVoQzN1QnpxamtiX3BMZHZreXRadnUxMVZ5em4zT25SaDg2VDM5Q2c3dG95UzlieWotOTY?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CHOLAFIN",
+     "label": "Chola"
+    }
+   ],
+   "time": "2026-11-26T04:59:00+00:00"
+  },
+  {
+   "headline": "Top 3 Low PE Holding Company Stocks to Watch in 2027: TVS Holdings, Chola Holdings and Bajaj Holdings",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9aUGpvWkF5bVduNFdXLUFlVFctS2JpSnVfWmRLQjByRGU3WkN0THJyWjNBY204cU9HNEVkZ3pXN0Jla1Z1cFladlpwZ1Z3dWl2WmU3SnZxY0tLbW1tVHNNVTRrRU1tc0dpdF9ZdlNVX1NJVkhCVDBtREdNcw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CHOLAFIN",
+     "label": "Chola"
+    }
+   ],
+   "time": "2026-11-26T04:52:00+00:00"
+  },
+  {
+   "headline": "Stocks Under Rs 8000 to Watch in 2027: Polycab India, ABB India and Garware Hi-Tech Films",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5aVmd3RzdSRUl1ck4yNktJMFlKOGFrbm11bjZVSVBKSUZ2VVVwVTl2Tk5CMklITmpuSWZKZlZ2ems5cGlNR1Uxd3dLQkxuV0FJOEhWQ3RwdWk?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "POLYCAB",
+     "label": "Polycab"
+    }
+   ],
+   "time": "2026-11-26T04:47:00+00:00"
+  },
+  {
+   "headline": "BSE share price: Jefferies, HDFC Securities divided over outlook; check targets for MCX, CDSL, CAMS and KFin Technologies",
+   "source": "ET Now",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOU1N0cXBqUmJDZkNTN2VEYy12NjdpUi16RVdJRkZmQ2M5VUZXMHNKaGJ2dXB3Y2xBZW5kelJjWXZxMzkxZmhvUE8yM3VvNG5VMm41Umt4eVJyMF8ySXFkbE9zTHMzOFViYU1OVVp2ZGNXSGpvRmhEVzVSS3VvRExSNnVOWVkyQlVRSzNwSkE2Z2VYV2lwVVlyYi16cURsT292RjlURlFBWUFqaTZEZVAyakd3WFNZb0JQNU1DYXhHQmNiZjFMWkdZ0gHMAUFVX3lxTE5fZnBIbnJSa2I1NnlfM2ZxWFVPQjVYRllNRXFrS3NsYzhZeXh1d2lTTTFzVjVyMkdWcW85RnJSNE45VXFGcmFLOHZaU2xVb3N2MFUxS2h0cGh0WmpFUlFnVlBNekxGWENGZzhRcnJuZHY1WVJFWVpYa3BHRGZmT0tEcmQ2SFdTRGlpVWFXajdOZHhYRVNFOUtEYVdSeElyaThIV3JLU3BNUXh2NlZCenBrZ1JGNmJBdm9UaU1ReUViQVpCMjlmN3lhUDNVTw?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CDSL",
+     "label": "CDSL"
+    }
+   ],
+   "time": "2026-11-26T01:53:35+00:00"
+  },
+  {
+   "headline": "Cholamandalam Investment & Finance Company Ltd Opens 3.83...",
+   "source": "MarketsMojo",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTnJRdXJ1WVFCekxNek4zSm9jZi1yeHZlWHlxRFM5UlMzQ2tpblhFTTJqWTZZZ3FxRFNkLVkwaG5HVFF0bkdKNjkxM1Z3YmxxZVF2TXdCckFXTkI3UXl6R2tCVnVoNlM1VXVZaFJKVHdKcktBTDBJYTZkR1hEZVg2ejFJeWNzWFRLeDNvWmlqWU14VUJ6TUZSVm0zTlJOdXFUYmRkSTgwRkk3eFVFUUFCMzN2cG5sZWZSLUpDRXIwWjM3SHBrZmhOeHFsXzBaU2hxT2xoZldZckY2ejkxYnk0bW5vQ3A5c1VHeEE?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "CHOLAFIN",
+     "label": "Chola"
+    }
+   ],
+   "time": "2026-11-25T10:43:49+00:00"
+  },
+  {
+   "headline": "Power Ministry plans Rs 60,000 crore scheme for underground transmission lines; Tata Power, CESC, Polycab India in focus",
+   "source": "Zee Business",
+   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPc0R1bHc3LUpyWWFhRmRpemtQaTJ3eGpyNFBhbGpZcXJfaFZvQWZiTjhqdVRpNU9ONjBvbHlHMzA4RVZsUHNPOFZrdVktZ0FpMF82Ui00VzJWZWI3a29taUpCZUViMWRSVzRnWkdMSWkwa255dmNoZUJGT0RlX0dFY1UxSkxrajFyZ2I2R3VkM3pJVnVkRkQ1QzRnTVBlU0JLUDdsSWJzNUp5eFZ5S2FVSHY5SjhHS2s5c3VQZGwxYlhRNkN4ZFZfVlJ3b21SYVV0cFJNSVJRT1dXaS1xMFNhaE9JZTBRRmpLYXk4RWhFNHBhRktqUGc?oc=5",
+   "tags": [
+    {
+     "kind": "company",
+     "id": "POLYCAB",
+     "label": "Polycab"
+    }
+   ],
+   "time": "2026-11-25T08:38:07+00:00"
   },
   {
    "headline": "Dixon Technologies Inducts Veteran IT Executive Aruna Jayanthi to Its Board",
    "source": "PSU India",
-   "time": "2026-11-25T07:23:27+00:00",
    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZmtsZlpWWkJKbmo4TkdpdEp3QlFoblhrY21Ubkg5NkxJRTZocVA3Y3B0MWIzUkNKQ0NrQzR3cnpwSU1UQ0JVdnZPSU1sMERXX3RyLTVtOHUwenBiaUtmV3FUa3VoTGNvNFBCcVhnUEZjMnhQNEhkbEtJSU1SQjRWVzZ4TUJ3aEd5TmY3aG5Dd2IwWEpyTkV5UHNFWnRNcjVlbTljVHNWSVRrWThoSE94OVN4VUZKR3hY0gG-AUFVX3lxTE5TcEFpN2g4bmw5YUQ1ZUszQndsWF9nOFpnM1l6TnoycVFuMUgxV0hfaWttVXV3NnZId05WSEVFOHBOQW1wUUlVLWN2enZJNVc5RFE2OVFBem5fblVIWkVBQTdOUFBzNEFDNmpCdXZMamhIRGR6MlRRQVZIMTFhRkdsQXVKM0NrVTFEZUNpT2taN3NYZXhGZDAyTGZCcHRpanh6czYzaEJBRGlaRVhVLXNtN1lveHg4YjFtRW5LTFE?oc=5",
    "tags": [
     {
      "kind": "person",
-     "id": "Aruna Jayanthi"
+     "id": "Aruna Jayanthi",
+     "label": "Aruna Jayanthi"
     }
-   ]
-  },
-  {
-   "headline": "News by CNBC TV18 on TradingView, 2026-11-25 — cnbctv:24e33e7d0094b:0",
-   "source": "TradingView",
-   "time": "2026-11-25T06:49:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1BN3BkSVd3UHBjMGJFR2JvelI5bW9YY2xNdm9YQXlXV2ZRSk0wN3lhdE9JQU8xT0lmc3JOQ3pCcjhQMnkxYlhmQWxJUmUwS3BKWWRMZ0hyVEsxSUxVYllmNFBkRm5IUQ?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "CHOLAFIN"
-    }
-   ]
-  },
-  {
-   "headline": "Coding will no longer be tech professionals’ primary job: Infosys’ Nandan Nilekani",
-   "source": "DD News",
-   "time": "2026-11-25T06:09:22+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS0ZrNWtGdE5wVl8taG5IZURWOFZraTBmNVJJcnp2MExpaGt2MWdpaXdOVWxLNDNTYTVBTVV5SUh4UW44VWwtcjcyM1duVjk0MEVNSkExckhNSFRnRm1ZaUVJNWlacUdwdDJiYnZSamp6ZVhVUGRhM25iSVR3T3VSb2hzRFQ5cjR2U1dFN2FuQnc1VWtOV3lpNmtWZjZMaHZvQUpaVnd1VUY?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "INFY"
-    }
-   ]
-  },
-  {
-   "headline": "The Tata Steel-APL Apollo deal could be ammo for Noel in his fight against Chandra",
-   "source": "The Ken",
-   "time": "2026-11-25T05:34:12+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU1FkQW05Y1BtdGU1aE4tUGhDR0ZQVzFST3d6akxkbWNlTlZBcmF5aGdRQzhLX3RnYUZpck5YUEJYckJ0aUZRQWpleC1GbEI4dHV0RDU0LWpRdkZ4bkRGYTRLclhhZFE3ZWIyTTQwNVIxZUIybmxxelBkWjMzM3ZZQWdMY1I5Y2ducUR4OHgzaWU3RlFQZmtEMW95elo5ME9XUzZsZTl5d1VFeWNCUlEtR3dONlJJWHN3aEE?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "TATASTEEL"
-    }
-   ]
-  },
-  {
-   "headline": "GTA V to GTA VI: How India became an electronics manufacturing powerhouse",
-   "source": "India Today",
-   "time": "2026-11-25T05:30:28+00:00",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTkdqdU1DNzZTaEc2V2lOSWRyXzBRUk90R1RiLTRueDd6bEFUWTVQMVFya0tmbngwMjlCT29EeWVvRFV3cFdLQWtEdDFhUWhiRElqZnVBZWNXd1RMc3N0b2w5M3VBdG94MU5NOW5heTVvSEhsYk1obDY5X0g4WnUyLURmV09BQ042SVFXZlNhckZSamhXN3Z2REJ1UFM2RnFtUmVuS3JWRmlLd2FXNEdVNkljNzhHSkpRb21OV08wdzZwdlFkNFFVcE5zeDfSAdIBQVVfeXFMTmhoMnlicGpDQ0FlN2FpUWZ1T2xXNGUxMldLMUtxR0lOTllfSEhkcklzZkxfYWtPY0VtUXFLVkxEclpRTzQ1anpJQzN6X0ZtZ3Ftak1ET0trSndWR2VtY2Q2czE4d2c2Q0hORjFicUFMN2RlcTZSd1R2WXNHZUpZNVQ2bHU0dG5pMkJxUklBSzBpTEF4cUVSUkh2enBXbk9QN1pfQm1SZk9uU2E5d2hKSlZ2SGZoLVBpbUR0OFFodGFYc1JaN0lOWTE2NmdfSEhOWUlR?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "semis"
-    }
-   ]
+   ],
+   "time": "2026-11-25T07:23:27+00:00"
   },
   {
    "headline": "Capgemini veteran Aruna Jayanthi joins Dixon Technologies board",
    "source": "Whispers in the Corridors",
-   "time": "2026-11-25T04:43:27+00:00",
    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNckEyTE13SmdRT043clZtU1lSR0ltMl9RYy1ZN1VrV2FwVzhJcHoyeldCT0h5OHpzVEtuZkoxV09WQzdPckFFeEZWMzlmOWVxemJsNnhsUGhxT3YtMDJ3b3pJU1FVaEp3d2xEXzRIWmRtdkVDbVgzS0tRZHozNURkNnhpOThNV0pmNTEwZjhBU2NmR3U1ZTc0SmRMcGpVT2NuUUtzNTRR?oc=5",
    "tags": [
     {
-     "kind": "company",
-     "id": "DIXON"
-    },
-    {
      "kind": "person",
-     "id": "Aruna Jayanthi"
+     "id": "Aruna Jayanthi",
+     "label": "Aruna Jayanthi"
     }
-   ]
+   ],
+   "time": "2026-11-25T04:43:27+00:00"
   },
   {
-   "headline": "Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history",
-   "source": "Yahoo Finance Australia",
-   "time": "2026-11-24T17:50:02+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Ec0NuY0QzVkRnVGM5ckhfR2treWljMzhpZGhHNjlhZzdTQWpKOUVKV1hJMzBSd2Y4S0k4c0d6a2hhZ0kyNDFJa3BzcW5USXBLRXladzB5dC12a2pTYUE?oc=5",
+   "headline": "Stock Of The Day Buy Axis Bank Futures: SL 1380 Tgt 1415, 1430, 1445 After correction Axis bank near strong support level Buy L&T Fin Futures: SL 268 Tgt 276, 279, 283 After correction L&T Fin near strong support level Sell Polycab Futures: SL 7600 Tgt 74",
+   "source": "Facebook",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZmMxNnpLMFNZYnFveVhqdUtjWVZlRnRlbi1aTWpfRDNneWZRMllkc2FOU0Q5aGJDd2NMTGJaam0wa3ctM0xPcjN0R2lvRTF6SzRWNGZQWGhoaWVIOTkzVkhvQ29mN0ZiWXRDcmNaTkNkX0N0Y29BaUM3cGlZbFVkTjVELXBnY1M1V1AwVkxCZTFSMVBIU3Y5SEpZT0xiOC1IdHJPRTc4Wm01dUF2N3BySFRYNU5GNllxVmQ0YThWdEVOQTRsLTNsdFlFMlZRU2Z4TzBLRXlCcFU4U0lwYTY2WjZn?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "BHARTIARTL"
+     "id": "POLYCAB",
+     "label": "Polycab"
     }
-   ]
-  },
-  {
-   "headline": "Why Kaynes Technology India Bears Were Right Before A 52% Drop",
-   "source": "Simply Wall St",
-   "time": "2026-11-24T16:11:48+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUXJiMm9PU2F2bGlxbVhQWnZPamJ3eGZ6QXpDYzViYTJsLURHQkxTaDFJenlRTTI3eFFsQk1vaElDNXM3eWV2QXl6T3RvN3RTWVh5MlBUc051ci1FOHVsTlppdWZRRklXNXhrVTlUcHBxak5mYlNQUXdyR0tKdGFIeEFQTHJyQlNtLTRpMUlKbDF3d3BxS0tLdTZMclBlNFZBcHg5WWVPWWg5ZnRydkw5R1kwS1JOc2ItX09nMzFMWnU2aFFSVXlqblVSMG9aZF91RlBpaDRWbmJFQ1NE0gHiAUFVX3lxTE1qUjNrdS1YangtWkV5Z0Y3RnZZdGZyMWh4UXRPb3FhemFUTi1mdS1IdUpnZWU2aFF0V2xLRmNvSEo2eF9sSjF2TGxXSzMyT2NvY3FXbTZKdUFHSEpiNjlpNkI1VTVaa0NNNWtnX2FVWFVzRkhyb0FnUGgxMGk2M0FRNDZRdWFfU1JsNkZweTlGV25lTkREMTNkTTBBOUJhVEhlYVdNZ3dzR2JTc0JHa1lvVGMwY2tzOVVvSE5rVzd1OFcxd0JFZ1MtT3gtODlUQjFBMmxDTUptd0VvN3FLMWRIR1E?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "KAYNES"
-    }
-   ]
-  },
-  {
-   "headline": "Central Depository Services Stock: Price Action, Valuation and Momentum",
-   "source": "Kalkine India",
-   "time": "2026-11-24T12:49:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPN0lQVExUSHI2X1FZN1J3Y2dUTHdJV1Q1c091cC1sRTNtT3VOTFFVdHFhbEJIOUpuUV93V3lkWDJPVkNRY1V1RUtPSHUyYVZwcEw4OFJJUTV2ejNEM2FNQl9EZ3cxY1FfeF9kcFI3OTVZMFF3VGZCdUVPLS1NR216VUVSUGNWVFZDSXBIMWN0eEFGY1JiT1k0cnMxajBuMExxRDR0Tzhxc3hFdS1QSXF6OHJLYVZNY3ZWNl93TlFXMVd5NlVHemhSQnF5TER3X1NfYkp3aGdQbXRsZkE5MHlDZ01ScDdKaFZEMmhxcWRKNVlYTlVHZGlZ?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "CDSL"
-    }
-   ]
+   ],
+   "time": "2026-11-25T03:22:02+00:00"
   },
   {
    "headline": "Dixon Technologies appoints Aruna Jayanthi as independent director",
    "source": "scanx.trade",
-   "time": "2026-11-24T09:54:41+00:00",
    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPa0JQOTJsbjZzZlAxQ0plaE03bXoyR3FFeFc4OTNYRTJBRG5pQmpoVWNWMXdJcUN6aFRibXE4OWo4MjdraGVrbTNiQUJnTjRQZ2JYNG1FTjBtaHJqcENha0xNS0t2bDRIUE50eHZVYjBsMTBlVDdYTWFtNHJ3VGJaWkRkeDlkWmhwQjZ4OUtZa1dCN1dBSGUtQWEwd0Y5Uy1TN3Q4T1VFNlFuSWRFalpPWXY1VjM2TklaXzZNMw?oc=5",
    "tags": [
     {
      "kind": "person",
-     "id": "Aruna Jayanthi"
+     "id": "Aruna Jayanthi",
+     "label": "Aruna Jayanthi"
     }
-   ]
+   ],
+   "time": "2026-11-24T09:54:41+00:00"
   },
   {
-   "headline": "US Heller Starts Production Site for Reflow Soldering Equipment in India, Further Improving India's Electronics Manufacturing Industry Chain",
-   "source": "Shanghai Metals Market",
-   "time": "2026-11-24T09:20:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQQXhBSlB0SE9CWWliNEdjODB4eTRrcy10cUU1QVRlamFvUENTd2Nfd0ZxeFluNWxNTXkxWi0wNzVseHd2T2VoZWdIcThiRHAwQ041N3NvZnRhZGxCVU1qY0syV0syazFpSlJObkd3TlNvektJY094X0FMZmtmSDdtMXQ3Uk82ejhYNUl3TW12eVZPejBNcm5jRTVfNFNmS2h0bmltdUxZMF9UX05mWGVFTndKS1R3RThlOUZEanhyMnRzOUhNdm1WNE9MX3ZYalI0Z0dYdk04elplZGFnRVFSZVRtOUlkb3FqRnQ1anVwNGUzN0ROUVozbVg0Y2FlLTVyNnE3U2FWVmpDWF9CZm5nQ3hkS2U4aXZvd2xORWtRV2F0QS1ZTjNyZ0I3ZTZaakxzSGh0bG9ZcWw?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "semis"
-    }
-   ]
-  },
-  {
-   "headline": "Cholamandalam Independent Director Bhama Krishnamurthy dies",
-   "source": "scanx.trade",
-   "time": "2026-11-24T07:44:23+00:00",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU0x0ZXFqWVpnNTRBa0piVk0teHl3dUVOR08wWnZFSDVaSnZ6OFpBcjFVb0FNc0xBY1BnczcyWThZMGpOQUdNblZIbWpyUmdkai1McWxicEZvel84Sk11eXlSYkl2TllsM3RQRzN4WjRRRkkwcEtWWk5QX3pvX3lJcWlJcldJY0tad3RxcVdfa0liUU9hVDVGWVAtZzRDdHQ1cURXQXozS3BuemNzOUMxcVZONklBX0U?oc=5",
+   "headline": "Deepak Nitrite Share Price Target 2026: Analyst Forecast",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBQVXROQWpWX2kxcDROcThjT2NCeGhQQ3hmVkVCWEx3QmVHM2ZaSlE5cHBPSldpZDV0bnVHcmJxVkdfQ2NTSUczUWJ4cWo2MTZUaWFLeFFwRm1UYWViWklLN09KVnVMSUF1REdjeWUyZ1A?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "CHOLAFIN"
+     "id": "DEEPAKNTR",
+     "label": "Deepak Nitrite"
     }
-   ]
+   ],
+   "time": "2026-11-23T08:00:00+00:00"
   },
   {
-   "headline": "Bentley to launch first electric car in India in H2 2027; rules out local manufacturing",
-   "source": "ET Auto",
-   "time": "2026-11-24T03:05:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPVG8tRHVoYUFHd041Q1hIWXVVdlhPaGtlWGEyZ0x4Z1NBNVQ5bnFDTHlJNHdiZFZtVjBEYllRbFBBMTdHUVJVaG1iX1M0dmkwRFdvWC00bmx3TFNjdkFQZU8xQnhZc2w5M3BKUUFwdGFNZUV3V0hOdTYxZ2xUNHZUZnA1ekpGU3IxVS1Ra1hJR3BrVWJSb2l6Yklud3JWZWtDOXJ6Q2FjT09VYzVVY1BlMzVJRFl5dTA5eGs4dU1jSldDYk5SUWs3R1FDZ2xkdFNjNU9RLS1yVkFfYTlIYkNtZ0NyU2ZMUUw4RmdTa1pfOUhTRDTSAfgBQVVfeXFMUHQwMnVvdGppTXJlY1JDd1J6cS1xTm05WE1GTm90QkhtZmxLTWcyeHZJcE9lMlEyakpnLUVuSDhzMEU2TWVVR1IyeGxFYjZFYlBJQkUzNE0xR185eklnTzRxdzByM3VlNUpqaDhnTmNPbjNXU3FHVjFreFZVVE9Ha2Q2Q29tYVN3ZVBUSVZ0dS1qaG1KbnRDcEFrZGQyVFBDb2JnZGM0XzZlekd3QTBTMHpRVHVDRnlmYVRUOXM4OUgtRklDSnFTci1MSWVteF9RZ3RsZm0yak5rbGtIVk8weXJod3c5andVM3k4cW9OWFg3QmZLWWNRckM?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "ev"
-    }
-   ]
-  },
-  {
-   "headline": "Broker’s Call: Polycab India (Add)",
-   "source": "BusinessLine",
-   "time": "2026-11-23T12:56:55+00:00",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOGNtT3JaNXVHSmdzUVJtQ0ZxX1BZdXdwemtnU0JNTUdfZGRJU24tTFFianc5djAtbzdYMVBsMGhfUks3MGFPbVVLRzVNZEctUWRKOHQ1Q1JqNDUyRHpTTVVhLThLNXNJWWJZVHRHYTFjNjlRZmdJU0JhTFprNzEtY1htVDZtM1JvUU81MGVycUdyWnJ2N2pONW5YONIBogFBVV95cUxONHh0TTc0SUhKZEx2cDZLWFFrY0tsVUk4LXA4a1pyM3ZKUE9oLUpjRVNQbFV4bTBJUFNpel9ad2dfWGZTa01zMm9oWWh1N3Z1bVA3OTdwdndkN21FV082ZVlicXpWS1BMM3RrY2JIRnBkaXFnXzZNWHVlRThTdFkwSlpkS2plMWVWaDdvVjlqU3JWM3dtNlA2cWJ3VnBZdlZteUE?oc=5",
+   "headline": "Top 3 Small Cap Chemical Stocks to Watch in 2027: Fine Organic, Galaxy and Deepak Nitrite",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QeDRNYTIxeVdOX0t5Q2x1eS1EN1FreXFlMFJ2MGlBSnlpRjVwLXdBR0tmRFF4d1lKM2xWbXY1dHJlMDNwMVpqTEkxUlB1ZlFUR3RXZlhidFN2bm9iUG4xYXJzaTlYWnRhbDVBem5nTTFfMmhua2c?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "POLYCAB"
+     "id": "DEEPAKNTR",
+     "label": "Deepak Nitrite"
     }
-   ]
+   ],
+   "time": "2026-11-23T07:32:00+00:00"
   },
   {
-   "headline": "Apollo Hospitals CEO Dr Madhu Sasidhar exits",
-   "source": "ETHRWorld.com",
-   "time": "2026-11-23T09:58:48+00:00",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOHh5NFVoRkdtTWdkdk1qSVNYVUI3amVKVUN3NHVQT0dsQjVkV0x4b1k0Yi1peTBRdWtPZlc2aUdIYm13MThPb29VREIwcENUME9zYi0xeGk0aXI4MlFwZjVxdlJiUjlvQkJIRlV3MVVnaXZBczg0dUxTTW42RzJ5clNRSS15Q3h0Y1NCSHlCbEtvSjk4Z1VvcVpFa2xHNU0zN2dBY1p6enlrSzdMX2tr0gG0AUFVX3lxTE5aTk02dTVjX1AzVVQzcHV1a3REelh4ZFNQNTdWdUxET0t4b3lIYkFCWFo0WXFkNUh3VXdwYzZ1WE5MU1BDbFFjaDRfU29paFp5OVdoVHcxaE1WYmw3eTRDbEJuOVRYY2taSGxzUGVWb0FRa25XQ0lQWmhhY3lHVm03bTJlRDJFV0FRaVM2Znl4TktDQkpyWDlVTnA2UFB2MmJpVlNjNjl2S1JoXzFjeGdZUWh1cA?oc=5",
+   "headline": "Deepak Nitrite Q2 FY27: Date and Expectations",
+   "source": "Univest",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRVdsVTFfSGlHSmU3QjNrSFRtZ1ZpUWZqYVR1bHk1RHR6NkpxZ0pDZ2pyeVVDV0szMENwRk5ZdkctelhJQ1pwSFNjR2ZxSVBSSl9MUkxhS3Q5ZGo3NldwOEtqdUtncEZselpZRHc5cUR2WkNVYWJIS0p4c2hFd2tJbjVQTHhSejJO?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "APOLLOHOSP"
+     "id": "DEEPAKNTR",
+     "label": "Deepak Nitrite"
     }
-   ]
+   ],
+   "time": "2026-11-21T08:00:00+00:00"
   },
   {
-   "headline": "India’s EV market grows, but adoption targets remain out of reach",
-   "source": "Manufacturing Today India",
-   "time": "2026-11-23T09:07:06+00:00",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9mSXFCNVhGUGNWNTIwNEd4aDBhWnN3UXVjbkNMT0dKTmN2ejQxQzIyTHNlT0JFYnVjNGZjWkl0M3BXRkxXNnQ1SlVjLXhUeGhuZkd2Qm1Yd2JTZ2lzTldGZmkxQ0ZnWTdHanltWEs2TQ?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "ev"
-    }
-   ]
-  },
-  {
-   "headline": "India EV Market To See 5.2 Million Passenger EV Sales By 2040",
-   "source": "Autocar Professional",
-   "time": "2026-11-23T08:34:50+00:00",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMFhhLUduTms4d245a01oR2RoUUlMM2Q5ZG1jbkI1Ujh4TkotdFNYQi1ubmd2MjdHWWppcmwxMW9SUXR3aDhNNmVCQ1lhRlctOTZjMEdWRndYeUNHd0k5NkpmSjQwRUdCaEMwZHpLNTI0MzA5RzFkdVdFbWtqeGJBSmlTZkJVcW90bXBzLWJuYndvc0N3dUlXM25JMDFZRkXSAacBQVVfeXFMUEgzY0NvN3hmRGVBY0luWlg5TVZ2Y05Id3BlNTNNR2NXdHlFY0dlLWpISzlFelVuNXQyZU56UHNGNTdtZlZBd2RELVBEOE02X3ZVaEVaR0NiSkl4QTJDX2R3b3l5Qk1IaGcxYXRkZGQ0TUpPX20zRUhzcUk5YWJRc21HeXpzTnpBd3NkRGJVU2JlQ3hQcVJ2S2dvazJlTUxmWEg4WHFoYUU?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "ev"
-    }
-   ]
-  },
-  {
-   "headline": "Apollo Hospitals Enterprise (NSEI:APOLLOHOSP) Stock Forecast & Analyst Predictions",
-   "source": "Simply Wall St",
-   "time": "2026-11-23T08:00:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdGMyQkNfT2lUNWxwU1hOa2pUc05vSVptQUpJeWV4MC1sRmhRX1hKQVBWQ3E5YU14eGQ0MVo4TVllWDVmb3k0SDhZT2d4Z2RNU2JKVGR5WUtYcWZQWnlpWVhydXctdHF4bE5tc0VpZ2YwWFZJbndRQzhaT1pCY3pVU01DRm1vUTJxZlBkV3R2SW5VUnFiM3lLN19HdW5OTC1E?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "APOLLOHOSP"
-    }
-   ]
-  },
-  {
-   "headline": "'Employee immigration data may have been leaked in possible cyber incident involving US law firm': IT firm Persistent",
-   "source": "Deccan Herald",
-   "time": "2026-11-23T07:47:58+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWGVyREVMQ0IxSE92cEM1dS0wMjdIWUFoYUhsSFpZdUZZcjJiSGp0RHVLVVBWclJqN0Nna0pCajVNTnd5aXhpeEZRODM1VHMtRC1mYXB4aUV0cHNHTXV0OUJWYzBFRVVScTVDTXNDQXBGNGhWN2d0THhibFJ6SHo3WFhtZ01GR0VsM3djZmp5VVhNQW9nc3hpbVREZEwxLUNRXzk4cXdMbTNtWmRKWV9mVXd0enVDRGZ6YkJ5MlBCRkF3RUJtaHhRWkw3T18wN2hvMFFaNHRDanhRajh6UWtQd2Z4cHBSbjdKeUpUYVNFSmVhZw?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "PERSISTENT"
-    }
-   ]
-  },
-  {
-   "headline": "L&T Group Company Secures Large AI Cluster Order to Deploy NVIDIA B300 GPUs at Its Chennai Data Centre",
-   "source": "Kotak Neo",
-   "time": "2026-11-23T06:29:02+00:00",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbzhxTUh0bHNZNUFmZkxkMUg2bzRuNUZuY3pqV1MzWHZVbTdRM1hZRlVPN2FPTHpuNFAwR0w5X1ZzZDJqVzJDUDZvU1NuLVh3ODlaaGRkcURxZUxSRURLQ21fWXhvTW15MVR2WHQ4SEsxeVFLRHNaRVdSSTJUOTgtU0tIaHZ1RnlwQnN1RFNBRDdKTTZJdzNXY1duNTlwTWVoM082SmVxbjBIbS1rYUdFb1Y2Z3ItTjdfU1dtY0Y1bTQ2ZlBqUHc?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "LT"
-    }
-   ]
-  },
-  {
-   "headline": "Maruti Suzuki gains 2% on price hike; stock up 14% in one week",
-   "source": "Business Standard",
-   "time": "2026-11-23T05:31:03+00:00",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTFNUZ1dFekdmN3N1ZDJkbkdQaHQ2S1BQZ3lQUjhZdkZaT0gxNDN2R3Q2dVA3ZG1tY2pWTEkzTFY5Ynd3dnFYTXpmMURVQXhCU1JXQTdCYW1ueU9BamowSF95bU5tcHdKdFIxNGpCZFZuMU9RMVBvSmdqcmhmb01EMmgwcExBUEhvcWJNS0pwODRTZDVVbjhYelgxMWZMcG1Ed21VTENMenJRc2w2azY5Zkt0Rk1BVzNBRkl6aS1PZ1FsajVJ0gHKAUFVX3lxTFBwZ1lMSmlYYURvbGIxbHNlR0hqdmRiWnhndDVpMmwyX1FTdEx6NXplUzV1RDdBcjNVdTE4eHgzeW5PSmhHZTNKYm41RG1oZ3JJRkZBTnN4WC04OVEtZVBrTmtWMjdzUHYzdDd1SlJjRmpEdDR3dUFqT3dwbnJoQS1vMmEzb0Rpb2F1Y3pZR2NRVkNtaEFHZWdBVFM3QngwU0w1Q1Z3RUljT2FTNl9lNjRzMTh1LUtPOXFsSHUwQjNOOGt5QlNxa2Zncnc?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "MARUTI"
-    }
-   ]
-  },
-  {
-   "headline": "Larsen & Toubro Secures (Large*) Order for Deploying AI Cluster",
-   "source": "Larsen & Toubro",
-   "time": "2026-11-23T05:10:51+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZlJlVWNMWHpBVFF2ZHo1Yld1azVuT1RzS2w3bE5vT3ZLeUpCbXV4bnFHSGNxMDhKSWtxai02eVkyLXNYb21DQVRsNEQ1aU5sSjZxVHV2YVFfUHFreTlvb1JGVGdRS1lOQnM5dm1RcmdEN3BvelBHS3RqQWxpYzFQZjhvQ1dSdkNFUkJfSDZBbWRmQTZLRXYza3MzZEp2cGlldkF5Y3plY21lT0plenQ0TW5aaTh3M01x?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "LT"
-    }
-   ]
-  },
-  {
-   "headline": "Persistent Systems hit by employee immigration data breach at third-party US law firm; says internal...",
-   "source": "Moneycontrol.com",
-   "time": "2026-11-23T04:51:36+00:00",
-   "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPNE1IQnppRG16SUZYYXB5Tm5WYnpyT3hHMmZhQWp5WEpmaGtoZUJZOFRUNDBPRHQ4LWtqbEhjS2sxZUNScWZtMHF4OThwNV96aTVhdnQxMldrb0N2VUpPTHdwU2NnRHBQZF9nd3dBVkNxOGJ3YkpfWXI3cXdzMmw4VmhTQk1TWHRVcW1CYnQ1SGhueXcxVm5mQzFDNmt6aHBKWU8wNkE2WW5wY3FvZHpId25nemFYODRfdVdKYWJjeGNxT0RfS1NnS2VjTGloZnl4S2dHQzhJc28tVGFneG8wUTY1ZkVHeFpaQ2VFV3NnWWx3ZE5NVDhMaHlkT1pqUTFWX0ZSUWdzOFkwWlJGLVNwLWd2ODQ2dEI0Q21Sb2tqUDjSAaYCQVVfeXFMTjV6WUFqV0JVaVpwX010RTc1Nm52T2hlRXpoU3lXck1zSllDWDlxM2ljQUpBN0NxVzV1T0c4dkRmYmc1T2xSUGpRNkg1b1FCQzZRWWJaczRBaDkzTjFoSF9SNk5IT1REamNyUlZmNjFYOVZqSVdwQTViTk9IdV9UczFPZUFCSkJMUFRRNEJkemEzMUt5eVg5WkREWGlnNmFvem4xcWpZY01fQlVuRTkxRW1EekdqaWhETWw4V0pFbHNxdW9vbFJyclRxZy1BbkpLQWNCX3p3bXpfMk54RE9mb196MHVHZGpITzJqV0g2c2RpVnlXaE1ZUVRoRThfRDA4OVN4MGxKemlPRDh3VGV6b1hGeXFBY2FaVmxlWGRPS2hCRmJ0bTd3?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "PERSISTENT"
-    }
-   ]
-  },
-  {
-   "headline": "Tata Steel and Promoters of APL Apollo Enter into a Comprehensive Agreement to Build an Indian Steel Tubes and Colour Coated Products Powerhouse Targeting 15.5 Million Tonnes of Capacity",
-   "source": "Tata Steel",
-   "time": "2026-11-23T03:58:50+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxPTlZ3d21HQXE3QkZnTl9ZWGs3SzluQjFKMktyWldyMHg0WG90VnEwZGVMNWxQMU1FbXB2OVpmckNlV0c5blZEXzQtd2hBRFpyWnFVWE5yMUJ1czhQY1VWV0EyckdBcmFILV9ReXBNMGw2SEIzWWxYbi1SM1dnZkJJN0RSczZPczZLS0pQZ1dzS3lKR2lMOThJYVFKOUxRVWk5LUl5WU4yX3c0WmFScHpxUGx0OHVxV1lpeGZtelZTV1F2NEcwdWdTTUIwVGpVZ1FNODNCZUhuOVh3eklhSklrcHpvTnRVZ0t1dllLSy1tQnNPY3FmU3MyY3pQMDBLQ3hWZVdGLVM4endmTG5ueFljY1JHNUxDNFB6bWx2RjZxOGZ1R3M4bHZzcVdEY29ySlkyeGlIX1l2OXI3d2gwMkdQVzlPVHdZUFVtSlU5TU1BMmdOTE1GSkZxSElISU9Sb2F6ZHlzRWln?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "TATASTEEL"
-    }
-   ]
-  },
-  {
-   "headline": "Sun Pharmaceutical Industries Ltd (SUNPHARMA-NS) Share Price Today, Live Chart and News",
-   "source": "TechGraph",
-   "time": "2026-11-23T03:45:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxb2xiSHJxbXMxOEJzVXVfcVVPVTFCVDVUcmlEVkVWSFB6dFlyNkRrMWplLWEyMHZmV3dOV3NLeWw3UnFka0lSbUxWQ0dUYmUxV3BYM1AzU2I5MWtwUkl2U2RJdGFwNFE?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "SUNPHARMA"
-    }
-   ]
-  },
-  {
-   "headline": "Tata Steel approves sale of tubes & pipes business, Tata Steel Colors to Apollo Tubes for ₹28,000 crore",
-   "source": "The Hindu",
-   "time": "2026-11-23T01:25:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQSnVfYVgxZzJqeVo5WU8tVEp6RjhqSlJfRkpoYktNQ2JaeHExM1p5YXkzUG9MYzkyYlFqUlhiUnIxR09Cblk5aWhNd0NpbmJvNzVzb2xuX090TExIWUdPbFZqMHViS3VmYmxsV0IzeUR3UWxfVk40Vjkta1B4V0poT2ZsUUVoZUI5VlFNVmNXVjhROWliN0JlNG9WaWtiMXZNOFZhQkhuNjNZai00TWRZTWliOHRYWHdUU0ttWXp2SUdDY1Q3eHlmUDNfU3NUZVNWTng2UTRDY0pnN0RaY2FaaHYzNmZ1WGVCcXEwbkNJaHIxMzDSAfoBQVVfeXFMT2ttTVp4R0RycWJSMlpXZ1FvMFVMd1VEV0ZtWFYwVTh1WDBqZm5UdEFVQU4yOTBBc1pHbGtVeUQ2dXlsWlZ3MzAtMnAyeDlpdGFRSDJjakQzVFB0ZHlSOVhLNUF6RmIyNkZsRDFNVTNDdl9Yd1RDRkJGTHhtanIzYklOTFNEaDdQemMtWWFMcTlITjBVMGFzLUJxa2o2OFAxM1BObVBpNWM1VnBNVDc4VHVYa0Y1WVg2VXhweTFJaW9laHBsOV95QmNST0xvTk8wNmJvRExzR3RZOW5xQkY3aEZxYXJraTY4M0c2aFNaQlFBSF84YS1vNURTdw?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "TATASTEEL"
-    }
-   ]
-  },
-  {
-   "headline": "Tata Steel to sell tubes business, Tata Steel Colors stake to APL Apollo for up to $3 billion",
-   "source": "Reuters",
-   "time": "2026-11-22T18:35:50+00:00",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcVpWcGJLY3JCOXlyRUZaR3p4MmNSU3V3Qm12b0N1aG5IcC00dDVJSnVsUFZ6dnU3VE5CWVZFVUc0ajhjZEgtRHFXRWVjUDQwTkwzTnJPVFlsZzJ3MVFOVXRPM3Rmc3o5ekZJci1QQ21jQWR4Z2dLQjdsSTZsRU8xNS1JMThzZTJ5SnZ3alpINjhUT05Hb0ZWNUdBUXNCc3l0OUZSZDlveW5pV0s4dTE0ZC1NeG9nS21zUGw2ZE94MA?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "TATASTEEL"
-    }
-   ]
-  },
-  {
-   "headline": "Kaynes Technology revenue jumps 40% in Q1 FY27; profit falls 24%",
-   "source": "scanx.trade",
-   "time": "2026-11-22T10:34:01+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOERqZjNGUWFuVWRRbUhfUjBDMUx6dTlvYWVhd2NVY0hhZTA3UlZmQnJGWUR5dzZIUnVmTGd4LVIwcExhRlRvYUZ5Vm5wc0VHR1htM1lQT1Fudm5ZeHRHcDFJWjlpT1hYRTJSbEFyUjdabXZ3ZlhoSU1vVG5rcHZZWFNXdW40WFM3WkszelpwQW04SXc3N2RQd1NCbmRoazRfcUtuMUMzNF9QVUhaRXVTRkdLVW1lQXVTQWdF?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "KAYNES"
-    }
-   ]
-  },
-  {
-   "headline": "CII Proposes 15 Financial Sector Reforms to Support India’s $26.5 Trillion Economy Goal by 2047",
-   "source": "DD News",
-   "time": "2026-11-22T04:16:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU29ZWXZNMUZFMl9TeU5zSEpxRnJjN2dmUGZuOGNCSENGZ3pUV3JJN3lVb1AyTDVSVXBkanZHaUlsM28zYmo0RW9BTXd2WHJDQ2tJYU9Ka3Q2Sy12REI4dFdPOTVoTFZBMHUzUkp2VGVEdUtoZTIybEtzMC1KMEJkRWI2ekF4eXdvNU5aZWN3NVJRMU1HTHN0YWg2a0hmSVhmckRjZ21qRHhnQVBnWVhMNy1oWnZMZFVuUTI0?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "banking"
-    }
-   ]
-  },
-  {
-   "headline": "India's Banking Sector: Is the Next Financial Crisis Hidden in Household and Small-Business Debt?",
-   "source": "BestCurrentAffairs.com",
-   "time": "2026-11-21T23:51:46+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcnR2TTkzaTJDMEtYT2ZHVW8tU1Q0aG1zckxQYnU2RGVLcjM4S2NPVkRXOURlcnZWVnlnX3ZsT0tCemhNOUQ4ck8zRUNlV29ReG9BRDIwZjd0ZXhtbFZ3ZWkxcmtLRFlGOTFnelFkbGFINkpQUk05YU9KWFMxbkNsWEF3b3hPYVBSZ3hhRUhQLVdmTnU1Q0dWRFdqMVBhanZnU2ZOWlBrczdZRHQtTUNXcHFzXzk5N1hpaHE3Z0ZYNTVyYUl0VVdWSmRMYw?oc=5",
-   "tags": [
-    {
-     "kind": "topic",
-     "id": "banking"
-    }
-   ]
-  },
-  {
-   "headline": "Cholamandalam Q4Net Income Up 7% At Rs4789 Cr",
-   "source": "www.fintechbiznews.com",
-   "time": "2026-11-21T04:07:39+00:00",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZnNteDctVVBPVEw2aE11T3dYQmhkVTF0UW03SEhDbzRsQUtIR2lTWXVyRkFWZGhJX0p2TS1LcDNYN2xINmlkdmIxa0JsU0NKX1FGX0NuNk9LSF96bm52NmRoTWlDd0hKTGdtSFhjLU9ibm9rYTBYX3dBQ2tEcW5vM1BiRzM3YnRYaklpakViUS1fVlNEUVE?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "CHOLAFIN"
-    }
-   ]
-  },
-  {
-   "headline": "People on the Move: Renault Group, Citigroup, Panmure Liberum, HDFC Bank",
-   "source": "Global Finance Magazine",
-   "time": "2026-11-20T22:56:07+00:00",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQUl5VDNkYUpZQWJvS21IWXFUSmVVTGFTV3V5ZFAwbWR4c0VqWjQzalNJSzdIYUQ5U2c5YUNjV2wtSS1QMmpodXhHc25pWFNWQk5DTVJGZVZaTi1IazF4SXFOa1VNVDkzV0FVVEtMZjBiLTdTcWllVTFvRFV2cFI1OUJrYUF0b0luMXppVktGSGpKVHlUNUpwYVltckJURmlqWllGMWhFYlFMMFQ5WDVqUUJfYjBrbUJRSFpSWktR?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "HDFCBANK"
-    }
-   ]
-  },
-  {
-   "headline": "CDSL Data Breach Exposes Sensitive Details of 44 Mn Indian Investors",
-   "source": "CISO Mag",
-   "time": "2026-11-20T16:56:50+00:00",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZkxfOFJld3N3WEprNVFqbU83TVJyWkZZeXJNemdSVHNpblluTk56SGpFTmdha0NlaUFyazg1eXVqeVA4T0lOVTBoQ3VBaVZ1Z1ZqdDN1VTBITkFxYks0Yk0tQjk0RFlqbnlqaFBhSnh1RmMwUFhzdnlnZHRFSU9kMms2aHhaMHM2dG1PaGJZU0pUb2fSAZMBQVVfeXFMT2ZMXzhSZXdzd1hKazVRam1PN01SclpGWXlyTXpnUlRzaW5Zbk5OekhqRU5nYWtDZWlBcms4NXl1anlQOE9JTlUwaEN1QWlWdWdWanQzdVUwSE5BcWJLNGJNLUI5NERZam55amhQYUp4dUZjMFBYc3Z5Z2R0RUlPZDJrNmh4WjBzNnRtT2hiWVNKVG9n?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "CDSL"
-    }
-   ]
-  },
-  {
-   "headline": "Maruti Suzuki opens 4,500th service touchpoint in India",
-   "source": "ET Auto",
-   "time": "2026-11-20T15:44:33+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWkpQUXdoOFVpdVhZSkxOTi1wY25UdHVtNGgwbVhXTUJCTFJRcUlPdHI0YmdIT25MNlh1RkREWGhqMWg2Q2JuWGl1cjd0bFpucHVPMUlSRzRkQ0ZxZ29saDN6eUd1NEUwLXpPMmItSVppRTk3UkRPUW94SmxVc19TN1lxZHpyR3gwUVdLWXdxVnNxV1pURTBHeFJmeHRCajlURzJTSG0zZmdrMHNlZEUxLVdtczdkQWlWbXRBSnFTUU16YXFaY1hQWTdhZ2U4VVNHQ0HSAcwBQVVfeXFMUHBzZWpFU0xJRlotVTJQNXpxWVFCbHY4aDAyTldjT1FGMXlfay1sMG9lY0hHcWRmS2N4akUxV0h6aXcwN2V6MERRSlJPQzQteUhDdGZpVmEyMkN1MjlrYkdhWU1ZaHJaODBGc2JWWUxsemtiR2pyaXg5anRqdlpKMzk5eU44Um40dTVfWW41TlpPcVlzSkJDWnE4T1NoWllvSDNQUlpBOVkxN3p5MTNSejRmaWZZVFh5V3ZLZ3gzdEs3T2RreXJER2hfbnFj?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "MARUTI"
-    }
-   ]
-  },
-  {
-   "headline": "Apollo Hospitals Enterprise Ltd up 5.29% on Friday",
-   "source": "Global Banking & Finance Review",
-   "time": "2026-11-20T14:34:01+00:00",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQakVVdlBobGdicGZZMkxFa3M5NkxRajNmUmN4VFlQNERLNjBPbTdJa3VyckhBV1pOdWZJdU1Sa09zZlNIeE8zeFRHaExOaENVWVZmZF9sOFdxZ2Fxa3B3MzA0WWUtbXoyQlZDMC1xd251V1R1TnZjeG4yNjhBNVZOSmlnNUZvcDlLdzRfQ1lVb2NvaHQ3Z0R1QmRGa2t0bHNLRFBwUVl3?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "APOLLOHOSP"
-    }
-   ]
-  },
-  {
-   "headline": "Polycab India faces near-term volume, margin pressure as metal prices fall",
-   "source": "Business Standard",
-   "time": "2026-11-20T13:19:21+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxObUUtbmUta0JOSW9lZE1Wa2VON3VwQ1NWYUZqR0wzTGR6Qi1FWjVfYk9PVGt1czJVUTdnMlpOOGVKU0FRSlRvOHZFbFF4bEVKbGlrbnpJUnpJdkxqeDh1dlQ2TDBsLWpVVFZVcXlyVGhNSW1ZQ2pNTU9DRElKS1FEQzFEOE13MjZMRXZwcml6Zkt2QjN6ZnNyWmN6aUtmUW1odnV0Nk02cTZVRkdZSmhQYjlkMFN1TXM0QUQ2MEc0d0o3dC00ZzA5aEdsTU81Vl80NmkzQzY5NDNYQdIB3wFBVV95cUxPdFZvYXFSckMtM010Z3ZVNHpMcVpDQTdxcjVNeTNhSVJIa1VtVV80TzFMTXRnN3J5V2NUOC1pbnBzQlNoS3NwQ1VmcHFFOVlyeGRXUzM0c0tRUkRmaDBWbXlqZ1JHc2pGU2JqSksxZHl1WDYwY0hpUHlCTDlrOEVsNURHRlprLTZKdGo0clZSYkVZQWU2Rnh3R093WEg1U3hfS1JJOHBLZUt0ekJ0c000VC1YeFBUNlpnTU03dnVfUjRRaV9ON2Y5UGZXU2V3bWFIMmRLcUlYZDZqUVVSVnFF?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "POLYCAB"
-    }
-   ]
-  },
-  {
-   "headline": "Reliance Industries Promoters Buy 4.26 Lakh Shares as Stock Rebounds Nearly 14% in a Month",
-   "source": "Kotak Neo",
-   "time": "2026-11-20T11:56:34+00:00",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQnhERFRHTmt4bVAwRDlDUTYtMWVIeFRkekNMWmpGbjRWWWE1Nng1RVhPM1p2czRoam04WnZNenJqc1F0UFJSdU9NdXFVdXV3Mk1JNG05aDFVbGNkR215OEZ1czlGV09xVmpZTkg1eUM4WmE0SWtfSEdqbDVyczRUYXl5WE9ydU04Wk9pOFpR?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "RELIANCE"
-    }
-   ]
-  },
-  {
-   "headline": "Deepak Phenolics acquires ₹124 crore stake in Deepak Chem Tech",
-   "source": "scanx.trade",
-   "time": "2026-11-20T11:13:37+00:00",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUHlVWVhNSUlnYTVJS044ZnlxQl9qTktkcHItWksyTVU5LVZqMzYtVzBra1BSTVRPdFViVUpsVWNTcFFXVzV6cXYtZF9WSG00QmZ6M3NlR1lYRTU5Wk1BbHQyU3lOUHZDV2ZNS05aM3dGVEFjYk9CYXAtWUVnSW9HS1p2NVpaVnpsd2hTLVRDYnRaa2EySlVoSEl4UmFFSnQzSW15LTdyaGFnVW13TFZ2bWV6aVZ2QQ?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "DEEPAKNTR"
-    }
-   ]
-  },
-  {
-   "headline": "Top gainers and losers, Nov 20: Apollo Hospitals, Axis Bank soar 5%, Titan, Tata Steel 2%; check list",
-   "source": "Upstox",
-   "time": "2026-11-20T11:08:03+00:00",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMFRQVHhwVEVZZllWdUJ2U1FzakhkeG9CUWZVQlUtUnBjaTZHdUlpOUdyUllXc2liUGJzcll3Z2VSMEFOWFFDc1VVM2VZNnB4MUVScFMzOXZfY3hiX2Z4OWxLZHhFdWFCMmw1eF9Fb1otUXlCZ2gwUkJ4amw2M3g3Qmp6aW52cUFpeDlvcDNuSFpiYjJMdXJJQVlEbTdfQUpqQTRrNE9UYlh4aVBVUGZFWFlpcHppVnhaYm5tSGVuWVFnQzFzRVF6dlBqQVBsWC1XaUlFWjF3X0NoOXQ1RWN1LWFKSUhndzg?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "APOLLOHOSP"
-    }
-   ]
-  },
-  {
-   "headline": "Deepak Nitrite Ltd Plans ₹5,000 Crore Polycarbonate Project",
+   "headline": "Deepak Nitrite funds DCTL with Rs 124 crore preference shares",
    "source": "Multibagg AI",
-   "time": "2026-11-20T10:58:20+00:00",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPczhtOFMwTWZ5WHpfVzhzcjZOM3ZFdlRhQlhiQ1NxX05vcjVwbGFpSzYzaWljbmNMLVR5cXVhQU5adE4zSDlpY2x6Z3VNYXRGVEZjVndiQmpjdkVTbFNVbERDTWRwVERGb2l0R2pUaDFxZ0tKUmdqaFI1cm85YWtPa1dndDkwWG9zRjFuaHV5TldZVTQ1dzVSRmVORWJ2dDJPSldyejNIQzA1dUNaTlE?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdG5HbW5YUVdwTVFaLWZyZnZfSVVIOHlCYjRsMnRsUmZiRzVleGFNbExXeXZScVBMRl8weDhES0ZWdGtKTm03Q0NzT1RnSkNTSjRTN19hdFVPSXNCWFNyRVh1OTJ0VnB1cHlub09PeTZNTUdVa0NCZjlRdXZRLXB3UXJrUG5vSmR4U1Z3dE9YM3FaZVROSDhpdDN1bXYwdGRaWDNSeThSenB1cDJuVU93b1JkNnh0cHdQLURaY2RET3J3VnM?oc=5",
    "tags": [
     {
      "kind": "company",
-     "id": "DEEPAKNTR"
+     "id": "DEEPAKNTR",
+     "label": "Deepak Nitrite"
     }
-   ]
-  },
-  {
-   "headline": "SUNPHARMA Outlook for the Week",
-   "source": "Equitypandit",
-   "time": "2026-11-20T08:00:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ETjNTOEFacHpneU1FLTZraGM5aWxwWl92MWF0Zm85YXdYbzZSTllZVmtkRXVaa281ZU5vSlZtTHZjRzRtVGN1SnNFWF9BN1FHSXlrWW15ZFBIY3p2em16Ul83YTNOMUE3MVlsZQ?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "SUNPHARMA"
-    }
-   ]
-  },
-  {
-   "headline": "DIXON Outlook for the Week",
-   "source": "Equitypandit",
-   "time": "2026-11-20T08:00:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85N0lXemluNUVhdE84aGh2MExMVzdxa3E5Rkd1ZFR1eC10ZTc4UFpmYUxlZ2J6dDNaTk55TzVaZ3c0UUtvcFhaZVhhNGtqLVlyVDAyOG16b0pNWUNhb0pQV0NZNlVfbHc?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "DIXON"
-    }
-   ]
-  },
-  {
-   "headline": "PERSISTENT Outlook for the Week",
-   "source": "Equitypandit",
-   "time": "2026-11-20T08:00:00+00:00",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE03ZTZTYkRWMmhCbHAtaXluVDNJWDJNZEtvSUhHd0ZreDZTTU9yOTVaeDNERHZ1MUV2M29iUWpJbE5KU0NnSXVFLVZfRnpuVzVONzcyYlpiTEVfTkpmZ3NJaWVaN3E0dTNVbkh3M3ln?oc=5",
-   "tags": [
-    {
-     "kind": "company",
-     "id": "PERSISTENT"
-    }
-   ]
+   ],
+   "time": "2026-11-20T10:58:56+00:00"
   }
  ]
 }

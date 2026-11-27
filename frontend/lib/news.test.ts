@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchNews, parseNewsFollow, topSources, type NewsItem } from "@/lib/news";
+import { becauseNames, matchNews, parseNewsFollow, topSources, type NewsItem } from "@/lib/news";
 
 const item = (headline: string, source: string, time: string, tags: NewsItem["tags"]): NewsItem => ({ headline, source, time, link: `https://x.test/${headline}`, tags });
 const ITEMS = [
@@ -20,6 +20,14 @@ describe("matchNews", () => {
   it("counts invested companies and limits by followed sources", () => {
     const out = matchNews(ITEMS, { companies: [], people: ["Jane Roe"] }, { topics: ["rbi"], sources: ["mint"] }, ["HAL"]);
     expect(out.map((i) => i.headline)).toEqual(["c", "a"]);
+  });
+});
+
+describe("becauseNames", () => {
+  it("names only what the reader follows, using the label", () => {
+    const it = item("x", "Mint", "2026-11-26T00:00:00Z", [{ kind: "company", id: "HAL", label: "Hindustan Aeronautics" }, { kind: "topic", id: "rbi", label: "RBI policy" }]);
+    expect(becauseNames(it, { companies: ["HAL"], people: [] }, { topics: [], sources: [] })).toEqual(["Hindustan Aeronautics"]);
+    expect(becauseNames(it, { companies: ["HAL"], people: [] }, { topics: ["rbi"], sources: [] })).toEqual(["Hindustan Aeronautics", "RBI policy"]);
   });
 });
 
