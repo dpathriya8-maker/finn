@@ -4,12 +4,12 @@ import { BarChartIcon, BellIcon, CoinIcon, FileIcon, PeopleIcon, PersonIcon, Sta
 
 const SHORTCUTS: { label: string; href: string; tint: string; icon: ReactNode }[] = [
   { label: "My investments", href: "/settings/investments", tint: "bg-accent-soft text-accent", icon: <CoinIcon size={22} /> },
-  { label: "Alerts", href: "/alerts", tint: "bg-bad-bg text-bad", icon: <BellIcon size={22} /> },
-  { label: "Results", href: "/filings?show=results", tint: "bg-info-bg text-info", icon: <BarChartIcon size={22} /> },
-  { label: "Mgmt changes", href: "/filings?show=management", tint: "bg-violet-bg text-violet", icon: <PersonIcon size={22} /> },
-  { label: "Filings", href: "/filings", tint: "bg-teal-bg text-teal", icon: <FileIcon size={22} /> },
-  { label: "Experts", href: "/experts", tint: "bg-orange-bg text-orange", icon: <PeopleIcon size={22} /> },
-  { label: "Following", href: "/settings/following", tint: "bg-good-bg text-good", icon: <StarIcon size={22} /> },
+  { label: "Alerts", href: "/alerts", tint: "tile-alerts", icon: <BellIcon size={22} /> },
+  { label: "Results", href: "/filings?show=results", tint: "tile-results", icon: <BarChartIcon size={22} /> },
+  { label: "Mgmt changes", href: "/filings?show=management", tint: "tile-management", icon: <PersonIcon size={22} /> },
+  { label: "Filings", href: "/filings", tint: "tile-filings", icon: <FileIcon size={22} /> },
+  { label: "Experts", href: "/experts", tint: "tile-experts", icon: <PeopleIcon size={22} /> },
+  { label: "Following", href: "/settings/following", tint: "tile-following", icon: <StarIcon size={22} /> },
 ];
 
 /** Shortcuts to the screens, in a row that swipes. Each has its own icon colour and tile. */

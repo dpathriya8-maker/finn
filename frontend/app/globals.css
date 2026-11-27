@@ -11,53 +11,49 @@
 
 :root {
   /* Surfaces */
-  --page: #f6f7fb;
+  --page: #eef1f7;
   --surface: #ffffff;
-  --muted: #f1f3f8;
-  --line: #e4e7ee;
-  --divider: #eef0f4;
+  --muted: #e6eaf2;
+  --line: #d5dbe6;
+  --divider: #e2e6ee;
   --backdrop: var(--muted); /* behind the column on a wide screen, and the soft fill behind chips */
   --section: var(--muted);
 
-  /* Text. Small grey text uses the neutral slate so it stays readable; the lighter tertiary is for placeholders and icons. */
-  --ink: #0f172a;
-  --ink-soft: #475569;
-  --ink-faint: #64748b;
-  --ink-faint-strong: #475569; /* on a tint or a soft fill */
-  --tertiary: #94a3b8;
+  /* Text. Small grey text is a step darker than tertiary so it reaches 4.5:1 on the page; tertiary is for placeholders and icons. */
+  --ink: #0b1220;
+  --ink-soft: #334155;
+  --ink-faint: #536179;
+  --ink-faint-strong: #334155; /* on a tint or a soft fill */
+  --tertiary: #64748b;
 
   /* Brand */
-  --accent: #3730a3;
-  --accent-bg: #3730a3;
-  --accent-strong: #312e81; /* pressed */
-  --accent-soft: #eef2ff;
+  --accent: #312e81;
+  --accent-bg: #312e81;
+  --accent-strong: #1e1b4b; /* pressed */
+  --accent-soft: #e0e7ff;
   --on-accent: #ffffff;
 
   /* Meaning */
-  --good: #0f8a5f;
-  --good-on-tint: #0b7350;
-  --good-bg: #e6f6ef;
-  --bad: #b42318;
-  --bad-bg: #fdecea;
+  --good: #047857;
+  --good-on-tint: #047857;
+  --good-bg: #d1fae5;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
   --watch: #b45309;
-  --watch-bg: #fef3c7;
+  --watch-bg: #fde68a;
   --info: #1d4ed8;
-  --info-bg: #e8f0fe;
-  --neutral: #64748b;
-  --neutral-bg: #f1f5f9;
+  --info-bg: #dbeafe;
+  --neutral: #475569;
+  --neutral-bg: #e2e8f0;
   --good-tint: color-mix(in srgb, var(--good) 7%, var(--surface));
   --bad-tint: color-mix(in srgb, var(--bad) 6%, var(--surface));
   --watch-tint: color-mix(in srgb, var(--watch) 8%, var(--surface));
 
   /* Icon tiles and plan badges that have no meaning colour of their own */
   --teal: #0e7490;
-  --teal-bg: #e0f4f7;
-  --violet: #7c3aed;
-  --violet-bg: #f3eeff;
-  --orange: #c2410c;
-  --orange-bg: #fff1e6;
-  --gold: #a16207;
-  --gold-bg: #fef9e7;
+  --teal-bg: #cffafe;
+  --gold: #92400e;
+  --gold-bg: #fde68a;
 
   --elevation: 0 1px 3px rgb(15 23 42 / 0.05); /* the one shadow */
   --scrim: rgb(15 23 42 / 0.45);
@@ -96,10 +92,6 @@
   --color-watch-tint: var(--watch-tint);
   --color-teal: var(--teal);
   --color-teal-bg: var(--teal-bg);
-  --color-violet: var(--violet);
-  --color-violet-bg: var(--violet-bg);
-  --color-orange: var(--orange);
-  --color-orange-bg: var(--orange-bg);
   --color-gold: var(--gold);
   --color-gold-bg: var(--gold-bg);
   --color-scrim: var(--scrim);
@@ -196,45 +188,83 @@
   background: var(--tint);
 }
 .tint-attention {
-  --tint: #fff4f3;
-  --tint-line: #f8dedb;
+  --tint: #ffe4e1;
+  --tint-line: #f8b4ac;
 }
 .tint-results {
-  --tint: #f0f5ff;
-  --tint-line: #dbe6fb;
+  --tint: #dce8ff;
+  --tint-line: #a9c2f5;
 }
 .tint-follow {
-  --tint: #eef9f4;
-  --tint-line: #d5eee2;
+  --tint: #d8f3e6;
+  --tint-line: #9ed9be;
 }
 .tint-experts {
-  --tint: #f5f1ff;
-  --tint-line: #e7defc;
+  --tint: #e9e0ff;
+  --tint-line: #c4b2f5;
 }
 .tint-announce {
-  --tint: #fff9ec;
-  --tint-line: #f7e8c3;
+  --tint: #fff0cc;
+  --tint-line: #f2cf7a;
 }
 
 /* A company's avatar: one of six muted pastels, always the same one for a symbol, with dark initials. */
 .avatar {
-  background: #dce7ff;
+  background: #c7d7fe;
   color: var(--ink);
 }
 .avatar-1 {
-  background: #dff3ea;
+  background: #bbf7d0;
 }
 .avatar-2 {
-  background: #f3e8ff;
+  background: #e9d5ff;
 }
 .avatar-3 {
-  background: #ffe9d6;
+  background: #fed7aa;
 }
 .avatar-4 {
-  background: #e0f2f7;
+  background: #a5f3fc;
 }
 .avatar-5 {
-  background: #fce7f3;
+  background: #fbcfe8;
+}
+
+/* Cards inside a tinted section stay white, with a slightly deeper shadow so they lift off the tint. */
+:is(.tint-attention, .tint-results, .tint-follow, .tint-experts, .tint-announce) .card {
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.1);
+}
+
+/* The shortcut tiles on the home: icon colour on its own tile. */
+.tile-alerts {
+  color: #b91c1c;
+  background: #fecaca;
+}
+.tile-results {
+  color: #1d4ed8;
+  background: #bfdbfe;
+}
+.tile-management {
+  color: #6d28d9;
+  background: #ddd6fe;
+}
+.tile-filings {
+  color: #0e7490;
+  background: #a5f3fc;
+}
+.tile-experts {
+  color: #c2410c;
+  background: #fed7aa;
+}
+.tile-following {
+  color: #047857;
+  background: #a7f3d0;
+}
+
+/* Amber text on the amber fill, and in the Home heading on the page, steps darker: the plain amber is 4.0 and 4.4:1 there. */
+[data-testid="summary"] .text-watch,
+.bg-watch-bg.text-watch,
+.bg-watch-bg .text-watch {
+  color: #92400e;
 }
 
 /* Green text on a status tint steps a shade darker. Not in a layer, so it wins over the text-good utility. */

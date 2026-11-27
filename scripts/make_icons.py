@@ -11,7 +11,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "frontend" / "public" / "icons"
 
-INK = (55, 48, 163)  # deep indigo, the accent
+INK = (49, 46, 129)  # deep indigo, the accent
 WHITE = (255, 255, 255)
 
 # The "S", as the same four-part curve as the header mark (components/FinnMark.tsx), on its 32-unit square.

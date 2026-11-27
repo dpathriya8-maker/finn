@@ -480,3 +480,5 @@ One entry per step: what was asked, what was done, what went wrong. Newest at th
 **Verified:** typecheck, lint, 236 unit tests, build, `demo_mode_check.py` 19 of 19, a 390 px walk of the new flows with three screenshots.
 
 **Not done / known:** instant alerts, data export and gating of deep research are plan text only. `check_live.py` and `live_demo.py` still expect the old screens in places. README still says FINN.
+
+**Stronger colours (28 Nov 2026):** colour tokens only. Two texts were darkened to stay at 4.5:1 (small grey text; amber on the amber fill and in the Home heading). Contrast swept on Home, Experts, You, Filings and Alerts at 390 px.
