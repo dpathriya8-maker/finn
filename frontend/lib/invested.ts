@@ -4,7 +4,7 @@ import type { PriceView } from "@/lib/prices";
 /**
  * "My money", without an account: how much the reader has put into each company, and optionally the average price they paid.
  * Kept in this browser's localStorage and nowhere else. Every rupee figure in the app that is about the reader's own money is
- * worked out here, in code, from real closes (the What-if calculator shares `formatInr` and `dayChange`); nothing is estimated
+ * worked out here, in code, from real closes; nothing is estimated
  * where a number is missing: no buy price means no profit or loss, only the day's change.
  */
 const KEY = "finn.holdings.v2";

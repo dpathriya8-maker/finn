@@ -8,7 +8,6 @@
  * rest of the browser tab's session (the choice is remembered in sessionStorage so moving between tabs keeps it).
  */
 import { useSyncExternalStore } from "react";
-import { API_URL } from "@/lib/api";
 import type { AskResult } from "@/lib/research";
 
 const ENV_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE?.trim().toLowerCase() !== "false";
@@ -49,15 +48,6 @@ const noSubscribe = () => () => {};
 /** True in demo mode. The server render and the first client render use the build's default, so hydration always matches. */
 export function useDemoMode(): boolean {
   return useSyncExternalStore(noSubscribe, currentMode, () => ENV_DEMO);
-}
-
-let warmed = false;
-
-/** One background ping so a sleeping engine is waking while someone looks at the demo. Never awaited; every error is ignored. */
-export function warmEngine(): void {
-  if (warmed || !API_URL) return;
-  warmed = true;
-  fetch(`${API_URL}/health`, { cache: "no-store" }).catch(() => {});
 }
 
 // ----------------------------------------------------------------------------------------------- the captured answers

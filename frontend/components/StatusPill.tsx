@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
-import { useDemoMode, warmEngine } from "@/lib/demo";
+import { useDemoMode } from "@/lib/demo";
 
 type Status = "checking" | "online" | "waking" | "offline" | "unconfigured";
 
@@ -115,39 +115,7 @@ function LivePill() {
   );
 }
 
-const SHORT_DATE = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
-
-/** "27 Nov" for the snapshot's own timestamp; null until it is known or if it cannot be read. */
-function useSnapshotDate(): string | null {
-  const [label, setLabel] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/data/meta.json", { cache: "no-store" })
-      .then((res) => (res.ok ? (res.json() as Promise<{ generated_at?: string }>) : null))
-      .then((meta) => {
-        const date = meta?.generated_at ? new Date(meta.generated_at) : null;
-        if (!cancelled && date && !Number.isNaN(date.getTime())) setLabel(SHORT_DATE.format(date));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return label;
-}
-
-/** Demo mode: says plainly that the data is a snapshot, and wakes the engine in the background without waiting for it. */
-function DemoPill() {
-  const date = useSnapshotDate();
-  useEffect(() => warmEngine(), []);
-  return (
-    <p role="status" className="inline-flex min-h-8 items-center rounded-full bg-line px-3 text-sm font-medium text-ink-soft">
-      Demo snapshot{date ? ` · as of ${date}` : ""}
-    </p>
-  );
-}
-
-/** The header pill: a calm "Demo snapshot" label in demo mode, the engine's real status in live mode. */
+/** The header pill: nothing in demo mode (no engine request is made), the engine's real status in live mode. */
 export function StatusPill() {
-  return useDemoMode() ? <DemoPill /> : <LivePill />;
+  return useDemoMode() ? null : <LivePill />;
 }

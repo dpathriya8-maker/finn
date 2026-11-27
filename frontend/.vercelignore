@@ -2,3 +2,9 @@
 public/pub.env.local
 .next
 node_modules
+
+# env files
+.env*
+*.env
+*.env.*
+pub.env*

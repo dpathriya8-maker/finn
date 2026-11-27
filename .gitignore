@@ -45,3 +45,10 @@ desktop.ini
 # --- logs ---
 *.log
 npm-debug.log*
+
+# env files
+.env*
+!.env.example
+*.env
+*.env.*
+pub.env*
