@@ -27,7 +27,7 @@ export function SignalCard({ alert, reasons, note }: { alert: SignalAlert; reaso
         : `${alert.symbol} traded ${ratio.toFixed(1)}× its usual volume`;
 
   return (
-    <article className={`rounded-2xl border border-line ${toneBox(alert.tone, "bg-surface")}`}>
+    <article className={`card ${toneBox(alert.tone, "bg-surface")}`}>
       <button
         type="button"
         aria-expanded={open}
@@ -49,7 +49,7 @@ export function SignalCard({ alert, reasons, note }: { alert: SignalAlert; reaso
           <PriceChip sessions={alert.sessions} />
         </span>
         <span className="mt-2 flex items-center gap-2 text-xs text-ink-faint">
-          <span className={`rounded px-1.5 py-0.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>
+          <span className={`rounded-full px-1.5 py-0.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>
           <time dateTime={s.day}>{formatDay(s.day)}</time>
         </span>
         <span className="mt-1 block text-base font-semibold leading-snug">{headline}</span>

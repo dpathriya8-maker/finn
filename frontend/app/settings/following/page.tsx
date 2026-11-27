@@ -10,7 +10,7 @@ export default function FollowingPage() {
       <Link href="/settings" className="inline-flex min-h-11 min-w-11 items-center text-sm font-medium text-ink-soft">
         ← You
       </Link>
-      <h1 className="text-2xl font-semibold tracking-tight">Following</h1>
+      <h1 className="text-title font-semibold tracking-tight">Following</h1>
       <div className="mt-3">
         <FollowingScreen />
       </div>

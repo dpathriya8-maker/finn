@@ -8,7 +8,7 @@ export default function YouPage() {
   return (
     <>
       <section aria-labelledby="you-title" className="pt-4">
-        <h1 id="you-title" className="text-2xl font-semibold tracking-tight">
+        <h1 id="you-title" className="text-title font-semibold tracking-tight">
           You
         </h1>
       </section>

@@ -15,7 +15,7 @@ const PRO = ["Unlimited invested stocks and follows", "Custom line values (±3%,
 
 function Plan({ name, price, note, items, tone }: { name: string; price: string; note?: string; items: string[]; tone: "free" | "pro" }) {
   return (
-    <section aria-label={name} className={`rounded-2xl border p-4 ${tone === "pro" ? "border-accent" : "border-line"}`}>
+    <section aria-label={name} className={`card p-4 ${tone === "pro" ? "border-accent" : ""}`}>
       <h3 className="flex items-baseline justify-between gap-2 text-sm font-semibold">
         {name}
         <span className="text-base">{price}</span>
@@ -41,16 +41,16 @@ export function PlanHost() {
           <Plan name="Free" price="₹0" items={FREE} tone="free" />
           <Plan name="Pro" price="₹99/mo" note="or ₹999/yr" items={PRO} tone="pro" />
         </div>
-        <button type="button" onClick={startPro} className="mt-4 min-h-12 w-full rounded-full bg-accent-bg text-sm font-semibold text-on-accent">
+        <button type="button" onClick={startPro} className="btn-primary mt-4 min-h-12 w-full">
           Start Pro (demo)
         </button>
-        <button type="button" onClick={closeUpgrade} className="mt-2 min-h-11 w-full rounded-full border border-line text-sm font-medium">
+        <button type="button" onClick={closeUpgrade} className="btn-secondary mt-2 w-full">
           Stay on Free
         </button>
         <p className="mt-2 text-center text-xs text-ink-faint">Demo only. No payment is taken.</p>
       </BottomSheet>
       {plan.toast && (
-        <div role="status" className="fixed inset-x-0 bottom-24 z-[90] mx-auto w-fit max-w-[90%] rounded-full bg-ink px-4 py-2 text-sm font-medium text-page shadow-lg">
+        <div role="status" className="fixed inset-x-0 bottom-24 z-[90] mx-auto w-fit max-w-[90%] rounded-full bg-ink px-4 py-2 text-sm font-medium text-page shadow-card">
           {plan.toast}
         </div>
       )}

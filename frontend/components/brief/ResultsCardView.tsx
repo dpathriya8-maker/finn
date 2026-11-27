@@ -8,7 +8,7 @@ const CHECK_TONE = { good: "bg-good-bg text-good", watch: "bg-watch-bg text-watc
 export function ResultsCardView({ card }: { card: ResultsCard }) {
   if (card.status === "failed") {
     return (
-      <div role="note" className="rounded-xl border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
+      <div role="note" className="rounded-button border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
         <p className="font-medium text-ink">Figures not shown</p>
         <p>{card.reason}</p>
       </div>
@@ -93,7 +93,7 @@ export function ResultsCardView({ card }: { card: ResultsCard }) {
       )}
 
       {(card.verification || card.warnings.length > 0) && (
-        <ul className="mt-2 space-y-1 rounded-xl bg-watch-bg px-3 py-2 text-xs leading-5 text-watch">
+        <ul className="mt-2 space-y-1 rounded-button bg-watch-bg px-3 py-2 text-xs leading-5 text-watch">
           {card.verification && <li>{card.verification}</li>}
           {card.warnings.map((warning) => (
             <li key={warning}>{warning}</li>
@@ -102,7 +102,7 @@ export function ResultsCardView({ card }: { card: ResultsCard }) {
       )}
 
       <div className="mt-3 text-xs leading-5">
-        <span className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-medium ${CHECK_TONE[check.tone]}`}>
+        <span className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-medium ${CHECK_TONE[check.tone]}`}>
           <span aria-hidden="true">{check.icon}</span>
           {check.title}
         </span>

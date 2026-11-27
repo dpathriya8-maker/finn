@@ -35,7 +35,7 @@ export function GroupSection({
         <CompanyCard key={group.symbol} group={group} referenceIso={referenceIso} size={size} />
       ))}
       {hidden > 0 && (
-        <button type="button" onClick={() => setAll(true)} className="min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium">
+        <button type="button" onClick={() => setAll(true)} className="btn-secondary w-full">
           Show {hidden} more {hidden === 1 ? "company" : "companies"}
         </button>
       )}

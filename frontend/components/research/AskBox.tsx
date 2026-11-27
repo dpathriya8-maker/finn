@@ -35,7 +35,7 @@ function Source({ result, doc, page }: { result: AskResult; doc: string; page: n
 function Result({ result }: { result: AskResult }) {
   if (result.status === "not_found") {
     return (
-      <div role="status" className="rounded-2xl border border-line bg-surface p-4">
+      <div role="status" className="card p-4">
         <p className="text-base font-semibold">Not found in the documents</p>
         <p className="mt-1 text-sm leading-6 text-ink-soft">The filings FINN has read do not say. It does not guess, and it does not use anything outside them.</p>
       </div>
@@ -95,7 +95,7 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
   }
 
   return (
-    <section aria-labelledby="ask-title" className="rounded-2xl border border-line bg-surface p-4">
+    <section aria-labelledby="ask-title" className="card p-4">
       <h2 id="ask-title" className="text-sm font-semibold">
         Ask the documents
       </h2>
@@ -117,14 +117,14 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
           maxLength={MAX}
           rows={2}
           placeholder="Ask anything the filings might say, e.g. margins"
-          className="w-full resize-none rounded-xl border border-line bg-surface px-3 py-2.5 text-base leading-6 placeholder:text-ink-faint"
+          className="w-full resize-none rounded-button border border-line bg-surface px-3 py-2.5 text-base leading-6 placeholder:text-ink-faint"
         />
         <div className="mt-1 flex items-center justify-between text-xs text-ink-faint">
           <span>
             {question.length}/{MAX}
           </span>
         </div>
-        <button type="submit" disabled={view.kind === "asking"} className="mt-2 min-h-12 w-full rounded-full bg-accent-bg text-base font-semibold text-on-accent disabled:opacity-60">
+        <button type="submit" disabled={view.kind === "asking"} className="btn-primary mt-2 min-h-12 w-full">
           {view.kind === "asking" ? "Searching the filings…" : "Ask"}
         </button>
       </form>
@@ -168,8 +168,8 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
         )}
       </div>
       {toast && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 mx-auto max-w-[430px] px-5">
-          <p role="status" className="rounded-xl bg-ink px-4 py-3 text-sm text-page shadow-lg">
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 mx-auto max-w-[430px] px-4">
+          <p role="status" className="rounded-button bg-ink px-4 py-3 text-sm text-page shadow-card">
             Live data unavailable — showing demo snapshot
           </p>
         </div>

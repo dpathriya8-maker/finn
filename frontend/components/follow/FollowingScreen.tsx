@@ -109,7 +109,7 @@ export function FollowingScreen() {
         onAdd={(id) => toggleNewsFollow("sources", id)}
         empty="All sources."
       />
-      <Link href="/" className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent-bg text-sm font-medium text-on-accent">
+      <Link href="/" className="btn-primary mt-6 w-full">
         See it in your Brief
       </Link>
     </div>

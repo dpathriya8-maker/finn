@@ -74,11 +74,11 @@ function PromiseCard({ promise, docs, card }: { promise: TrackedPromise; docs: M
   const due = dueText(promise);
 
   return (
-    <article className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
+    <article className="relative min-w-0 overflow-hidden card">
       <div className={toneBox(look.tone)}>
         <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)} className="block min-h-11 w-full min-w-0 px-3 py-2.5 text-left">
           <span className="flex min-w-0 items-center gap-2 text-xs">
-            <span className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${tone.chipOnTint || "bg-line text-ink-soft"}`}>{statusLabel(promise.verdict)}</span>
+            <span className={`shrink-0 whitespace-nowrap rounded-full px-1.5 py-0.5 font-semibold ${tone.chipOnTint || "bg-line text-ink-soft"}`}>{statusLabel(promise.verdict)}</span>
             <span className="min-w-0 flex-1 truncate font-medium text-ink-soft">{promiseTopic(promise)}</span>
             <span className="shrink-0 text-ink-faint">
               <Chevron open={open} />
@@ -124,7 +124,7 @@ function PromiseGroup({ status, items, docs, card }: { status: PromiseStatus; it
   return (
     <div className="mt-5 first:mt-3">
       <h3 className="flex items-center gap-2 text-sm font-semibold">
-        <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${tone.chip || "bg-line text-ink-soft"}`}>{status}</span>
+        <span className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${tone.chip || "bg-line text-ink-soft"}`}>{status}</span>
         <span className="text-xs font-normal text-ink-faint">{items.length}</span>
       </h3>
       <div className="mt-2 flex flex-col gap-2.5">
@@ -133,7 +133,7 @@ function PromiseGroup({ status, items, docs, card }: { status: PromiseStatus; it
         ))}
       </div>
       {hidden > 0 && (
-        <button type="button" onClick={() => setAll(true)} className="mt-2.5 min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium text-accent">
+        <button type="button" onClick={() => setAll(true)} className="btn-secondary mt-2 w-full">
           Show {hidden} more
         </button>
       )}
@@ -150,7 +150,7 @@ function DueLater({ promises, docs, card }: { promises: TrackedPromise[]; docs: 
   const sorted = [...promises].sort(byDue);
   const shown = all ? sorted : sorted.slice(0, GROUP_LIMIT);
   return (
-    <section className="mt-6 rounded-2xl border border-line bg-surface">
+    <section className="mt-6 card">
       <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)} className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-2 text-left">
         <span className="min-w-0">
           <span className="block text-sm font-semibold">
@@ -168,7 +168,7 @@ function DueLater({ promises, docs, card }: { promises: TrackedPromise[]; docs: 
             ))}
           </div>
           {sorted.length > shown.length && (
-            <button type="button" onClick={() => setAll(true)} className="mt-2.5 min-h-11 w-full rounded-full border border-line text-sm font-medium text-accent">
+            <button type="button" onClick={() => setAll(true)} className="btn-secondary mt-2 w-full">
               Show {sorted.length - shown.length} more
             </button>
           )}
@@ -183,7 +183,7 @@ function VerdictSummary({ record }: { record: ResearchRecord }) {
   const card = record.scorecard;
   if (!card) return null;
   return (
-    <section aria-labelledby="score-title" className="rounded-2xl border border-line bg-surface p-4">
+    <section aria-labelledby="score-title" className="card p-4">
       <h2 id="score-title" className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
         Promise Tracker
       </h2>
@@ -198,7 +198,7 @@ function VerdictSummary({ record }: { record: ResearchRecord }) {
         <ul className="space-y-1.5 pb-1">
           {(["Missed", "Not followed up", "Partly", "Kept", "Too early"] as PromiseStatus[]).map((status) => (
             <li key={status}>
-              <span className={`mr-1.5 rounded px-1.5 py-0.5 font-semibold ${TONE[STATUS_LOOK[status].tone].chip || "bg-line text-ink-soft"}`}>{status}</span>
+              <span className={`mr-1.5 rounded-full px-1.5 py-0.5 font-semibold ${TONE[STATUS_LOOK[status].tone].chip || "bg-line text-ink-soft"}`}>{status}</span>
               {STATUS_LOOK[status].meaning}
             </li>
           ))}
@@ -222,7 +222,7 @@ function Statements({ record, docs }: { record: ResearchRecord; docs: Map<string
   if (groups.length === 0) return null;
   const total = groups.reduce((sum, g) => sum + g.items.length, 0);
   return (
-    <section className="rounded-2xl border border-line bg-surface">
+    <section className="card">
       <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)} className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-2 text-left">
         <span className="min-w-0">
           <span className="block text-sm font-semibold">What management said about the future</span>
@@ -268,7 +268,7 @@ function Documents({ record }: { record: ResearchRecord }) {
       <h2 id="docs-title" className="text-sm font-semibold">
         The documents read
       </h2>
-      <ul className="mt-2 divide-y divide-line rounded-2xl border border-line bg-surface">
+      <ul className="mt-2 divide-y divide-line card">
         {record.documents.map((d) => (
           <li key={d.id} className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="min-w-0">
@@ -277,7 +277,7 @@ function Documents({ record }: { record: ResearchRecord }) {
                 Filed {dateLabel(d.date)} · {d.pages} pages · {fileSize(d.bytes)}
               </span>
             </span>
-            <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-line px-4 text-sm font-medium text-accent">
+            <a href={d.url} target="_blank" rel="noopener noreferrer" className="btn-secondary shrink-0">
               Open
             </a>
           </li>
@@ -302,28 +302,28 @@ export function RecordView({ record }: { record: ResearchRecord; source: "shippe
       <header className="min-w-0">
         <div className="flex min-w-0 items-center gap-2.5">
           <Avatar symbol={record.symbol} name={record.name} size={40} />
-          <h2 className="min-w-0 flex-1 truncate text-lg font-semibold leading-tight tracking-tight">{shortName(record.name)}</h2>
+          <h2 className="min-w-0 flex-1 truncate text-heading font-semibold leading-tight tracking-tight">{shortName(record.name)}</h2>
           <PriceLine sessions={prices.sessions} generatedAt={prices.generatedAt} />
         </div>
         <p className="mt-2 text-xs leading-5 text-ink-faint">{noDocuments ? "Nothing to read yet" : documentsLine(record)}</p>
       </header>
 
       {noDocuments && (
-        <section className="rounded-2xl border border-line bg-surface p-5" role="status">
+        <section className="card p-4" role="status">
           <h3 className="text-base font-medium text-watch">Nothing to read</h3>
           <p className="mt-1 text-sm leading-6 text-ink-soft">{record.reason}</p>
         </section>
       )}
 
       {!noDocuments && tooFewCalls(record) && (
-        <section className={`rounded-2xl border border-line p-4 ${toneBox("watch")}`} role="note">
+        <section className={`card p-4 ${toneBox("watch")}`} role="note">
           <h3 className="text-sm font-semibold">{fewCallsText(record)}</h3>
           <p className="mt-1 text-sm leading-6 text-ink-soft">A promise is judged by what a later call says, so FINN needs at least two. What management said is below, word for word with its page.</p>
         </section>
       )}
 
       {record.status === "statements_only" && !tooFewCalls(record) && (
-        <section className="rounded-2xl bg-watch-bg p-4 text-watch" role="note">
+        <section className="rounded-card bg-watch-bg p-4 text-watch" role="note">
           <h3 className="text-sm font-semibold">No verdict yet</h3>
           <p className="mt-1 text-sm leading-6">
             FINN has read these filings, but no AI model has been run on them, so it cannot yet say which promises were kept. {record.model.reason ? `(${record.model.reason}) ` : ""}
@@ -336,7 +336,7 @@ export function RecordView({ record }: { record: ResearchRecord; source: "shippe
 
       {record.promises.length > 0 && (
         <section aria-labelledby="promises-title">
-          <h2 id="promises-title" className="text-lg font-semibold tracking-tight">
+          <h2 id="promises-title" className="text-heading font-semibold tracking-tight">
             Promised, and what happened
           </h2>
           <p className="mt-0.5 text-xs leading-5 text-ink-faint">What was missed comes first. Every quote is word for word from the page shown.</p>

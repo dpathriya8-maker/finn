@@ -12,7 +12,7 @@ const MOVEMENT_CHIP: Record<string, string> = {
 export function ManagementCardView({ card }: { card: ManagementCard }) {
   if (card.status === "failed") {
     return (
-      <div role="note" className="rounded-xl border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
+      <div role="note" className="rounded-button border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
         <p className="font-medium text-ink">Details not shown</p>
         <p>{card.reason}</p>
       </div>
@@ -20,7 +20,7 @@ export function ManagementCardView({ card }: { card: ManagementCard }) {
   }
   if (card.people.length === 0) {
     return (
-      <div role="note" className="rounded-xl border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
+      <div role="note" className="rounded-button border border-line bg-backdrop px-3 py-2.5 text-sm leading-6 text-ink-soft">
         <p className="font-medium text-ink">Details not shown</p>
         {card.warnings.map((warning) => (
           <p key={warning}>{warning}</p>
@@ -39,7 +39,7 @@ export function ManagementCardView({ card }: { card: ManagementCard }) {
           <div key={person.name} className="space-y-2">
             <p className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="font-medium text-ink-faint">{kindLabel(person.kind)}</span>
-              {move && <span className={`rounded px-1.5 py-0.5 font-medium ${MOVEMENT_CHIP[move] ?? "bg-backdrop text-ink-soft"}`}>{move}</span>}
+              {move && <span className={`rounded-full px-1.5 py-0.5 font-medium ${MOVEMENT_CHIP[move] ?? "bg-backdrop text-ink-soft"}`}>{move}</span>}
             </p>
             <div>
               <h3 className="text-base font-semibold leading-snug">{person.name}</h3>
@@ -71,7 +71,7 @@ export function ManagementCardView({ card }: { card: ManagementCard }) {
               </dl>
             )}
             {person.profile && (
-              <figure className="rounded-xl bg-backdrop px-3 py-2.5">
+              <figure className="rounded-button bg-backdrop px-3 py-2.5">
                 <figcaption className="text-xs font-medium text-ink-faint">The filing’s own profile (page {person.profile.page})</figcaption>
                 <blockquote className="mt-1 text-sm leading-6 text-ink-soft">{person.profile.text}</blockquote>
               </figure>

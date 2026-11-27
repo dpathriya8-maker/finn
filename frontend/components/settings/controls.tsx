@@ -32,7 +32,7 @@ export function SwitchRow({
       <span className="min-w-0">
         <span className={`block text-sm font-medium ${dim ? "text-ink-faint" : ""}`}>
           {label}
-          {tag && <span className="ml-2 rounded bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">{tag}</span>}
+          {tag && <span className="ml-2 rounded-full bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">{tag}</span>}
         </span>
         {hint && <span className="block text-xs leading-5 text-ink-faint">{hint}</span>}
       </span>
@@ -43,7 +43,7 @@ export function SwitchRow({
         }`}
       >
         <span
-          className={`absolute size-5 rounded-full shadow transition-transform motion-reduce:transition-none ${
+          className={`absolute size-5 rounded-full shadow-card transition-transform motion-reduce:transition-none ${
             checked ? "translate-x-6 bg-on-accent" : "translate-x-1 bg-ink-faint"
           }`}
         />

@@ -39,7 +39,7 @@ import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
 function Card({ children }: { children: ReactNode }) {
-  return <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">{children}</div>;
+  return <div className="mt-3 divide-y divide-line card">{children}</div>;
 }
 
 const WHY_FINN = [
@@ -53,17 +53,17 @@ const WHY_FINN = [
 function PlansRow() {
   const plan = usePlan();
   return (
-    <div className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-2">
+    <div className="mt-3 flex min-h-14 items-center justify-between gap-3 card px-4 py-2">
       <span className="min-w-0 text-sm">
         <span className="block font-medium">{plan.pro ? "Pro (demo)" : "Free"}</span>
         <span className="block text-xs text-ink-faint">{plan.pro ? "Unlimited stocks and follows, custom values, instant alerts" : "10 invested stocks, 10 follows, daily digest, default lines"}</span>
       </span>
       {plan.pro ? (
-        <button type="button" onClick={backToFree} className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-medium">
+        <button type="button" onClick={backToFree} className="btn-secondary shrink-0">
           Back to Free
         </button>
       ) : (
-        <button type="button" onClick={() => openUpgrade("plans")} className="min-h-11 shrink-0 rounded-full bg-accent-bg px-4 text-sm font-medium text-on-accent">
+        <button type="button" onClick={() => openUpgrade("plans")} className="btn-primary shrink-0">
           See plans
         </button>
       )}
@@ -75,7 +75,7 @@ function PlansRow() {
 function Section({ id, title, hint, count, children }: { id: string; title: string; hint: string; count?: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mt-10 scroll-mt-4">
-      <h2 id={`${id}-title`} className="flex items-baseline gap-2 text-lg font-semibold tracking-tight">
+      <h2 id={`${id}-title`} className="flex items-baseline gap-2 text-heading font-semibold tracking-tight">
         {title}
         {count && <span className="text-xs font-normal text-ink-faint">{count}</span>}
       </h2>
@@ -97,7 +97,7 @@ function Profile() {
   const initials = nameInitials(shown);
 
   return (
-    <section aria-label="Your name" className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+    <section aria-label="Your name" className="flex items-center gap-4 card p-4">
       <span
         className={`inline-flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${initials ? "avatar" : "bg-line text-ink-soft"}`}
         style={{ ["--h" as string]: hueFor(shown || "you") }}
@@ -123,7 +123,7 @@ function Profile() {
             setProfileName(event.target.value);
           }}
           onBlur={() => setDraft(null)}
-          className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-line bg-page px-3 text-base placeholder:text-ink-faint"
+          className="mt-1.5 min-h-11 w-full min-w-0 rounded-button border border-line bg-page px-3 text-base placeholder:text-ink-faint"
         />
         <p className="mt-1.5 text-xs leading-5 text-ink-faint">Only used for the greeting on your Brief.</p>
       </div>
@@ -174,7 +174,7 @@ function NumberField({
           if (parsed.valid) onSave(parsed.value);
         }}
         onBlur={() => setDraft(null)}
-        className={`mt-1 min-h-11 w-full min-w-0 rounded-xl border bg-page px-3 text-right text-base tabular-nums placeholder:text-ink-faint ${invalid ? "border-bad" : "border-line"}`}
+        className={`mt-1 min-h-11 w-full min-w-0 rounded-button border bg-page px-3 text-right text-base tabular-nums placeholder:text-ink-faint ${invalid ? "border-bad" : "border-line"}`}
       />
       {invalid && (
         <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-bad">
@@ -207,7 +207,7 @@ function HoldingRow({
     <div className="min-w-0 px-4 py-3">
       <p className="flex min-w-0 items-center gap-2 text-sm font-medium">
         <span className="min-w-0 truncate">{name}</span>
-        {saved?.sample && <span className="shrink-0 rounded bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
+        {saved?.sample && <span className="shrink-0 rounded-full bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
       </p>
       <div className="mt-2 grid grid-cols-2 gap-3">
         <NumberField
@@ -297,13 +297,13 @@ export function YouScreen() {
   const [confirmSample, setConfirmSample] = useState(false);
 
   if (configState.kind === "loading" || briefState.kind === "loading") {
-    return <div className="h-64 animate-pulse rounded-2xl bg-line" aria-label="Loading your settings" />;
+    return <div className="h-64 animate-pulse rounded-card bg-line" aria-label="Loading your settings" />;
   }
   if (!config || briefState.kind !== "ready") {
     return (
       <>
         <Profile />
-        <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
+        <section className="mt-6 card p-4">
           <h2 className="text-base font-medium text-watch">Your settings are unavailable right now</h2>
           <p className="mt-1 text-sm leading-6 text-ink-soft">The data files could not be loaded. Check your connection and reload.</p>
         </section>
@@ -357,10 +357,10 @@ export function YouScreen() {
         count={total > 0 ? `Total invested ${formatInr(total)}` : undefined}
         hint="Optional. What you put into each company and, if you know it, the average price you paid. Kept on this phone only. With a purchase price FINN shows profit and loss; without one, only today's move. For understanding only, not advice."
       >
-        <div className="mt-3 rounded-2xl border border-line bg-surface p-3">
+        <div className="mt-3 card p-3">
           {sampleOn && (
             <p className="mb-2 flex flex-wrap items-center gap-2 text-xs leading-5 text-ink-soft">
-              <span className="rounded bg-backdrop px-1.5 py-0.5 font-medium">Sample holdings</span>
+              <span className="rounded-full bg-backdrop px-1.5 py-0.5 font-medium">Sample holdings</span>
               Made-up numbers, not yours. Type over one to use your own.
             </p>
           )}
@@ -375,11 +375,11 @@ export function YouScreen() {
                     applySample(samples);
                     setConfirmSample(false);
                   }}
-                  className="min-h-11 flex-1 rounded-full bg-accent-bg text-sm font-medium text-on-accent"
+                  className="btn-primary flex-1"
                 >
                   Replace with sample
                 </button>
-                <button type="button" onClick={() => setConfirmSample(false)} className="min-h-11 flex-1 rounded-full border border-line text-sm font-medium">
+                <button type="button" onClick={() => setConfirmSample(false)} className="btn-secondary flex-1">
                   Keep mine
                 </button>
               </div>
@@ -390,12 +390,12 @@ export function YouScreen() {
                 type="button"
                 onClick={() => (hasOwnEntries(holdings) ? setConfirmSample(true) : applySample(samples))}
                 disabled={Object.keys(samples).length === 0}
-                className="min-h-11 flex-1 rounded-full border border-accent text-sm font-medium text-accent disabled:opacity-50"
+                className="btn-secondary flex-1"
               >
                 Try with sample holdings
               </button>
               {sampleOn && (
-                <button type="button" onClick={clearSample} className="min-h-11 flex-1 rounded-full border border-line text-sm font-medium">
+                <button type="button" onClick={clearSample} className="btn-secondary flex-1">
                   Clear sample
                 </button>
               )}
@@ -422,7 +422,7 @@ export function YouScreen() {
       </Section>
 
       <Section id="following" title="Following" hint="Companies, topics, people and news sources you want to hear about.">
-        <Link href="/settings/following" className="mt-3 flex min-h-12 items-center justify-between rounded-2xl border border-line bg-surface px-4 text-sm font-medium">
+        <Link href="/settings/following" className="mt-3 flex min-h-12 items-center justify-between card px-4 text-sm font-medium">
           Choose what you follow
           <span aria-hidden="true" className="text-ink-faint">›</span>
         </Link>
@@ -455,7 +455,7 @@ export function YouScreen() {
 
         <h3 className="mt-7 flex items-baseline gap-2 text-sm font-semibold">
           Unusual moves
-          {!plan.pro && <span className="rounded bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Custom values are Pro</span>}
+          {!plan.pro && <span className="rounded-full bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Custom values are Pro</span>}
         </h3>
         <p className="mt-0.5 text-xs text-ink-faint">When a stock&apos;s end-of-day price or volume counts as unusual</p>
         <Card>
@@ -484,7 +484,7 @@ export function YouScreen() {
             onChange={(volumeMultiple) => requirePro() && updateSettings({ volumeMultiple })}
           />
         </Card>
-        <p className="mt-3 rounded-xl bg-line px-3 py-2 text-sm leading-6" role="status" data-testid="preview">
+        <p className="mt-3 rounded-button bg-line px-3 py-2 text-sm leading-6" role="status" data-testid="preview">
           With these lines, <strong>{signals}</strong> price or volume {signals === 1 ? "alert" : "alerts"} and <strong>{filings}</strong>{" "}
           {filings === 1 ? "filing" : "filings"} in the last {windowLabel(settings.windowHours)}.
         </p>
@@ -504,7 +504,7 @@ export function YouScreen() {
         </Card>
 
         <h3 className="mt-7 text-sm font-semibold">Language</h3>
-        <div className="mt-3 flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-4 py-2">
+        <div className="mt-3 flex min-h-14 items-center justify-between gap-4 card px-4 py-2">
           <span className="min-w-0">
             <span className="block text-sm font-medium">English</span>
             <span className="block text-xs leading-5 text-ink-faint">The only language today. Others are planned, not built.</span>
@@ -518,16 +518,16 @@ export function YouScreen() {
       <Section id="why" title="Why FINN" hint="Five things it does.">
         <ul className="mt-3 space-y-2">
           {WHY_FINN.map((line) => (
-            <li key={line} className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-medium">
+            <li key={line} className="card px-4 py-3 text-sm font-medium">
               {line}
             </li>
           ))}
         </ul>
         <p className="mt-3 text-xs leading-5 text-ink-faint">FINN shares factual information from company filings. It does not give buy/sell recommendations.</p>
-        <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface text-sm font-medium">
+        <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 w-full">
           Read the case
         </a>
-        <button type="button" onClick={() => { restartOnboarding(); }} className="mt-2 min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium">
+        <button type="button" onClick={() => { restartOnboarding(); }} className="btn-secondary mt-2 w-full">
           Restart onboarding
         </button>
       </Section>
@@ -535,7 +535,7 @@ export function YouScreen() {
       <Section id="how" title="How FINN works" hint="Three rules it keeps.">
         <ol className="mt-3 space-y-3">
           {PRINCIPLES.map((p, i) => (
-            <li key={p.lead} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
+            <li key={p.lead} className="flex gap-3 card p-4">
               <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-backdrop text-xs font-semibold text-ink-soft" aria-hidden="true">
                 {i + 1}
               </span>
@@ -558,7 +558,7 @@ export function YouScreen() {
       <button
         type="button"
         onClick={resetSettings}
-        className="mt-10 min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium"
+        className="btn-secondary mt-6 w-full"
       >
         Reset preferences and muted companies
       </button>

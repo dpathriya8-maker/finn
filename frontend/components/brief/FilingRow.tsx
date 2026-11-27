@@ -65,7 +65,7 @@ export function FilingRow({ item, referenceIso, size, defaultOpen = false }: { i
           </span>
           <span className="shrink-0 whitespace-nowrap font-medium text-ink-soft">{shortCategory(item)}</span>
           <span className="min-w-0 flex-1 truncate">{shortWhy(item)}</span>
-          {tone.tag && <span className={`shrink-0 whitespace-nowrap rounded px-1.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>}
+          {tone.tag && <span className={`shrink-0 whitespace-nowrap rounded-full px-1.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>}
           <span className="shrink-0 text-ink-faint">
             <Chevron open={open} />
           </span>
@@ -101,7 +101,7 @@ export function FilingRow({ item, referenceIso, size, defaultOpen = false }: { i
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-11 max-w-full items-center rounded-full border border-line px-4 text-sm font-medium"
+              className="btn-secondary mt-3 max-w-full"
             >
               Open the filing{item.size_kb ? ` (${fileSize(item.size_kb)})` : ""}
             </a>

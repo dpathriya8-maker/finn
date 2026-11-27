@@ -53,7 +53,7 @@ export function ResearchScreen() {
     return isValidTicker(symbol) ? (
       <CompanyResearch key={symbol} symbol={symbol} />
     ) : (
-      <section className="rounded-2xl border border-line bg-surface p-5" role="alert">
+      <section className="card p-4" role="alert">
         <h2 className="text-base font-medium text-watch">That is not an NSE ticker</h2>
         <p className="mt-1 text-sm leading-6 text-ink-soft">A ticker is up to 20 capital letters, digits, &amp; or -, such as RELIANCE or M&amp;M.</p>
         <Link href="/research" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">
@@ -100,7 +100,7 @@ function Home() {
           placeholder="Type a ticker, e.g. RELIANCE"
           aria-invalid={invalid}
           aria-describedby={invalid ? "ticker-error" : "ticker-help"}
-          className="mt-1.5 min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-base uppercase placeholder:normal-case placeholder:text-ink-faint"
+          className="mt-1.5 min-h-12 w-full rounded-button border border-line bg-surface px-4 text-base uppercase placeholder:normal-case placeholder:text-ink-faint"
         />
         {invalid ? (
           <p id="ticker-error" role="alert" className="mt-1.5 text-sm text-watch">
@@ -111,7 +111,7 @@ function Home() {
             Any company on the NSE. One that is not listed below is read on demand, which can take a minute or two.
           </p>
         )}
-        <button type="submit" className="mt-3 min-h-12 w-full rounded-full bg-accent-bg text-base font-semibold text-on-accent">
+        <button type="submit" className="btn-primary mt-3 min-h-12 w-full">
           Research this company
         </button>
       </form>
@@ -120,10 +120,10 @@ function Home() {
         <h2 id="ready-title" className="text-sm font-semibold">
           Ready to read
         </h2>
-        {index.kind === "loading" && <div className="mt-2 h-24 animate-pulse rounded-2xl bg-line" aria-label="Loading the list" />}
+        {index.kind === "loading" && <div className="mt-2 h-24 animate-pulse rounded-card bg-line" aria-label="Loading the list" />}
         {index.kind === "error" && <p className="mt-2 text-sm text-ink-soft">The list could not be loaded. Type a ticker above.</p>}
         {index.kind === "ready" && (
-          <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="mt-2 divide-y divide-line overflow-hidden card">
             {index.data.companies.map((company) => (
               <li key={company.symbol}>
                 <CompanyRow entry={company} />

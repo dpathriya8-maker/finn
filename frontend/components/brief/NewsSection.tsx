@@ -9,7 +9,7 @@ import { useJson } from "@/lib/useJson";
 
 const SHOWN = 5;
 
-const NOTE = "rounded-2xl border border-line bg-surface px-4 py-3 text-sm leading-6 text-ink-soft";
+const NOTE = "card px-4 py-3 text-sm leading-6 text-ink-soft";
 
 /** "From what you follow" as a list: up to five (or `limit`) captured headlines about the companies, people and topics the reader follows. */
 export function NewsSection({ limit = SHOWN }: { limit?: number }) {
@@ -42,7 +42,7 @@ export function NewsSection({ limit = SHOWN }: { limit?: number }) {
         <>
           <ul className="space-y-2.5">
             {shown.map((item) => (
-              <li key={item.link} className="rounded-2xl border border-line bg-surface">
+              <li key={item.link} className="card">
                 <a href={item.link} target="_blank" rel="noopener noreferrer" className="block min-h-11 min-w-0 px-3 py-2.5">
                   <span className="line-clamp-3 break-words text-sm font-medium leading-snug">{item.headline}</span>
                   <span className="mt-1 block truncate text-xs text-ink-faint">

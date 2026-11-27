@@ -63,7 +63,7 @@ function Search({ brief, follow }: { brief: Brief; follow: Follow }) {
         className="min-h-11 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-base placeholder:text-ink-faint"
       />
       {typing && (
-        <ul id={listId} className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" data-testid="suggestions">
+        <ul id={listId} className="mt-2 divide-y divide-line overflow-hidden card" data-testid="suggestions">
           {results.map((s) => {
             const on = isFollowed(follow, s.kind, s.id);
             return (
@@ -218,7 +218,7 @@ function Feed({ brief, follow, hours, chosen, chips }: { brief: Brief; follow: F
         )}
 
         {matched.length === 0 && wider && (
-          <button type="button" onClick={() => updateSettings({ windowHours: wider.hours })} className="min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium">
+          <button type="button" onClick={() => updateSettings({ windowHours: wider.hours })} className="btn-secondary w-full">
             Look back {wider.label}
           </button>
         )}

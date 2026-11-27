@@ -42,7 +42,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
   const tone = TONE[scorecardTone(card)];
 
   return (
-    <article aria-label={name} className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
+    <article aria-label={name} className="relative min-w-0 overflow-hidden card">
       <button
         type="button"
         aria-expanded={open}
@@ -71,7 +71,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
           <span className="min-w-0 flex-1 truncate">
             {card ? promiseCounts(card) : entry.status === "statements_only" ? "What management said is in the research" : "Open the research to read the filings"}
           </span>
-          {tone.tag && card && <span className={`shrink-0 whitespace-nowrap rounded px-1.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>}
+          {tone.tag && card && <span className={`shrink-0 whitespace-nowrap rounded-full px-1.5 font-medium ${tone.chipOnTint}`}>{tone.tag}</span>}
           <span className="shrink-0">
             <Chevron open={open} />
           </span>
@@ -93,7 +93,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
           <div className="mt-3 flex gap-2">
             <Link
               href={`/research?symbol=${encodeURIComponent(entry.symbol)}`}
-              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full border border-line text-sm font-medium"
+              className="btn-secondary min-w-0 flex-1"
             >
               Open research
             </Link>
@@ -101,7 +101,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
               type="button"
               aria-pressed={followed}
               onClick={() => toggleFollow("companies", entry.symbol)}
-              className={`inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border text-sm font-medium ${followed ? "border-accent bg-backdrop text-accent" : "border-line"}`}
+              className={`btn-secondary min-w-0 flex-1 ${followed ? "bg-accent-soft" : ""}`}
             >
               <StarIcon filled={followed} size={16} />
               {followed ? "Following" : "Follow"}
@@ -110,7 +110,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
           <button
             type="button"
             onClick={() => onInvest(name)}
-            className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-accent-bg text-sm font-medium text-on-accent"
+            className="btn-primary mt-2 w-full"
           >
             Invest <PreviewBadge onAccent />
           </button>
@@ -123,7 +123,7 @@ function CompanyRow({ entry, onInvest }: { entry: IndexEntry; onInvest: (name: s
 function PersonRow({ person, on }: { person: PersonEntry; on: boolean }) {
   // A person is followed by name, and matched by that exact name in filings.
   return (
-    <li className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
+    <li className="flex items-center gap-3 card p-3">
       <Avatar symbol={person.symbol} name={plainName(person.name)} size={36} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{person.name}</p>
@@ -140,7 +140,7 @@ function PersonRow({ person, on }: { person: PersonEntry; on: boolean }) {
         aria-pressed={on}
         aria-label={on ? `Following ${person.name}. Tap to stop` : `Follow ${person.name}`}
         onClick={() => toggleFollow("people", person.followName)}
-        className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-xs font-semibold ${on ? "border-accent-bg bg-accent-bg text-on-accent" : "border-line text-ink-soft"}`}
+        className={`shrink-0 ${on ? "btn-primary" : "btn-secondary"}`}
       >
         {on ? "Following" : "Follow"}
       </button>
@@ -168,7 +168,7 @@ function People({ brief }: { brief: Brief }) {
         ))}
       </ul>
       {people.length > PEOPLE_SHOWN && !all && (
-        <button type="button" onClick={() => setAll(true)} className="min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium">
+        <button type="button" onClick={() => setAll(true)} className="btn-secondary w-full">
           Show all {people.length}
         </button>
       )}
@@ -193,10 +193,10 @@ export function InterestedTab() {
     [portfolio, research],
   );
 
-  if (index.kind === "loading" || portfolio.kind === "loading") return <div className="h-48 animate-pulse rounded-2xl bg-line" aria-label="Loading" />;
+  if (index.kind === "loading" || portfolio.kind === "loading") return <div className="h-48 animate-pulse rounded-card bg-line" aria-label="Loading" />;
   if (index.kind === "error" || !merged) {
     return (
-      <section className="rounded-2xl border border-line bg-surface p-5">
+      <section className="card p-4">
         <h2 className="text-base font-medium text-watch">The list is unavailable right now</h2>
         <p className="mt-1 text-sm leading-6 text-ink-soft">The data file could not be loaded. Check your connection and reload.</p>
       </section>

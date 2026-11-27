@@ -38,7 +38,7 @@ export function Onboarding() {
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="onb-title" className="fixed inset-0 z-[70] flex justify-center bg-page">
-      <div className="flex w-full max-w-[430px] flex-col overflow-y-auto px-5 pb-8 pt-[max(1.25rem,env(safe-area-inset-top))]">
+      <div className="flex w-full max-w-[430px] flex-col overflow-y-auto px-4 pb-8 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="flex min-h-11 items-center justify-between">
           <p className="text-xs font-medium text-ink-faint">Step {step} of 2</p>
           <button type="button" onClick={finish} className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-ink-soft">
@@ -48,12 +48,12 @@ export function Onboarding() {
 
         {step === 1 ? (
           <>
-            <h1 id="onb-title" className="mt-2 text-2xl font-semibold tracking-tight">
+            <h1 id="onb-title" className="mt-2 text-title font-semibold tracking-tight">
               Pick your stocks
             </h1>
             <p className="mt-1 text-sm leading-6 text-ink-soft">FINN tells you what changed in them. Free covers {FREE_FOLLOW_LIMIT}.</p>
             {companies.length === 0 ? (
-              <div className="mt-6 h-40 animate-pulse rounded-2xl bg-line" aria-label="Loading companies" />
+              <div className="mt-6 h-40 animate-pulse rounded-card bg-line" aria-label="Loading companies" />
             ) : (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Stocks">
                 {companies.map((c) => {
@@ -73,17 +73,17 @@ export function Onboarding() {
                 })}
               </ul>
             )}
-            <button type="button" onClick={() => setStep(2)} className="mt-8 min-h-12 w-full rounded-full bg-accent-bg text-sm font-semibold text-on-accent">
+            <button type="button" onClick={() => setStep(2)} className="btn-primary mt-6 min-h-12 w-full">
               Next{follow.companies.length > 0 ? ` · ${follow.companies.length} picked` : ""}
             </button>
           </>
         ) : (
           <>
-            <h1 id="onb-title" className="mt-2 text-2xl font-semibold tracking-tight">
+            <h1 id="onb-title" className="mt-2 text-title font-semibold tracking-tight">
               Three lines are on
             </h1>
             <p className="mt-1 text-sm leading-6 text-ink-soft">You hear about a stock when one of these is crossed. You can change them later in You.</p>
-            <ul className="mt-5 divide-y divide-line rounded-2xl border border-line bg-surface" aria-label="Default lines">
+            <ul className="mt-5 divide-y divide-line card" aria-label="Default lines">
               {lines.map((l) => (
                 <li key={l} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 text-sm font-medium">
                   <span className="min-w-0">{l}</span>
@@ -91,10 +91,10 @@ export function Onboarding() {
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={finish} className="mt-8 min-h-12 w-full rounded-full bg-accent-bg text-sm font-semibold text-on-accent">
+            <button type="button" onClick={finish} className="btn-primary mt-6 min-h-12 w-full">
               Go to my Brief
             </button>
-            <button type="button" onClick={() => setStep(1)} className="mt-2 min-h-11 w-full rounded-full border border-line text-sm font-medium">
+            <button type="button" onClick={() => setStep(1)} className="btn-secondary mt-2 w-full">
               Back
             </button>
           </>

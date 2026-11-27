@@ -23,9 +23,9 @@ export function SectionBox({
   const id = useId();
   const Heading = bare ? "h3" : "h2";
   return (
-    <section aria-labelledby={id} className={`min-w-0 ${bare ? "" : "rounded-3xl bg-section p-2.5"} ${className}`}>
-      <header className={bare ? "" : "px-1.5 pb-2.5 pt-1.5"}>
-        <Heading id={id} className="flex items-baseline gap-2 text-sm font-semibold">
+    <section aria-labelledby={id} className={`min-w-0 ${bare ? "" : "rounded-card bg-section p-2"} ${className}`}>
+      <header className={bare ? "" : "px-2 pb-2 pt-1"}>
+        <Heading id={id} className={`flex items-baseline gap-2 font-semibold ${bare ? "text-sm" : "text-heading"}`}>
           {title}
           {count && <span className="text-xs font-normal text-ink-faint">{count}</span>}
         </Heading>

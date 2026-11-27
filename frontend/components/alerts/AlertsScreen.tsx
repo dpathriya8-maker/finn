@@ -16,7 +16,7 @@ import { useJson } from "@/lib/useJson";
 function ShowMore({ hidden, onClick }: { hidden: number; onClick: () => void }) {
   if (hidden <= 0) return null;
   return (
-    <button type="button" onClick={onClick} className="mt-3 min-h-11 w-full rounded-full border border-line text-sm font-medium">
+    <button type="button" onClick={onClick} className="btn-secondary mt-3 w-full">
       Show {hidden} more
     </button>
   );
@@ -36,11 +36,11 @@ export function AlertsScreen() {
   }, [generatedAt]);
 
   if (briefState.kind === "loading") {
-    return <div className="h-64 animate-pulse rounded-2xl bg-line" aria-label="Loading your alerts" />;
+    return <div className="h-64 animate-pulse rounded-card bg-line" aria-label="Loading your alerts" />;
   }
   if (briefState.kind === "error") {
     return (
-      <section className="rounded-2xl border border-line bg-surface p-5">
+      <section className="card p-4">
         <h2 className="text-base font-medium text-watch">Your alerts are unavailable right now</h2>
         <p className="mt-1 text-sm leading-6 text-ink-soft">The data file could not be loaded. Check your connection and reload.</p>
       </section>
@@ -58,9 +58,9 @@ export function AlertsScreen() {
 
   return (
     <PricesProvider brief={brief}>
-      <p className="text-lg font-semibold tracking-tight">{total === 0 ? "No material alerts" : `${total} material ${total === 1 ? "alert" : "alerts"}`}</p>
+      <p className="text-heading font-semibold tracking-tight">{total === 0 ? "No material alerts" : `${total} material ${total === 1 ? "alert" : "alerts"}`}</p>
 
-      <p className="mt-3 rounded-xl bg-line px-3 py-2 text-xs leading-5 text-ink-soft">
+      <p className="mt-3 rounded-button bg-line px-3 py-2 text-xs leading-5 text-ink-soft">
         Your lines: price moves above ±{settings.priceMovePct}%, volume above {settings.volumeMultiple}× its 20-day average,{" "}
         {kinds} kinds of filing
         {settings.mutedSymbols.length > 0 && `, ${settings.mutedSymbols.length} muted`}.

@@ -22,7 +22,7 @@ export function CompanyCard({ group, referenceIso, size, defaultOpen = false }: 
   const holding = mine ? holdingLine(mine) : null;
 
   return (
-    <article aria-label={name} className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
+    <article aria-label={name} className="relative min-w-0 overflow-hidden card">
       <header className="flex min-w-0 items-center gap-2.5 px-3 pb-1 pt-3">
         <Avatar symbol={group.symbol} name={group.company} size={32} />
         <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{name}</h3>
@@ -37,7 +37,7 @@ export function CompanyCard({ group, referenceIso, size, defaultOpen = false }: 
               <span className={part.tone === "good" ? "font-medium text-good" : part.tone === "bad" ? "font-medium text-bad" : "font-medium"}>{part.text}</span>
             </span>
           ))}
-          {holding.sample && <span className="rounded bg-backdrop px-1.5 font-medium text-ink-soft">Sample holdings</span>}
+          {holding.sample && <span className="rounded-full bg-backdrop px-1.5 font-medium text-ink-soft">Sample holdings</span>}
         </p>
       )}
       <div className="divide-y divide-line">

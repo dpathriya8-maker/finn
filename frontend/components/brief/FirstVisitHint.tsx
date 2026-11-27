@@ -39,7 +39,7 @@ export function FirstVisitHint() {
   const dismissed = useSyncExternalStore(subscribe, seen, () => true);
   if (dismissed) return null;
   return (
-    <div role="note" data-testid="first-visit-hint" className="mt-3 flex items-center gap-2 rounded-2xl border border-line bg-surface py-0.5 pl-3.5 pr-1">
+    <div role="note" data-testid="first-visit-hint" className="mt-3 flex items-center gap-2 card py-0.5 pl-3.5 pr-1">
       <p className="min-w-0 flex-1 text-sm leading-5 text-ink-soft">Tap any card for numbers and sources.</p>
       <button type="button" onClick={dismiss} className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-sm font-semibold text-accent">
         Got it

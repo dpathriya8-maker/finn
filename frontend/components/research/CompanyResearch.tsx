@@ -9,7 +9,7 @@ import { demoDeps, realDeps } from "@/lib/researchApi";
 
 function Panel({ title, tone = "text-ink", children, role }: { title: string; tone?: string; children: React.ReactNode; role?: "status" | "alert" }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface p-5" role={role} aria-live={role === "status" ? "polite" : undefined}>
+    <section className="card p-4" role={role} aria-live={role === "status" ? "polite" : undefined}>
       <h2 className={`text-base font-medium ${tone}`}>{title}</h2>
       <div className="mt-1 space-y-2 text-sm leading-6 text-ink-soft">{children}</div>
     </section>
@@ -36,7 +36,7 @@ export function CompanyResearch({ symbol }: { symbol: string }) {
   }, [symbol, attempt, demo]);
 
   const retry = (
-    <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-2 inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium">
+    <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-secondary mt-2">
       Try again
     </button>
   );
@@ -44,7 +44,7 @@ export function CompanyResearch({ symbol }: { symbol: string }) {
   return (
     <div className="space-y-4">
       <BackLink />
-      {state.kind === "checking" && <div className="h-40 animate-pulse rounded-2xl bg-line" aria-label={`Looking for research on ${symbol}`} />}
+      {state.kind === "checking" && <div className="h-40 animate-pulse rounded-card bg-line" aria-label={`Looking for research on ${symbol}`} />}
       {state.kind === "waking" && (
         <Panel title="Waking up the research engine" tone="text-watch" role="status">
           <p>The engine sleeps when nobody has used it for a while. Waking it takes about a minute. Waited {state.seconds} seconds so far.</p>
@@ -79,7 +79,7 @@ export function CompanyResearch({ symbol }: { symbol: string }) {
           {demo ? (
             <>
               <p>This demo has the companies researched in advance (the Research tab lists them). Researching a new company needs live mode and a running engine.</p>
-              <Link href={`/research?symbol=${encodeURIComponent(symbol)}&live=1`} className="mt-2 inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium">
+              <Link href={`/research?symbol=${encodeURIComponent(symbol)}&live=1`} className="btn-secondary mt-2">
                 Try live mode
               </Link>
             </>

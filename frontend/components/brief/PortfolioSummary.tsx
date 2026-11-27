@@ -29,7 +29,7 @@ function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string;
       <div className="flex min-w-0 items-baseline justify-between gap-3">
         <span className="min-w-0 truncate text-sm font-medium">
           {name}
-          {row.sample && <span className="ml-1.5 rounded bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
+          {row.sample && <span className="ml-1.5 rounded-full bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
         </span>
         <span className={`shrink-0 text-sm font-semibold tabular-nums ${TEXT[pnlTone]}`}>
           {row.pnl !== null && row.pnlPct !== null ? arrowInrPct(row.pnl, row.pnlPct) : "No purchase price"}
@@ -73,7 +73,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
   const todayTone = summary.today === null ? "flat" : directionOf(summary.today);
 
   return (
-    <section aria-label="My portfolio" className={`mb-4 min-w-0 overflow-hidden rounded-2xl border border-line ${toneBox(TONE_OF[overallTone === "flat" ? todayTone : overallTone], "bg-surface")}`}
+    <section aria-label="My portfolio" className={`mb-4 min-w-0 overflow-hidden card ${toneBox(TONE_OF[overallTone === "flat" ? todayTone : overallTone], "bg-surface")}`}
       data-testid="portfolio-summary">
       <button
         type="button"
@@ -85,7 +85,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
         <span className="flex min-w-0 items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2">
             <span className="text-sm font-semibold">My portfolio</span>
-            {summary.sampleCount > 0 && <span className="shrink-0 rounded bg-backdrop px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample holdings</span>}
+            {summary.sampleCount > 0 && <span className="shrink-0 rounded-full bg-backdrop px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample holdings</span>}
           </span>
           <Chevron open={open} />
         </span>

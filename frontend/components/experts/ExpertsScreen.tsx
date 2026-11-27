@@ -2,22 +2,23 @@
 
 import { useState } from "react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { hueFor } from "@/lib/headline";
 import { ANNOUNCEMENTS, DISCLAIMER, EXPERTS, initials, SEBI_BADGE, SLOTS, type Expert } from "@/lib/experts";
 
 function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => void }) {
   return (
-    <li className="rounded-2xl border border-line bg-surface p-4">
+    <li className="card p-4">
       <div className="flex items-start gap-3">
-        <span aria-hidden="true" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-backdrop text-sm font-semibold text-ink-soft">
+        <span aria-hidden="true" className="avatar inline-flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold" style={{ ["--h" as string]: hueFor(expert.name) }}>
           {initials(expert.name)}
         </span>
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="text-base font-semibold">{expert.name}</span>
-            <span className="rounded bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample profile</span>
+            <span className="rounded-full bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample profile</span>
           </p>
           <p className="mt-0.5 text-xs leading-5 text-ink-soft">{expert.credential}</p>
-          {expert.kind === "review" && <p className="mt-1 inline-block rounded bg-good-bg px-1.5 py-0.5 text-xs font-medium text-good">{SEBI_BADGE}</p>}
+          {expert.kind === "review" && <p className="mt-1 inline-block rounded-full bg-good-bg px-1.5 py-0.5 text-xs font-medium text-good">{SEBI_BADGE}</p>}
         </div>
       </div>
       <p className="mt-3 text-sm leading-6 text-ink-soft">{expert.about}</p>
@@ -39,7 +40,7 @@ function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => 
         <p className="text-sm text-ink-soft">
           <span className="font-semibold text-ink">₹{expert.price15}</span> / 15 min · <span className="font-semibold text-ink">₹{expert.price30}</span> / 30 min
         </p>
-        <button type="button" onClick={() => onBook(expert)} className="min-h-11 shrink-0 rounded-full bg-accent-bg px-5 text-sm font-medium text-on-accent">
+        <button type="button" onClick={() => onBook(expert)} className="btn-primary shrink-0">
           Book
         </button>
       </div>
@@ -67,7 +68,7 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
             <p className="text-sm leading-6 text-ink-soft">
               Booked (demo) — no payment taken. {expert.name}, {length} minutes, {slot}.
             </p>
-            <button type="button" onClick={close} className="mt-4 min-h-11 w-full rounded-full border border-line text-sm font-medium">
+            <button type="button" onClick={close} className="btn-secondary mt-4 w-full">
               Done
             </button>
           </div>
@@ -81,7 +82,7 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
                   role="radio"
                   aria-checked={length === m}
                   onClick={() => setLength(m)}
-                  className={`min-h-11 rounded-full text-sm font-medium ${length === m ? "bg-surface font-semibold text-accent shadow-sm" : "text-ink-soft"}`}
+                  className={`min-h-11 rounded-full text-sm font-medium ${length === m ? "bg-surface font-semibold text-accent shadow-card" : "text-ink-soft"}`}
                 >
                   {m} min · ₹{m === 15 ? expert.price15 : expert.price30}
                 </button>
@@ -95,7 +96,7 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
                     type="button"
                     aria-pressed={slot === s}
                     onClick={() => setSlot(s)}
-                    className={`min-h-11 w-full rounded-xl border px-4 text-left text-sm ${slot === s ? "border-accent font-semibold text-accent" : "border-line text-ink-soft"}`}
+                    className={`min-h-11 w-full rounded-button border px-4 text-left text-sm ${slot === s ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line text-ink-soft"}`}
                   >
                     {s}
                   </button>
@@ -106,7 +107,7 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
               type="button"
               disabled={!slot}
               onClick={() => setDone(true)}
-              className="mt-4 min-h-11 w-full rounded-full bg-accent-bg text-sm font-medium text-on-accent disabled:opacity-40"
+              className="btn-primary mt-4 w-full"
             >
               Confirm booking
             </button>
@@ -131,7 +132,7 @@ export function ExpertsScreen() {
         </h2>
         <ul className="mt-2 space-y-2">
           {ANNOUNCEMENTS.map((a) => (
-            <li key={a.id} className="rounded-2xl border border-line bg-section px-4 py-3">
+            <li key={a.id} className="card bg-section px-4 py-3">
               <p className="text-sm font-medium leading-snug">{a.title}</p>
               <p className="mt-0.5 text-xs text-ink-faint">
                 {a.by} · {a.when} · Sample post
@@ -142,7 +143,7 @@ export function ExpertsScreen() {
       </section>
 
       <section id="explain" aria-labelledby="explain-title" className="mt-8 scroll-mt-4">
-        <h2 id="explain-title" className="text-lg font-semibold tracking-tight">
+        <h2 id="explain-title" className="text-heading font-semibold tracking-tight">
           Explain my alert
         </h2>
         <p className="mt-0.5 text-xs leading-5 text-ink-faint">Verified experts. Explains filings and concepts. No views on individual stocks.</p>
@@ -154,7 +155,7 @@ export function ExpertsScreen() {
       </section>
 
       <section id="review" aria-labelledby="review-title" className="mt-8 scroll-mt-4">
-        <h2 id="review-title" className="text-lg font-semibold tracking-tight">
+        <h2 id="review-title" className="text-heading font-semibold tracking-tight">
           Portfolio Review
         </h2>
         <p className="mt-0.5 text-xs leading-5 text-ink-faint">SEBI-registered advisers only.</p>
