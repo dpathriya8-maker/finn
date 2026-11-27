@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { Chevron } from "@/components/brief/Chevron";
 import { ManagementCardView } from "@/components/brief/ManagementCardView";
@@ -116,6 +117,9 @@ export function FilingRow({ item, referenceIso, size }: { item: Item; referenceI
           >
             Mute {item.symbol}
           </button>
+          <Link href="/experts#explain" className="mt-2 flex min-h-11 items-center text-xs font-medium text-accent underline underline-offset-2">
+            Ask an expert about this
+          </Link>
         </div>
       )}
     </div>

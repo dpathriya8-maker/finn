@@ -58,6 +58,16 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    label: "Experts",
+    href: "/experts",
+    icon: (
+      <Icon>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.6 3 2.2 3 4.5" />
+      </Icon>
+    ),
+  },
+  {
     label: "You",
     href: "/settings",
     icon: (
@@ -83,7 +93,7 @@ export function BottomNav() {
       aria-label="Main"
       className="sticky bottom-0 z-20 w-full border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {ITEMS.map((item) => {
           const base = "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs";
           if (!item.href) {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { Chevron } from "@/components/brief/Chevron";
 import { TONE, toneBox } from "@/components/brief/tone";
@@ -99,6 +100,9 @@ export function SignalCard({ alert, reasons, note }: { alert: SignalAlert; reaso
               ))}
             </tbody>
           </table>
+          <Link href="/experts#explain" className="mt-2 flex min-h-11 items-center text-xs font-medium text-accent underline underline-offset-2">
+            Ask an expert about this
+          </Link>
         </div>
       )}
     </article>
