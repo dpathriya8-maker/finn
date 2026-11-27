@@ -75,6 +75,7 @@
   --color-divider: var(--divider);
   --color-backdrop: var(--backdrop);
   --color-section: var(--section);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-bg: var(--accent-bg);
   --color-accent-strong: var(--accent-strong);

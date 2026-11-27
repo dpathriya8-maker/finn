@@ -68,7 +68,7 @@ export function FollowingScreen() {
 
   const names = new Map((brief?.companies ?? []).map((c) => [c.symbol, shortName(c.name)]));
   const nameOf = (symbol: string) => names.get(symbol) ?? symbol;
-  const invested = Object.entries(holdings).filter(([, h]) => (h.amount ?? 0) > 0).map(([symbol]) => symbol);
+  const invested = Object.keys(holdings);
   const companyChips: Chip[] = [
     ...follow.companies.map((id) => ({ id, label: nameOf(id), onRemove: () => toggleFollow("companies", id) })),
     ...invested.filter((id) => !follow.companies.includes(id)).map((id) => ({ id, label: nameOf(id), note: "Invested" })),

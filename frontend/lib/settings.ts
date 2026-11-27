@@ -154,16 +154,6 @@ export function setLine(line: Line, on: boolean): void {
   updateSettings({ linesOff: [...off] });
 }
 
-/** Forget every choice and go back to the published defaults. */
-export function resetSettings(): void {
-  try {
-    window.localStorage.removeItem(KEY);
-  } catch {
-    // nothing to remove if storage is unavailable
-  }
-  listeners.forEach((listener) => listener());
-}
-
 export function useSettings(config: AppConfig | null): Settings {
   const raw = useSyncExternalStore(subscribe, readRaw, () => EMPTY);
   const demo = useDemoMode();

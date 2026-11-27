@@ -17,7 +17,7 @@ export function NewsSection({ limit = SHOWN }: { limit?: number }) {
   const news = useNewsFollow();
   const holdings = useInvested();
   const state = useJson<NewsFile>("/demo/news.json");
-  const invested = Object.entries(holdings).filter(([, h]) => (h.amount ?? 0) > 0).map(([symbol]) => symbol);
+  const invested = Object.keys(holdings);
   const file = state.kind === "ready" ? state.data : null;
   const shown = file ? matchNews(file.items, follow, news, invested).slice(0, limit) : [];
   const any = followsAnything(follow, news, invested);

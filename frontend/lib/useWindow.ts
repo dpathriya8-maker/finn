@@ -2,8 +2,9 @@
 
 import { effectiveWindow } from "@/lib/brief";
 import { isStale, useNowMs } from "@/lib/freshness";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useSettings, type Settings } from "@/lib/settings";
-import type { AppConfig, Brief } from "@/lib/types";
+import type { AppConfig } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
 export type WindowState = {
@@ -22,7 +23,7 @@ export type WindowState = {
  * (never the device's clock; the clock is used only to say the data is stale). `widen` is for the Brief.
  */
 export function useWindow(widen: boolean): WindowState {
-  const briefState = useJson<Brief>("/data/brief.json");
+  const briefState = usePortfolioBrief();
   const configState = useJson<AppConfig>("/data/config.json");
   const settings = useSettings(configState.kind === "ready" ? configState.data : null);
   const now = useNowMs();

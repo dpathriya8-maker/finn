@@ -1,25 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  applySample,
   arrowInr,
   arrowInrPct,
-  clearSample,
   dayChange,
   formatInputNumber,
   formatInr,
-  hasOwnEntries,
-  hasSample,
   holdingLine,
   parseAmountInput,
   parseHoldings,
-  parseInvested,
   parsePriceInput,
   plainPct,
   position,
-  sampleHoldings,
-  setHolding,
+  quantityOf,
+  removeHolding,
+  saveHolding,
   summarize,
-  totalInvested,
   type Quote,
 } from "@/lib/invested";
 
@@ -54,23 +49,55 @@ describe("the amount and price boxes", () => {
 
 describe("stored holdings", () => {
   it("keep only well-formed symbols and sensible numbers", () => {
-    expect(parseInvested('{"INFY":50000,"bad symbol":5,"TCS":-1,"ITC":"x","M&M":1200.5}')).toEqual({ INFY: 50000, "M&M": 1200.5 });
-    expect(parseInvested("not json")).toEqual({});
-    expect(parseInvested("[1,2]")).toEqual({});
+    expect(parseHoldings('{"INFY":50000,"bad symbol":5,"TCS":-1,"ITC":"x","M&M":1200.5}')).toEqual({ INFY: { amount: 50000 }, "M&M": { amount: 1200.5 } });
+    expect(parseHoldings("not json")).toEqual({});
+    expect(parseHoldings("[1,2]")).toEqual({});
   });
 
-  it("read the old amounts-only format and the new one", () => {
-    expect(parseHoldings('{"INFY":50000}')).toEqual({ INFY: { amount: 50000 } });
-    expect(parseHoldings('{"INFY":{"amount":50000,"buyPrice":1500,"sample":true},"ITC":{"amount":-1},"LT":{"buyPrice":0}}')).toEqual({
-      INFY: { amount: 50000, buyPrice: 1500, sample: true },
+  it("keep a company added without numbers, and drop made-up sample entries", () => {
+    expect(parseHoldings('{"TITAN":{},"INFY":{"buyPrice":1500},"LT":{"amount":5,"sample":true},"ITC":{"amount":-1}}')).toEqual({ TITAN: {}, INFY: { buyPrice: 1500 }, ITC: {} });
+  });
+
+  it("work out the quantity only when both numbers are given", () => {
+    expect(quantityOf(50000, 1250)).toBe(40);
+    expect(quantityOf(50000, null)).toBeNull();
+    expect(quantityOf(null, 1250)).toBeNull();
+  });
+});
+
+describe("the store (a stand-in for localStorage)", () => {
+  const data = new Map<string, string>();
+  beforeEach(() => {
+    data.clear();
+    vi.stubGlobal("window", {
+      localStorage: { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) },
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
     });
-    expect(parseHoldings('{"INFY":{"buyPrice":1500}}')).toEqual({ INFY: { buyPrice: 1500 } });
-    expect(parseHoldings('{"INFY":{"sample":true}}')).toEqual({});
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  const stored = () => parseHoldings(data.get("finn.holdings.v2") ?? "{}");
+
+  it("adds a company with no numbers at all, edits it and removes it", () => {
+    expect(saveHolding("TITAN")).toBe(true);
+    expect(stored()).toEqual({ TITAN: {} });
+    saveHolding("TITAN", { amount: 50000, buyPrice: 1500 });
+    expect(stored()).toEqual({ TITAN: { amount: 50000, buyPrice: 1500 } });
+    saveHolding("TITAN", { amount: 60000, buyPrice: null });
+    expect(stored()).toEqual({ TITAN: { amount: 60000 } });
+    removeHolding("TITAN");
+    expect(stored()).toEqual({});
   });
 
-  it("total the portfolio companies only", () => {
-    expect(totalInvested({ INFY: { amount: 50000 }, ITC: { amount: 25000 }, TITAN: { amount: 9999 } }, ["INFY", "ITC", "LT"])).toBe(75000);
-    expect(totalInvested({}, ["INFY"])).toBe(0);
+  it("reads the first version's amounts-only key", () => {
+    data.set("finn.invested.v1", '{"ITC":25000}');
+    saveHolding("INFY", { buyPrice: 1500 }); // the first write moves everything to the new key
+    expect(stored()).toEqual({ ITC: { amount: 25000 }, INFY: { buyPrice: 1500 } });
+  });
+
+  it("does not break when storage is not there", () => {
+    vi.stubGlobal("window", { localStorage: { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } }, addEventListener: () => undefined, removeEventListener: () => undefined });
+    expect(() => saveHolding("INFY", { amount: 1 })).not.toThrow();
   });
 });
 
@@ -139,7 +166,7 @@ describe("a position: profit, loss and today", () => {
     expect(p.pnlPct).toBeNull();
     expect(p.value).toBeNull();
     expect(p.today).toBeCloseTo(-775, 6);
-    expect(holdingLine(p)).toEqual({ lead: "Your ₹50,000", parts: [{ text: "▼ ₹775 today", tone: "bad" }], sample: false });
+    expect(holdingLine(p)).toEqual({ lead: "Your ₹50,000", parts: [{ text: "▼ ₹775 today", tone: "bad" }] });
   });
 
   it("uses the day's change when the data has no previous close", () => {
@@ -164,7 +191,6 @@ describe("a position: profit, loss and today", () => {
         { text: "▲ ₹700 today", tone: "good" },
         { text: "▲ ₹4,200 overall", tone: "good" },
       ],
-      sample: false,
     });
   });
 
@@ -245,78 +271,6 @@ describe("the portfolio summary", () => {
 
   it("ignores companies that are not in the portfolio list", () => {
     expect(summarize({ UP: { amount: 10000, buyPrice: 100 } }, ["DOWN"], quoteOf)).toBeNull();
-  });
-});
-
-describe("sample holdings", () => {
-  it("are fixed amounts on the first six companies that have a price, with a buy price near the close", () => {
-    const companies = [
-      { symbol: "A", close: 1000 },
-      { symbol: "B", close: null },
-      ...["C", "D", "E", "F", "G", "H"].map((symbol) => ({ symbol, close: 200 })),
-    ];
-    const s = sampleHoldings(companies);
-    expect(Object.keys(s)).toEqual(["A", "C", "D", "E", "F", "G"]);
-    expect(s.A).toEqual({ amount: 50000, buyPrice: 860, sample: true });
-    expect(s.C.amount).toBe(25000);
-    expect(Object.values(s).every((h) => h.sample)).toBe(true);
-    const gains = Object.values(s).filter((h) => h.buyPrice! < (h === s.A ? 1000 : 200)).length;
-    expect(gains).toBeGreaterThan(0);
-    expect(gains).toBeLessThan(6); // a mix, so both colours are shown
-  });
-});
-
-describe("the store (a stand-in for localStorage)", () => {
-  const data = new Map<string, string>();
-  beforeEach(() => {
-    data.clear();
-    vi.stubGlobal("window", {
-      localStorage: { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) },
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    });
-  });
-  afterEach(() => vi.unstubAllGlobals());
-  const stored = () => parseHoldings(data.get("finn.holdings.v2") ?? "{}");
-
-  it("saves an amount and a buy price separately, and clears them", () => {
-    setHolding("INFY", { amount: 50000 });
-    setHolding("INFY", { buyPrice: 1500 });
-    expect(stored()).toEqual({ INFY: { amount: 50000, buyPrice: 1500 } });
-    setHolding("INFY", { buyPrice: null });
-    expect(stored()).toEqual({ INFY: { amount: 50000 } });
-    setHolding("INFY", { amount: null });
-    expect(stored()).toEqual({});
-  });
-
-  it("reads the first version's amounts-only key", () => {
-    data.set("finn.invested.v1", '{"ITC":25000}');
-    setHolding("INFY", { buyPrice: 1500 }); // the first write moves everything to the new key
-    expect(stored()).toEqual({ ITC: { amount: 25000 }, INFY: { buyPrice: 1500 } });
-  });
-
-  it("marks a sample, tells a sample from the reader's own, and clears only the sample", () => {
-    setHolding("ITC", { amount: 25000 });
-    expect(hasOwnEntries(stored())).toBe(true);
-    expect(hasSample(stored())).toBe(false);
-    applySample({ INFY: { amount: 50000, buyPrice: 1300 }, LT: { amount: 10000, buyPrice: 3000 } });
-    expect(stored()).toEqual({ INFY: { amount: 50000, buyPrice: 1300, sample: true }, LT: { amount: 10000, buyPrice: 3000, sample: true } });
-    expect(hasSample(stored())).toBe(true);
-    expect(hasOwnEntries(stored())).toBe(false);
-    setHolding("ITC", { amount: 777 }); // the reader types their own
-    clearSample();
-    expect(stored()).toEqual({ ITC: { amount: 777 } });
-  });
-
-  it("makes a sample entry the reader's own when they edit it, without keeping the invented half", () => {
-    applySample({ INFY: { amount: 50000, buyPrice: 1300 } });
-    setHolding("INFY", { amount: 60000 });
-    expect(stored()).toEqual({ INFY: { amount: 60000 } });
-  });
-
-  it("does not break when storage is not there", () => {
-    vi.stubGlobal("window", { localStorage: { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } }, addEventListener: () => undefined, removeEventListener: () => undefined });
-    expect(() => setHolding("INFY", { amount: 1 })).not.toThrow();
   });
 });
 

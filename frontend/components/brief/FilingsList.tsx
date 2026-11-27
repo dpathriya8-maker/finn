@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CollapsedRow } from "@/components/brief/CollapsedRow";
 import { GroupSection } from "@/components/brief/GroupSection";
+import { MutedNote } from "@/components/brief/MutedNote";
 import { NewsSection } from "@/components/brief/NewsSection";
 import { PricesProvider } from "@/components/brief/PricesContext";
 import { CaughtUp } from "@/components/CaughtUp";
@@ -11,8 +12,7 @@ import { WindowHeader } from "@/components/WindowHeader";
 import { companySections, groupItems, selectItems, summaryParts, windowLabel, WINDOWS } from "@/lib/brief";
 import { attentionShelf, categoryShelf } from "@/lib/home";
 import { updateSettings } from "@/lib/settings";
-import type { Brief } from "@/lib/types";
-import { useJson } from "@/lib/useJson";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useWindow } from "@/lib/useWindow";
 
 const VIEWS = {
@@ -33,7 +33,7 @@ const viewOf = (value: string | null): View => (value && value in VIEWS ? (value
  */
 export function FilingsList() {
   const view = viewOf(useSearchParams().get("show"));
-  const briefState = useJson<Brief>("/data/brief.json");
+  const briefState = usePortfolioBrief();
   const { hours, widened, settings } = useWindow(true);
   const { title, hint } = VIEWS[view];
 
@@ -134,14 +134,7 @@ export function FilingsList() {
         </button>
       )}
 
-      {settings.mutedSymbols.length > 0 && (
-        <p className="mt-4 text-center text-xs text-ink-faint">
-          {settings.mutedSymbols.length} {settings.mutedSymbols.length === 1 ? "company is" : "companies are"} muted.{" "}
-          <Link href="/settings#muted" className="font-medium text-ink-soft underline underline-offset-2">
-            Manage
-          </Link>
-        </p>
-      )}
+      <MutedNote muted={settings.mutedSymbols} />
 
       {view === "all" && <NewsSection />}
       <CaughtUp generatedAt={brief.generated_at} className="mt-6" />

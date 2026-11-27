@@ -119,11 +119,11 @@ function readJson(key: string): Record<string, unknown> {
   }
 }
 
-/** The stocks a reader has put money into with an amount of their own. Sample holdings do not count. */
+/** The companies under My investments, with or without amounts. Made-up entries from an earlier version do not count. */
 export function investedSymbols(): Set<string> {
   const out = new Set<string>();
-  for (const [symbol, h] of Object.entries(readJson(HOLDINGS_KEY) as Record<string, { amount?: unknown; sample?: unknown }>)) {
-    if (!h?.sample && typeof h?.amount === "number" && h.amount > 0) out.add(symbol);
+  for (const [symbol, h] of Object.entries(readJson(HOLDINGS_KEY) as Record<string, { sample?: unknown } | null>)) {
+    if (h !== null && !h.sample) out.add(symbol);
   }
   return out;
 }

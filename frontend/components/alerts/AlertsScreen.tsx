@@ -9,8 +9,9 @@ import { PricesProvider } from "@/components/brief/PricesContext";
 import { filingAlerts, filingNote, signalAlerts, signalReasons } from "@/lib/alerts";
 import { markAlertsSeen } from "@/lib/alertsSeen";
 import { GROUP_LIMIT, groupByCompany } from "@/lib/brief";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useSettings } from "@/lib/settings";
-import type { AppConfig, Brief } from "@/lib/types";
+import type { AppConfig } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
 function ShowMore({ hidden, onClick }: { hidden: number; onClick: () => void }) {
@@ -23,7 +24,7 @@ function ShowMore({ hidden, onClick }: { hidden: number; onClick: () => void }) 
 }
 
 export function AlertsScreen() {
-  const briefState = useJson<Brief>("/data/brief.json");
+  const briefState = usePortfolioBrief();
   const configState = useJson<AppConfig>("/data/config.json");
   const settings = useSettings(configState.kind === "ready" ? configState.data : null);
   const [allSignals, setAllSignals] = useState(false);

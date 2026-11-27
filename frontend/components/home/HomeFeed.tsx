@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CollapsedRow } from "@/components/brief/CollapsedRow";
 import { CompanyCard } from "@/components/brief/CompanyCard";
 import { FirstVisitHint } from "@/components/brief/FirstVisitHint";
+import { MutedNote } from "@/components/brief/MutedNote";
 import { PortfolioSummary } from "@/components/brief/PortfolioSummary";
 import { PricesProvider } from "@/components/brief/PricesContext";
 import { CaughtUp } from "@/components/CaughtUp";
@@ -17,6 +18,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { staleNotes, windowLabel, WINDOWS, type CompanyGroup } from "@/lib/brief";
 import { SHELF_MAX } from "@/lib/home";
 import { useOnboarded } from "@/lib/onboarding";
+import { LIVE_LINE } from "@/lib/portfolio";
 import { markReviewed } from "@/lib/reviewed";
 import { updateSettings } from "@/lib/settings";
 
@@ -26,7 +28,7 @@ const filings = (groups: CompanyGroup[]) => groups.reduce((sum, g) => sum + g.it
 
 /** The Invested side of the home: the shelves, then the quieter filings in collapsed rows, then the end. */
 export function HomeFeed({ feed }: { feed: ReturnType<typeof useHomeFeed> }) {
-  const { state, brief, win, groups, attention, results, rest } = feed;
+  const { state, brief, held, win, groups, attention, results, rest } = feed;
   const [picked, setPicked] = useState<Picked | null>(null);
   // Cards behind the first-visit screens have not been seen by anyone.
   const onboarded = useOnboarded();
@@ -38,6 +40,24 @@ export function HomeFeed({ feed }: { feed: ReturnType<typeof useHomeFeed> }) {
         <h2 className="text-base font-medium text-watch">Your brief is unavailable right now</h2>
         <p className="mt-1 text-sm text-ink-soft">The data file could not be loaded. Check your connection and reload.</p>
       </section>
+    );
+  }
+
+  const withData = new Set(brief.companies.map((c) => c.symbol));
+  const noData = held.filter((symbol) => !withData.has(symbol));
+  if (held.length > 0 && brief.companies.length === 0) {
+    return (
+      <>
+        <section className="card p-4">
+          <p className="text-sm font-medium">{LIVE_LINE.replace("this company", held.length === 1 ? "this company" : "these companies")}</p>
+          <p className="mt-1 text-xs leading-5 text-ink-faint">{held.join(", ")}</p>
+          <Link href="/settings/investments" className="btn-secondary mt-3 w-full">
+            My investments
+          </Link>
+        </section>
+        <NewsShelf />
+        <ExpertShelf />
+      </>
     );
   }
 
@@ -70,6 +90,19 @@ export function HomeFeed({ feed }: { feed: ReturnType<typeof useHomeFeed> }) {
         </p>
       )}
       <FirstVisitHint />
+      {held.length === 0 && (
+        <p className="text-xs leading-5 text-ink-faint">
+          Showing a demo portfolio of {brief.companies.length} companies.{" "}
+          <Link href="/settings/investments" className="font-medium text-accent underline underline-offset-2">
+            Add yours
+          </Link>
+        </p>
+      )}
+      {noData.length > 0 && (
+        <p className="mt-1 text-xs leading-5 text-ink-faint">
+          {noData.join(", ")}: {LIVE_LINE.replace("this company", noData.length === 1 ? "this company" : "these companies")}
+        </p>
+      )}
       {stale.length > 0 && (
         <p className="mt-3 rounded-button bg-watch-bg px-3 py-2 text-xs text-watch" role="status">
           Some data is older than the rest. {stale.join("; ")}.
@@ -109,14 +142,7 @@ export function HomeFeed({ feed }: { feed: ReturnType<typeof useHomeFeed> }) {
         </button>
       )}
 
-      {muted.length > 0 && (
-        <p className="mt-4 text-center text-xs text-ink-faint">
-          {muted.length} {muted.length === 1 ? "company is" : "companies are"} muted.{" "}
-          <Link href="/settings#muted" className="font-medium text-ink-soft underline underline-offset-2">
-            Manage
-          </Link>
-        </p>
-      )}
+      <MutedNote muted={muted} />
 
       <CaughtUp generatedAt={brief.generated_at} latest className="mt-6" />
 

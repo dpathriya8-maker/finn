@@ -27,7 +27,6 @@ function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string;
       <div className="flex min-w-0 items-baseline justify-between gap-3">
         <span className="min-w-0 truncate text-sm font-medium">
           {name}
-          {row.sample && <span className="ml-1.5 rounded-full bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
         </span>
         <span className={`shrink-0 text-sm font-semibold tabular-nums ${TEXT[pnlTone]}`}>
           {row.pnl !== null && row.pnlPct !== null ? arrowInrPct(row.pnl, row.pnlPct) : "No purchase price"}
@@ -83,7 +82,6 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
         <span className="flex min-w-0 items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2">
             <span className="text-sm font-semibold">My portfolio</span>
-            {summary.sampleCount > 0 && <span className="shrink-0 rounded-full bg-backdrop px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample holdings</span>}
           </span>
           <Chevron open={open} />
         </span>
@@ -115,7 +113,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
         </div>
       )}
       <p className="px-4 pb-3 pt-2 text-xs leading-5 text-ink-faint">
-        {summary.sampleCount > 0 ? "Sample numbers, not yours. " : "From the amounts you entered under You. "}For understanding only, not advice.
+        From the amounts you entered under My investments. For understanding only, not advice.
       </p>
     </section>
   );

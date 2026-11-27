@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { alertCount } from "@/lib/alerts";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useSettings } from "@/lib/settings";
-import type { AppConfig, Brief } from "@/lib/types";
+import type { AppConfig } from "@/lib/types";
 import { useAlertsUnseen } from "@/lib/alertsSeen";
 import { useJson } from "@/lib/useJson";
 
@@ -82,7 +83,7 @@ const ITEMS: Item[] = [
 /** Thumb-zone navigation. The Alerts tab shows how many alerts the user's own lines produce right now. */
 export function BottomNav() {
   const pathname = usePathname();
-  const brief = useJson<Brief>("/data/brief.json");
+  const brief = usePortfolioBrief();
   const config = useJson<AppConfig>("/data/config.json");
   const settings = useSettings(config.kind === "ready" ? config.data : null);
   const alerts = brief.kind === "ready" ? alertCount(brief.data, settings) : 0;

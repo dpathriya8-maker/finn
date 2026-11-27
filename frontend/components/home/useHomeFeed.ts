@@ -3,13 +3,12 @@
 import { useMemo } from "react";
 import { groupItems, selectItems } from "@/lib/brief";
 import { attentionShelf, leftOver, resultsShelf, SHELF_MAX } from "@/lib/home";
-import type { Brief } from "@/lib/types";
-import { useJson } from "@/lib/useJson";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useWindow } from "@/lib/useWindow";
 
 /** The home's filings for the window being shown: the two shelves, and what is left for the collapsed rows. */
 export function useHomeFeed() {
-  const briefState = useJson<Brief>("/data/brief.json");
+  const briefState = usePortfolioBrief();
   const win = useWindow(true);
   const brief = briefState.kind === "ready" ? briefState.data : null;
   const muted = win.settings.mutedSymbols;
@@ -21,5 +20,5 @@ export function useHomeFeed() {
     const cards = [...attention.slice(0, SHELF_MAX), ...results.slice(0, SHELF_MAX)].map((g) => g.items.map((item) => item.id));
     return { groups, attention, results, rest: leftOver(groups), cards };
   }, [brief, win.hours, muted]);
-  return { state: briefState.kind, brief, win, ...feed };
+  return { state: briefState.kind, brief, held: briefState.held, win, ...feed };
 }

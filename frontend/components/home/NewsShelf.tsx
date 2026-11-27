@@ -16,7 +16,7 @@ export function NewsShelf() {
   const holdings = useInvested();
   const state = useJson<NewsFile>("/demo/news.json");
   if (state.kind !== "ready") return null;
-  const invested = Object.entries(holdings).filter(([, h]) => (h.amount ?? 0) > 0).map(([symbol]) => symbol);
+  const invested = Object.keys(holdings);
   const matched = matchNews(state.data.items, follow, news, invested);
   if (matched.length === 0) return null;
 

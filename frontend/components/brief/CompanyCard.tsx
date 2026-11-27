@@ -37,7 +37,6 @@ export function CompanyCard({ group, referenceIso, size, defaultOpen = false }: 
               <span className={part.tone === "good" ? "font-medium text-good" : part.tone === "bad" ? "font-medium text-bad" : "font-medium"}>{part.text}</span>
             </span>
           ))}
-          {holding.sample && <span className="rounded-full bg-backdrop px-1.5 font-medium text-ink-soft">Sample holdings</span>}
         </p>
       )}
       <div className="divide-y divide-divider">

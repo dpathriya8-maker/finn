@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BarChartIcon, BellIcon, FileIcon, PeopleIcon, PersonIcon, StarIcon } from "@/components/ui/Icons";
+import { BarChartIcon, BellIcon, CoinIcon, FileIcon, PeopleIcon, PersonIcon, StarIcon } from "@/components/ui/Icons";
 
 const SHORTCUTS: { label: string; href: string; tint: string; icon: ReactNode }[] = [
+  { label: "My investments", href: "/settings/investments", tint: "bg-accent-soft text-accent", icon: <CoinIcon size={22} /> },
   { label: "Alerts", href: "/alerts", tint: "bg-bad-bg text-bad", icon: <BellIcon size={22} /> },
   { label: "Results", href: "/filings?show=results", tint: "bg-info-bg text-info", icon: <BarChartIcon size={22} /> },
   { label: "Mgmt changes", href: "/filings?show=management", tint: "bg-violet-bg text-violet", icon: <PersonIcon size={22} /> },

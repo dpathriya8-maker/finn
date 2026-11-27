@@ -5,8 +5,7 @@ import { WindowButton } from "@/components/WindowButton";
 import { groupItems, highlightsTitle, selectItems, windowLabel } from "@/lib/brief";
 import { homeSummary } from "@/lib/home";
 import { useGreeting } from "@/lib/profile";
-import type { Brief } from "@/lib/types";
-import { useJson } from "@/lib/useJson";
+import { usePortfolioBrief } from "@/lib/portfolio";
 import { useWindow } from "@/lib/useWindow";
 
 /**
@@ -16,7 +15,7 @@ import { useWindow } from "@/lib/useWindow";
 export function HomeHeader() {
   // "Good evening, Asha · Sun, 15 Nov" without the date. Empty until the page is on the device.
   const hello = useGreeting().split(" · ").slice(0, -1).join(" · ");
-  const briefState = useJson<Brief>("/data/brief.json");
+  const briefState = usePortfolioBrief();
   const win = useWindow(true);
 
   let summary: ReturnType<typeof homeSummary> = [];
@@ -24,7 +23,8 @@ export function HomeHeader() {
     const brief = briefState.data;
     const muted = win.settings.mutedSymbols;
     const companies = brief.companies.filter((c) => !muted.includes(c.symbol)).length;
-    summary = homeSummary(groupItems(selectItems(brief, win.hours, muted)), companies);
+    // None of the held companies has data: no summary, the card below says why.
+    if (brief.companies.length > 0) summary = homeSummary(groupItems(selectItems(brief, win.hours, muted)), companies);
   }
 
   return (

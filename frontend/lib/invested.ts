@@ -3,8 +3,8 @@ import { canAddInvested } from "@/lib/plan";
 import type { PriceView } from "@/lib/prices";
 
 /**
- * "My money", without an account: how much the reader has put into each company, and optionally the average price they paid.
- * Kept in this browser's localStorage and nowhere else. Every rupee figure in the app that is about the reader's own money is
+ * "My investments", without an account: the companies the reader holds, and optionally how much they put into each and the average
+ * price they paid. A company is held once added, with or without numbers. Kept in this browser's localStorage and nowhere else. Every rupee figure in the app that is about the reader's own money is
  * worked out here, in code, from real closes; nothing is estimated
  * where a number is missing: no purchase price means no profit or loss, only the day's change.
  */
@@ -16,8 +16,8 @@ const MAX_PRICE = 10_000_000; // ₹1 crore a share
 const SYMBOL = /^[A-Z0-9&-]{1,20}$/;
 const listeners = new Set<() => void>();
 
-/** One company: what was put in, what was paid per share (optional), and whether these numbers are the SAMPLE ones. */
-export type Holding = { amount?: number; buyPrice?: number; sample?: boolean };
+/** One company: what was put in and what was paid per share, both optional. */
+export type Holding = { amount?: number; buyPrice?: number };
 export type Holdings = Record<string, Holding>;
 /** Kept for the screens that only need the amounts. */
 export type Invested = Holdings;
@@ -57,7 +57,10 @@ function validPrice(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= MIN_PRICE && value <= MAX_PRICE;
 }
 
-/** Anything unexpected in storage is ignored, never trusted. A bare number is the old amounts-only format. */
+/**
+ * Anything unexpected in storage is ignored, never trusted. A bare number is the old amounts-only format. Entries marked
+ * `sample` are the made-up numbers an earlier version could fill in: they were never the reader's, so they are dropped.
+ */
 export function parseHoldings(raw: string): Holdings {
   try {
     const data: unknown = JSON.parse(raw);
@@ -69,24 +72,17 @@ export function parseHoldings(raw: string): Holdings {
         if (validAmount(value)) out[symbol] = { amount: value };
       } else if (typeof value === "object" && value !== null && !Array.isArray(value)) {
         const v = value as Record<string, unknown>;
+        if (v.sample === true) continue;
         const holding: Holding = {};
         if (validAmount(v.amount)) holding.amount = v.amount;
         if (validPrice(v.buyPrice)) holding.buyPrice = v.buyPrice;
-        if (v.sample === true && Object.keys(holding).length > 0) holding.sample = true;
-        if (Object.keys(holding).length > 0) out[symbol] = holding;
+        out[symbol] = holding;
       }
     }
     return out;
   } catch {
     return {};
   }
-}
-
-/** The amounts only, by symbol (the shape the first version stored). */
-export function parseInvested(raw: string): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const [symbol, holding] of Object.entries(parseHoldings(raw))) if (holding.amount !== undefined) out[symbol] = holding.amount;
-  return out;
 }
 
 function readRaw(): string {
@@ -116,58 +112,27 @@ function save(next: Holdings): void {
 }
 
 /**
- * Change one company's entry: a number sets that field, null clears it, undefined leaves it alone. An entry with nothing left in it
- * is removed. Editing an entry makes it the reader's own, so the SAMPLE tag comes off that company.
+ * Add a company or replace its numbers; both are optional. Adding one beyond the plan's limit opens the plans sheet and
+ * returns false.
  */
-export function setHolding(symbol: string, change: { amount?: number | null; buyPrice?: number | null }): void {
-  if (typeof change.amount === "number" && change.amount > 0 && !canAddInvested(symbol)) return; // Free plan: the 11th invested stock opens the plans sheet
+export function saveHolding(symbol: string, numbers: { amount?: number | null; buyPrice?: number | null } = {}): boolean {
+  if (!SYMBOL.test(symbol) || !canAddInvested(symbol)) return false;
+  const holding: Holding = {};
+  if (validAmount(numbers.amount)) holding.amount = numbers.amount;
+  if (validPrice(numbers.buyPrice)) holding.buyPrice = numbers.buyPrice;
+  save({ ...parseHoldings(readRaw()), [symbol]: holding });
+  return true;
+}
+
+export function removeHolding(symbol: string): void {
   const next = parseHoldings(readRaw());
-  const holding: Holding = { ...next[symbol] };
-  if (holding.sample) {
-    // A sample entry is made up, so the part the reader did not type goes too: their number is never mixed with an invented one.
-    if (change.amount !== undefined) delete holding.buyPrice;
-    if (change.buyPrice !== undefined) delete holding.amount;
-  }
-  delete holding.sample;
-  if (change.amount !== undefined) {
-    if (change.amount === null || !validAmount(change.amount)) delete holding.amount;
-    else holding.amount = change.amount;
-  }
-  if (change.buyPrice !== undefined) {
-    if (change.buyPrice === null || !validPrice(change.buyPrice)) delete holding.buyPrice;
-    else holding.buyPrice = change.buyPrice;
-  }
-  if (Object.keys(holding).length === 0) delete next[symbol];
-  else next[symbol] = holding;
+  delete next[symbol];
   save(next);
 }
 
-/** Back-compatible: save one company's amount (null or 0 clears it). */
-export function setInvested(symbol: string, amount: number | null): void {
-  setHolding(symbol, { amount });
-}
-
-/** Replace everything with the SAMPLE entries given. The caller asks first when the reader has entries of their own. */
-export function applySample(entries: Holdings): void {
-  const next: Holdings = {};
-  for (const [symbol, holding] of Object.entries(parseHoldings(JSON.stringify(entries)))) next[symbol] = { ...holding, sample: true };
-  save(next);
-}
-
-/** Remove only the SAMPLE entries; whatever the reader typed stays. */
-export function clearSample(): void {
-  const next = parseHoldings(readRaw());
-  for (const symbol of Object.keys(next)) if (next[symbol].sample) delete next[symbol];
-  save(next);
-}
-
-export function hasSample(holdings: Holdings): boolean {
-  return Object.values(holdings).some((h) => h.sample && h.amount !== undefined);
-}
-
-/** True when the reader has typed something of their own (what a sample would overwrite). */
-export function hasOwnEntries(holdings: Holdings): boolean {
-  return Object.values(holdings).some((h) => !h.sample);
+/** Shares held, from amount ÷ average purchase price; null unless both are given. */
+export function quantityOf(amount: number | null | undefined, buyPrice: number | null | undefined): number | null {
+  return validAmount(amount) && validPrice(buyPrice) ? amount / buyPrice : null;
 }
 
 /** The saved holdings by symbol. Empty on the server and on first paint, so the page hydrates cleanly. */
@@ -207,10 +172,6 @@ export function arrowInrPct(rupees: number, pct: number): string {
   return `${arrowInr(rupees)}${Math.round(Math.abs(rupees)) === 0 ? "" : ` (${plainPct(pct)})`}`;
 }
 
-export function totalInvested(holdings: Holdings, symbols: readonly string[]): number {
-  return symbols.reduce((sum, symbol) => sum + (holdings[symbol]?.amount ?? 0), 0);
-}
-
 /** What a day's move did to an amount, in rupees: amount × change%. */
 export function dayChange(amount: number, changePct: number): number {
   return (amount * changePct) / 100;
@@ -228,7 +189,6 @@ export type Position = {
   symbol: string;
   amount: number;
   buyPrice: number | null;
-  sample: boolean;
   /** Shares held, from amount ÷ purchase price; null without a purchase price. */
   shares: number | null;
   /** What it is worth at the latest close; null without a purchase price (or a price). */
@@ -245,7 +205,7 @@ export function position(symbol: string, holding: Holding | undefined, quote: Qu
   const amount = holding?.amount;
   if (!holding || amount === undefined || !validAmount(amount)) return null;
   const buyPrice = validPrice(holding.buyPrice) ? holding.buyPrice : null;
-  const base = { symbol, amount, buyPrice, sample: holding.sample === true };
+  const base = { symbol, amount, buyPrice };
   if (!quote || !Number.isFinite(quote.close) || quote.close <= 0) return { ...base, shares: null, value: null, pnl: null, pnlPct: null, today: null };
   if (buyPrice === null) return { ...base, shares: null, value: null, pnl: null, pnlPct: null, today: dayChange(amount, quote.changePct) };
   const shares = amount / buyPrice;
@@ -257,7 +217,7 @@ export function position(symbol: string, holding: Holding | undefined, quote: Qu
 
 /** "Your ₹50,000 · ▼ ₹775 today · ▲ ₹4,200 overall": overall only when there is a purchase price. */
 export type HoldingPart = { text: string; tone: Direction };
-export type HoldingLine = { lead: string; parts: HoldingPart[]; sample: boolean };
+export type HoldingLine = { lead: string; parts: HoldingPart[] };
 
 export function holdingLine(p: Position): HoldingLine {
   const parts: HoldingPart[] = [];
@@ -269,7 +229,7 @@ export function holdingLine(p: Position): HoldingLine {
     const tone = directionOf(p.pnl);
     parts.push({ text: tone === "flat" ? "even overall" : `${arrowInr(p.pnl)} overall`, tone });
   }
-  return { lead: `Your ${formatInr(p.amount)}`, parts, sample: p.sample };
+  return { lead: `Your ${formatInr(p.amount)}`, parts };
 }
 
 // --------------------------------------------------------------------------------------------------------- the whole portfolio
@@ -278,8 +238,6 @@ export type Summary = {
   count: number;
   /** Of those, how many have a purchase price and a price (so a value and a profit or loss). */
   priced: number;
-  /** Of those, how many are SAMPLE. */
-  sampleCount: number;
   invested: number;
   /** Over the priced holdings only; null when there are none. */
   pricedInvested: number;
@@ -317,7 +275,6 @@ export function summarize(holdings: Holdings, symbols: readonly string[], quoteO
   return {
     count: all.length,
     priced: priced.length,
-    sampleCount: all.filter((p) => p.sample).length,
     invested,
     pricedInvested,
     value,
@@ -327,26 +284,4 @@ export function summarize(holdings: Holdings, symbols: readonly string[], quoteO
     weightBasis,
     rows,
   };
-}
-
-// ------------------------------------------------------------------------------------------------------------ sample holdings
-const SAMPLE_AMOUNTS = [50_000, 25_000, 100_000, 15_000, 75_000, 40_000];
-// What each sample company's purchase price is, as a share of its latest close: a mix of gains and losses, so the screens show both.
-const SAMPLE_COST_FACTORS = [0.86, 1.12, 0.95, 1.3, 1.04, 0.78];
-
-/**
- * Made-up holdings so the screens can be tried without typing: the first six portfolio companies (in the order given) that have a
- * price, each with a fixed amount, and a purchase price set to a fixed share of its latest close. They are SAMPLE, and are labelled so
- * everywhere they appear. Nothing here pretends to be the reader's money.
- */
-export function sampleHoldings(companies: readonly { symbol: string; close: number | null }[]): Holdings {
-  const out: Holdings = {};
-  let i = 0;
-  for (const c of companies) {
-    if (i >= SAMPLE_AMOUNTS.length) break;
-    if (c.close === null || !Number.isFinite(c.close) || c.close <= 0) continue;
-    out[c.symbol] = { amount: SAMPLE_AMOUNTS[i], buyPrice: Math.round(c.close * SAMPLE_COST_FACTORS[i] * 100) / 100, sample: true };
-    i += 1;
-  }
-  return out;
 }
