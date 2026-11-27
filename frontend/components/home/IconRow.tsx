@@ -17,7 +17,7 @@ export function IconRow() {
   return (
     <ul aria-label="Shortcuts" className="no-scrollbar -mx-4 mt-2 flex overflow-x-auto overscroll-x-contain px-3 py-1" data-testid="shortcuts">
       {SHORTCUTS.map((s) => (
-        <li key={s.label} className="w-[4.25rem] shrink-0">
+        <li key={s.label} className="w-[5rem] shrink-0">
           <Link href={s.href} className="flex flex-col items-center gap-1 rounded-button py-1 text-center">
             <span className={`inline-flex size-12 items-center justify-center rounded-card ${s.tint}`}>{s.icon}</span>
             <span className="text-xs font-medium text-ink-soft">{s.label}</span>

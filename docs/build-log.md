@@ -468,3 +468,15 @@ One entry per step: what was asked, what was done, what went wrong. Newest at th
 **Found and fixed:** the new green was 4.30 to 4.46:1 on the soft tints (a darker shade is used for text on a tint); the checker showed the first-visit screen over every scenario (it now starts as a returning reader); several checks had gone stale since the 27 Nov data (windows widened to 14 days, clocks moved), each also failing on production first.
 
 **Not done / known:** the "Orders & contracts" follow topic does not match L&T's order-win filings ("Award_of_Order…", "Wins (Significant*) Order"); it fails on production too and was left, as logic changes were out of scope. The preview has no engine address, so live research of a new company is only on production. Not on production until DP says.
+
+## Stockwise (28 Nov 2026)
+
+**Asked:** rename FINN to Stockwise; light only with a new palette; slim You page and a My investments screen; Free, Plus and Pro plans; production deploy and a cleaner URL.
+
+**Done:** all of it. Internal names, folders and storage keys keep "finn". The NSE list is `frontend/public/nse-equities.json` (2,636 companies, from NSE's EQUITY_L.csv as cached on 27 Nov). Holdings, when added, scope the Brief, filing lists and Alerts; with none, a labelled demo portfolio of 18 shows.
+
+**Decisions:** Free is 4 stocks (the plan table; another line of the brief said 3). Small grey text is #64748B, because #94A3B8 is below readable contrast; it is used for placeholders and icons. "Which filings count" stays, folded inside Your alert lines. Muting is undone with "Unmute all" under the list. Sample holdings were removed with the old amounts form. A result already under Needs attention is not repeated in Results.
+
+**Verified:** typecheck, lint, 236 unit tests, build, `demo_mode_check.py` 19 of 19, a 390 px walk of the new flows with three screenshots.
+
+**Not done / known:** instant alerts, data export and gating of deep research are plan text only. `check_live.py` and `live_demo.py` still expect the old screens in places. README still says FINN.
