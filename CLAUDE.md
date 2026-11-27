@@ -115,3 +115,6 @@ Decisions I made:
 Commit: <hash>   Live: <urls>
 Next blocker / question:
 ```
+
+## Status (27 Nov 2026)
+Night-2 add-ons shipped: calculator and demo pill removed, 14-day demo window, Following + "From what you follow" (real RSS headlines via scripts/capture_news.py), Experts tab (sample profiles, demo booking), Free vs Pro demo sheet, onboarding, Why FINN. Tests and demo_mode_check pass.

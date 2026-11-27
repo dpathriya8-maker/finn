@@ -123,7 +123,7 @@ def main() -> int:
         tab.js("(() => { const b = [...document.querySelectorAll('ul li button')].find(x => x.textContent.includes('margins')); if (b) b.click(); })()")
         record("live mode, engine unreachable: the captured answer appears with the toast", wait_for(tab, "document.body.textContent.includes('Live data unavailable — showing demo snapshot') && document.querySelectorAll('blockquote').length > 0", 9))
         go("/?demo=1")
-        record("?demo=1 returns to demo", wait_for(tab, "document.querySelector('header').textContent.includes('Demo snapshot')", 5))
+        record("?demo=1 returns to demo", wait_for(tab, "document.querySelectorAll('article').length > 0 && !document.querySelector('header [role=status]')", 5))
 
         other = [e for e in tab.errors if MISSING_ENGINE not in e and "ERR_NAME_NOT_RESOLVED" not in e and "Failed to load resource" not in e]
         record("no console errors other than the unreachable engine", not other, "; ".join(other[:3]))
