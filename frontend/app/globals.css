@@ -36,6 +36,7 @@
   --tint-experts: #f1ecfd;
 
   --good: #15803d; /* up */
+  --good-on-tint: #14753a; /* the same green a shade darker, for text on a tint (4.5:1) */
   --good-bg: #e3f8ea;
   --bad: #b91c1c; /* down */
   --bad-bg: #fdecec;
@@ -75,6 +76,7 @@
   --tint-experts: #2e2848;
 
   --good: #4ade80;
+  --good-on-tint: #4ade80;
   --good-bg: rgb(74 222 128 / 0.14);
   --bad: #ff8fa0;
   --bad-bg: rgb(255 120 140 / 0.14);
@@ -194,6 +196,11 @@
   .btn-secondary:disabled {
     opacity: 0.45;
   }
+}
+
+/* Green text on a status tint steps a shade darker. Not in a layer, so it wins over the text-good utility. */
+:is(.bg-good-tint, .bg-bad-tint, .bg-watch-tint) .text-good {
+  color: var(--good-on-tint);
 }
 
 html {

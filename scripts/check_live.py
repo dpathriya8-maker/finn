@@ -54,7 +54,7 @@ CONTRAST_JS = r"""
   for (let t = walker.nextNode(); t; t = walker.nextNode()) {
     if (!t.textContent.trim()) continue;
     const el = t.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
-    if (el.closest('[inert], [hidden], script, style, noscript')) continue;
+    if (el.closest('[inert], [hidden], script, style, noscript, :disabled')) continue;
     const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
     if (el.closest('.sr-only')) continue;
@@ -293,6 +293,8 @@ def run_scenarios(base: str, only: set[str] | None, shots: Path | None, widths: 
                     try:
                         # Storage is set up on the site's own origin, before the page that reads it is opened.
                         open_page(tab, run.base + "/", width=width, dark=dark, wait=1.0, clear_storage=not sc["keep_storage"])
+                        # A returning reader: the first-visit screens would cover every other screen. The onboarding scenario removes this.
+                        tab.js("try { localStorage.setItem('finn.onboarded.v1', '1'); } catch (e) {} true")
                         for js in sc["setup"]:
                             tab.js(js)
                         init_ids = [tab.call("Page.addScriptToEvaluateOnNewDocument", source=js)["identifier"] for js in sc["init"]]

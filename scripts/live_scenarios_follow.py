@@ -1,7 +1,7 @@
 """Part B scenarios: follow companies, people and topics (filings only). Registered from live_scenarios.define."""
 import json
 
-SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
+SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:336})); true"
 INTERESTED = "document.getElementById('tab-interested').click()"
 FEED = "document.querySelector('[data-testid=following-feed]')"
 BOX = "document.querySelector('input[placeholder=\"Follow a company, person or topic\"]')"
@@ -51,7 +51,12 @@ def define(scenario) -> None:
                 "the feed shows Kaynes results with a grey 'Because you follow Results'",
                 f"{FEED}.textContent.includes('Kaynes') && [...{FEED}.querySelectorAll('[data-testid=because]')].some(e => e.textContent === 'Because you follow Results')",
             ),
-            ("a research company's results (HAL) is there too", f"{FEED}.textContent.includes('Hindustan Aeronautics') || {FEED}.textContent.includes('HAL')"),
+            (
+                "a research company's results (HAL) is there too, if its filing is still inside the 14 days",
+                f"(async () => {{ const j = async p => (await fetch(p)).json(); const end = Date.parse((await j('/data/brief.json')).generated_at); "
+                "const inside = (await j('/data/research_brief.json')).items.some(i => i.symbol === 'HAL' && i.category === 'results' && Date.parse(i.published_at) >= end - 336 * 3600000); "
+                f"return !inside || {FEED}.textContent.includes('Hindustan Aeronautics') || {FEED}.textContent.includes('HAL'); }})()",
+            ),
             ("a chip with a way to stop", "!!document.querySelector('button[aria-label=\"Stop following Results\"]')"),
             ("the risk (Kaynes profit down) is the first card", f"{FEED}.querySelector('article').textContent.includes('Kaynes')"),
         ],
@@ -97,7 +102,7 @@ def define(scenario) -> None:
         checks=[
             (
                 "an honest line for each followed thing with no filings",
-                "(() => { const t = document.querySelector('[data-testid=nothing-lines]').textContent; return t.includes('No filings about Zed Nonexistent in the last 7 days.') && t.includes('No filings about Pledging in the last 7 days.'); })()",
+                "(() => { const t = document.querySelector('[data-testid=nothing-lines]').textContent; return t.includes('No filings about Zed Nonexistent in the last 14 days.') && t.includes('No filings about Pledging in the last 14 days.'); })()",
             ),
             ("it says 0 filings", f"{FEED}.textContent.includes('0 filings')"),
         ],

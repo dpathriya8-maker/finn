@@ -1,6 +1,6 @@
 """The screens and states scripts/check_live.py walks through. `define` is given the `scenario` registrar."""
 
-SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
+SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:336})); true"
 
 # The reader's own entries (not sample): RELIANCE and HDFCBANK with a purchase price, INFY with an amount only (no profit or loss).
 MY_HOLDINGS = (

@@ -60,7 +60,7 @@ export function AlertsScreen() {
     <PricesProvider brief={brief}>
       <p className="text-heading font-semibold tracking-tight">{total === 0 ? "No material alerts" : `${total} material ${total === 1 ? "alert" : "alerts"}`}</p>
 
-      <p className="mt-3 rounded-button bg-line px-3 py-2 text-xs leading-5 text-ink-soft">
+      <p className="card mt-3 px-3 py-2 text-xs text-ink-soft">
         Your lines: price moves above ±{settings.priceMovePct}%, volume above {settings.volumeMultiple}× its 20-day average,{" "}
         {kinds} kinds of filing
         {settings.mutedSymbols.length > 0 && `, ${settings.mutedSymbols.length} muted`}.
@@ -71,7 +71,7 @@ export function AlertsScreen() {
 
       {signals.length > 0 && (
         <section aria-label="Price and volume" className="mt-8">
-          <h2 className="flex items-baseline gap-2 text-sm font-semibold">
+          <h2 className="flex items-baseline gap-2 text-heading font-semibold">
             Price and volume <span className="text-xs font-normal text-ink-faint">{signals.length}</span>
           </h2>
           <p className="mt-0.5 text-xs text-ink-faint">Unusual end-of-day moves, risks first</p>
@@ -91,7 +91,7 @@ export function AlertsScreen() {
 
       {filings.length > 0 && (
         <section aria-label="Filings you asked about" className="mt-8">
-          <h2 className="flex items-baseline gap-2 text-sm font-semibold">
+          <h2 className="flex items-baseline gap-2 text-heading font-semibold">
             Filings you asked about <span className="text-xs font-normal text-ink-faint">{filings.length}</span>
           </h2>
           <p className="mt-0.5 text-xs text-ink-faint">The kinds of filing you switched on under You</p>

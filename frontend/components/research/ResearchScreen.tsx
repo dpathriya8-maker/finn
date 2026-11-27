@@ -117,7 +117,7 @@ function Home() {
       </form>
 
       <section aria-labelledby="ready-title">
-        <h2 id="ready-title" className="text-sm font-semibold">
+        <h2 id="ready-title" className="text-heading font-semibold">
           Ready to read
         </h2>
         {index.kind === "loading" && <div className="mt-2 h-24 animate-pulse rounded-card bg-line" aria-label="Loading the list" />}

@@ -127,7 +127,7 @@ export function ExpertsScreen() {
   return (
     <div>
       <section aria-labelledby="ann-title" className="mt-2">
-        <h2 id="ann-title" className="text-sm font-semibold">
+        <h2 id="ann-title" className="text-heading font-semibold">
           Announcements
         </h2>
         <ul className="mt-2 space-y-2">

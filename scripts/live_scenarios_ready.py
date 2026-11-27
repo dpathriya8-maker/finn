@@ -1,7 +1,7 @@
 """Part D scenarios: stale-data safety, the quiet-day window, the first-visit hint. Registered from live_scenarios.define."""
 import json
 
-SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
+SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:336})); true"
 TWENTY_FOUR = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:24})); true"
 INTERESTED = "document.getElementById('tab-interested').click()"
 
@@ -19,8 +19,8 @@ MATERIAL_IN = """
   return b.items.filter(i => { const t = Date.parse(i.published_at); return t >= start && t <= end + 60000 && (category ? i.category === category : (!i.routine && i.priority >= 45)); }).length;
 })"""
 
-FRESH = clock("2026-11-16T10:00:00+05:30")  # within a day of the data
-STALE = clock("2026-11-26T10:00:00+05:30")  # ten days later
+FRESH = clock("2026-11-27T20:00:00+05:30")  # within a day of the data (generated 27 Nov)
+STALE = clock("2026-12-07T10:00:00+05:30")  # ten days later
 
 
 def define(scenario) -> None:
@@ -72,7 +72,7 @@ def define(scenario) -> None:
     )
     scenario(
         "quiet-day-looks-further-back",
-        "/",
+        "/?live=1",
         init=[FRESH],
         wait=5,
         checks=[

@@ -1,9 +1,10 @@
 """Part E scenarios: good and bad colour as soft tints with a 3px edge. Registered from live_scenarios.define."""
 import json
 
-SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
+SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:336})); true"
 TWENTY_FOUR = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:24})); true"
-LOW_LINES = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:72, priceMovePct:0.3, volumeMultiple:1.5})); true"
+# Custom line values are Pro (a demo flag), so the low lines need it.
+LOW_LINES = "localStorage.setItem('finn.plan.v1', 'pro'); localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:72, priceMovePct:0.3, volumeMultiple:1.5})); true"
 
 # Helpers available to every check: the colour of a token as [r,g,b], and how far an element's background is from "token mixed into surface".
 HELPERS = """

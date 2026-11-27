@@ -17,7 +17,7 @@ type Suggestion = { id: string; label: string };
 function Group({ title, hint, chips, suggestions, onAdd, empty }: { title: string; hint: string; chips: Chip[]; suggestions: Suggestion[]; onAdd: (id: string) => void; empty: string }): ReactNode {
   return (
     <section aria-label={title} className="mt-7">
-      <h2 className="text-sm font-semibold">{title}</h2>
+      <h2 className="text-heading font-semibold">{title}</h2>
       <p className="mt-0.5 text-xs leading-5 text-ink-faint">{hint}</p>
       {chips.length > 0 ? (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${title} you follow`}>
@@ -44,7 +44,7 @@ function Group({ title, hint, chips, suggestions, onAdd, empty }: { title: strin
           <ul className="mt-2 flex flex-wrap gap-2" aria-label={`Add to ${title}`}>
             {suggestions.map((s) => (
               <li key={s.id}>
-                <button type="button" onClick={() => onAdd(s.id)} className="inline-flex min-h-11 items-center rounded-full border border-dashed border-line px-3.5 text-sm text-ink-soft">
+                <button type="button" onClick={() => onAdd(s.id)} className="inline-flex min-h-11 items-center rounded-full border border-dashed border-ink-faint/50 bg-surface px-3.5 text-sm text-ink-soft">
                   + {s.label}
                 </button>
               </li>

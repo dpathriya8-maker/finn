@@ -56,9 +56,9 @@ export function PriceLine({ sessions, generatedAt }: { sessions?: readonly Sessi
   if (!view) return null;
   const move = moveLook(view.changePct);
   return (
-    <span className="relative flex shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-full bg-backdrop px-2.5 py-1 tabular-nums">
+    <span className="relative flex shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-full bg-page px-2.5 py-1 tabular-nums">
       <span className="text-sm font-semibold text-ink">{formatPrice(view.close)}</span>
-      <span className={`text-xs font-medium ${MOVE_CLASS[move.tone]}`}>
+      <span className={`text-xs font-medium ${move.tone === "flat" ? "text-ink-soft" : MOVE_CLASS[move.tone]}`}>
         <span className="sr-only">{move.tone === "good" ? "up " : move.tone === "bad" ? "down " : "flat "}</span>
         {move.text}
       </span>

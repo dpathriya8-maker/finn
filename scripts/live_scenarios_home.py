@@ -1,6 +1,6 @@
 """The redesigned home and the other screens it leads to. Registered from live_scenarios.define."""
 
-SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
+SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:336})); true"
 FOLLOW = "localStorage.setItem('finn.follow.v1', JSON.stringify({companies:['KAYNES','HDFCBANK'],people:[],topics:[]})); true"
 SHELVES = "[...document.querySelectorAll('#panel-invested [data-testid=carousel]')]"
 BAR = "document.querySelector('[data-testid=review-bar]')"

@@ -456,3 +456,15 @@ One entry per step: what was asked, what was done, what went wrong. Newest at th
 - speed, measured by `scripts/perf_audit.py` (not Lighthouse): see the README table.
 
 **Not done:** Lighthouse itself (the environment would not let me download and run it). One command for DP: `npx lighthouse https://finn-mocha.vercel.app --form-factor=mobile --view`.
+
+## Visual redesign (28 Nov 2026)
+
+**Asked:** a new visual system and home screen, taking the principles of a dense but clean shopping home while staying calm and finite; no new features, no data or logic changes. Preview deploy only.
+
+**Done:** design tokens in `app/globals.css` (light default, dark option with a switch under You); the home redesigned (summary, search, shortcuts, four shelves, review bar); the full grouped list moved unchanged to `/filings`; the same card, radius, chips and two button styles on every screen. Decisions S138 to S142.
+
+**Verified:** typecheck, lint, 234 unit tests, build, `demo_mode_check.py` 19 of 19; `check_live.py` at 390 px in light and dark, 441 of 442, then the one stale check was fixed and the screens touched by the last edits re-run, 97 of 97; every screen looked at in both themes.
+
+**Found and fixed:** the new green was 4.30 to 4.46:1 on the soft tints (a darker shade is used for text on a tint); the checker showed the first-visit screen over every scenario (it now starts as a returning reader); several checks had gone stale since the 27 Nov data (windows widened to 14 days, clocks moved), each also failing on production first.
+
+**Not done / known:** the "Orders & contracts" follow topic does not match L&T's order-win filings ("Award_of_Order…", "Wins (Significant*) Order"); it fails on production too and was left, as logic changes were out of scope. The preview has no engine address, so live research of a new company is only on production. Not on production until DP says.

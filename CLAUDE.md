@@ -120,3 +120,5 @@ Next blocker / question:
 Night-2 add-ons shipped: calculator and demo pill removed, 14-day demo window, Following + "From what you follow" (real RSS headlines via scripts/capture_news.py), Experts tab (sample profiles, demo booking), Free vs Pro demo sheet, onboarding, Why FINN. Tests and demo_mode_check pass.
 
 Status (27 Nov 2026, night 3): Free = 10 invested + 10 follows, 3 lines on/off free, custom values and instant alerts Pro; news matching tightened (whole-word title match, 7 days, reasons shown); CASE_URL set; "buy price" renamed "purchase price" in the UI. 683 backend tests, 224 frontend tests, demo_mode_check 19/19.
+
+Status (28 Nov 2026): visual redesign on a preview, NOT yet on production: one token file, light by default with a Light/Dark switch; home = summary, search, shortcuts, swipeable shelves and a review bar; the grouped list is at /filings. 234 frontend tests, demo_mode_check 19/19, browser sweep 390 px light and dark: one known failure (the "Orders & contracts" follow topic misses L&T order wins, older than this work).
