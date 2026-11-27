@@ -146,6 +146,12 @@
 
 @layer components {
   /* One card, one primary button (filled indigo), one secondary button (outlined). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);

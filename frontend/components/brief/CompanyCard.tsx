@@ -13,7 +13,7 @@ import { priceView } from "@/lib/prices";
  * important first. The name is the only part that gives way (it is cut with an ellipsis) when the screen is narrow; the badge
  * and the price chip keep their size.
  */
-export function CompanyCard({ group, referenceIso, size }: { group: CompanyGroup; referenceIso: string; size: CardSize }) {
+export function CompanyCard({ group, referenceIso, size, defaultOpen = false }: { group: CompanyGroup; referenceIso: string; size: CardSize; defaultOpen?: boolean }) {
   const { sessions, generatedAt } = useBriefPrices(group.symbol);
   const name = shortName(group.company);
   const holdings = useInvested();
@@ -41,8 +41,8 @@ export function CompanyCard({ group, referenceIso, size }: { group: CompanyGroup
         </p>
       )}
       <div className="divide-y divide-line">
-        {group.items.map((item) => (
-          <FilingRow key={item.id} item={item} referenceIso={referenceIso} size={size} />
+        {group.items.map((item, i) => (
+          <FilingRow key={item.id} item={item} referenceIso={referenceIso} size={size} defaultOpen={defaultOpen && i === 0} />
         ))}
       </div>
     </article>

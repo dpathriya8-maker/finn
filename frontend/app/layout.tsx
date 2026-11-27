@@ -7,7 +7,7 @@ import { Onboarding } from "@/components/Onboarding";
 import { PlanHost } from "@/components/PlanHost";
 import { StatusPill } from "@/components/StatusPill";
 import { ThemeSync } from "@/components/ThemeSync";
-import { BAR_COLOUR, THEME_SCRIPT } from "@/lib/theme";
+import { BAR_COLOUR, THEME_SCRIPT } from "@/lib/themeBoot";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             nothing inside can widen the page, and the nav below is a child of this same column (sticky, not fixed), so
             it always has exactly the column's width and position. */}
         <div className="relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-x-clip bg-page md:border-x md:border-line">
-          <header className="px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))]">
+          <header className="px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
             {/* Fixed row height: the pill grows from 32px to 44px when it becomes a Retry button. */}
             <div className="flex min-h-11 items-center justify-between gap-3">
               <p className="flex items-center gap-2.5 text-xl font-bold tracking-[0.18em]">
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               <StatusPill />
             </div>
           </header>
-          <main className="min-w-0 flex-1 px-5 pb-8">{children}</main>
+          <main className="min-w-0 flex-1 px-4 pb-6">{children}</main>
           <BottomNav />
           <PlanHost />
           <Onboarding />

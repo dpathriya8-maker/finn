@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BAR_COLOUR } from "@/lib/theme";
+import { BAR_COLOUR } from "@/lib/themeBoot";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

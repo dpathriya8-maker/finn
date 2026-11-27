@@ -11,15 +11,15 @@ const SHOWN = 5;
 
 const NOTE = "rounded-2xl border border-line bg-surface px-4 py-3 text-sm leading-6 text-ink-soft";
 
-/** "From what you follow": up to five captured headlines about the companies, people and topics the reader follows. */
-export function NewsSection() {
+/** "From what you follow" as a list: up to five (or `limit`) captured headlines about the companies, people and topics the reader follows. */
+export function NewsSection({ limit = SHOWN }: { limit?: number }) {
   const follow = useFollow();
   const news = useNewsFollow();
   const holdings = useInvested();
   const state = useJson<NewsFile>("/demo/news.json");
   const invested = Object.entries(holdings).filter(([, h]) => (h.amount ?? 0) > 0).map(([symbol]) => symbol);
   const file = state.kind === "ready" ? state.data : null;
-  const shown = file ? matchNews(file.items, follow, news, invested).slice(0, SHOWN) : [];
+  const shown = file ? matchNews(file.items, follow, news, invested).slice(0, limit) : [];
   const any = followsAnything(follow, news, invested);
 
   return (
@@ -54,7 +54,7 @@ export function NewsSection() {
             ))}
           </ul>
           <p className="mt-3 text-center text-sm text-ink-soft">That&apos;s everything you follow</p>
-          <p className="mt-2 text-xs leading-5 text-ink-faint">Headlines come from a public news feed. Filings above are from the exchange.</p>
+          <p className="mt-2 text-xs leading-5 text-ink-faint">Headlines come from a public news feed. Filings are from the exchange.</p>
         </>
       )}
     </section>

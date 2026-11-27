@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { resolveTheme, THEME_KEY, THEME_SCRIPT } from "@/lib/theme";
+import { resolveTheme } from "@/lib/theme";
+import { THEME_KEY, THEME_SCRIPT } from "@/lib/themeBoot";
 
 function run(stored: string | null, systemDark: boolean, blocked = false): string {
   let theme = "";

@@ -39,8 +39,8 @@ function fileSize(kb: number | null): string {
  * mute) is one tap away. Every flex child that can be long has `min-w-0`, and the short label and the tone never shrink,
  * so nothing here can be wider than the screen.
  */
-export function FilingRow({ item, referenceIso, size }: { item: Item; referenceIso: string; size: CardSize }) {
-  const [open, setOpen] = useState(false);
+export function FilingRow({ item, referenceIso, size, defaultOpen = false }: { item: Item; referenceIso: string; size: CardSize; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
   const tone = TONE[item.tone];
   const because = useBecause(item.id);

@@ -106,7 +106,7 @@ export function BottomNav() {
               </li>
             );
           }
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active = item.href === "/" ? pathname === "/" || pathname === "/filings" : pathname.startsWith(item.href);
           const showDot = item.label === "Alerts" && alerts > 0 && unseen;
           return (
             <li key={item.label}>

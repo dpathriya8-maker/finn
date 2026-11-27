@@ -1,23 +1,17 @@
 import { useSyncExternalStore } from "react";
+import { BAR_COLOUR, THEME_KEY, type Theme } from "@/lib/themeBoot";
+
+export type { Theme };
 
 /**
  * Light or dark. Light is the default; a first visit follows the device's setting; the switch under You is remembered in this
  * browser. The colours themselves live in app/globals.css under `data-theme` on <html>.
  */
-export type Theme = "light" | "dark";
-
-export const THEME_KEY = "finn.theme.v1";
-/** The page colour of each theme, for the browser's own address bar (a meta tag cannot read a CSS variable). */
-export const BAR_COLOUR: Record<Theme, string> = { light: "#f5f7fb", dark: "#1c1f2e" };
-
 const listeners = new Set<() => void>();
 
 export function resolveTheme(stored: string | null, systemDark: boolean): Theme {
   return stored === "light" || stored === "dark" ? stored : systemDark ? "dark" : "light";
 }
-
-/** Runs in <head> before the first paint, so a dark reader never sees a flash of light. Same rule as `resolveTheme`. */
-export const THEME_SCRIPT = `(function(){var s=null;try{s=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}var d=false;try{d=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}document.documentElement.setAttribute("data-theme",s==="light"||s==="dark"?s:d?"dark":"light")})()`;
 
 function stored(): string | null {
   try {

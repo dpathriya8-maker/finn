@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BriefHeader } from "@/components/brief/BriefHeader";
 import { InterestedTab } from "@/components/brief/InterestedTab";
-import { MorningBrief } from "@/components/brief/MorningBrief";
+import { HomeFeed } from "@/components/home/HomeFeed";
+import { HomeHeader } from "@/components/home/HomeHeader";
+import { IconRow } from "@/components/home/IconRow";
+import { ReviewBar } from "@/components/home/ReviewBar";
+import { SearchBar } from "@/components/home/SearchBar";
+import { useHomeFeed } from "@/components/home/useHomeFeed";
+import { reviewProgress } from "@/lib/home";
+import { useReviewed } from "@/lib/reviewed";
 
 const TABS = [
   { id: "invested", label: "Invested" },
@@ -11,8 +17,8 @@ const TABS = [
 ] as const;
 
 /**
- * The Brief screen: its heading, then two tabs you can tap or swipe between. Invested is the Morning Brief as it
- * always was; Interested is the concept preview of a watchlist. Swiping is native scroll-snap, so it is smooth, and it
+ * The Brief screen: greeting and summary, search, shortcuts, then two tabs you can tap or swipe between. Invested is the
+ * home's shelves of cards; Interested is the concept preview of a watchlist. Swiping is native scroll-snap, so it is smooth, and it
  * is instant for readers who ask for reduced motion. The tab that is not showing is collapsed once the swipe settles,
  * so the page is only as tall as what you are looking at.
  */
@@ -23,6 +29,9 @@ export function BriefHome() {
   const scroller = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const target = useRef<number | null>(null); // the tab a tap asked for, until the scroll has arrived
+
+  const feed = useHomeFeed();
+  const progress = reviewProgress(feed.cards, useReviewed());
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -67,9 +76,11 @@ export function BriefHome() {
 
   return (
     <>
-      <BriefHeader />
+      <HomeHeader />
+      <SearchBar />
+      <IconRow />
 
-      <div role="tablist" aria-label="Brief" className="mt-4 grid grid-cols-2 border-b border-line">
+      <div role="tablist" aria-label="Brief" className="mt-2 grid grid-cols-2 border-b border-line">
         {TABS.map((tab, i) => (
           <button
             key={tab.id}
@@ -86,7 +97,7 @@ export function BriefHome() {
         ))}
       </div>
 
-      <div ref={scroller} onScroll={onScroll} className="relative mt-5 flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div ref={scroller} onScroll={onScroll} className="relative mt-3 flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((tab, i) => {
           const hidden = active !== i && !moving;
           return (
@@ -98,11 +109,14 @@ export function BriefHome() {
               inert={hidden}
               className={`w-full shrink-0 snap-start ${hidden ? "h-0 overflow-hidden" : ""}`}
             >
-              {tab.id === "invested" ? <MorningBrief /> : warm || active === i || moving ? <InterestedTab /> : null}
+              {tab.id === "invested" ? <HomeFeed feed={feed} /> : warm || active === i || moving ? <InterestedTab /> : null}
             </section>
           );
         })}
       </div>
+
+      {/* Outside the swipeable tabs: inside them it could not stick to the bottom of the screen. */}
+      {active === 0 && <ReviewBar total={progress.total} done={progress.done} />}
     </>
   );
 }
