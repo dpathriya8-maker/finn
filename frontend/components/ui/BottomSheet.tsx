@@ -24,7 +24,7 @@ export function BottomSheet({ open, onClose, title, children }: { open: boolean;
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-panel relative w-full max-w-md rounded-t-3xl bg-surface px-5 pb-8 pt-4 shadow-xl">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" aria-hidden="true" />

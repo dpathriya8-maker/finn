@@ -42,7 +42,18 @@ describe("resolveSettings", () => {
     expect(resolveSettings({}, config)).toEqual({
       windowHours: 24, windowChosen: false, volumeMultiple: 2, priceMovePct: 5, mutedSymbols: [],
       alertCategories: { results: true, dividend: false },
+      priceLineOn: true, volumeLineOn: true, filingsLineOn: true,
     });
+  });
+
+  it("keeps the published values for a Free reader, whatever is stored", () => {
+    const s = resolveSettings({ volumeMultiple: 3, priceMovePct: 3 }, config, false);
+    expect([s.volumeMultiple, s.priceMovePct]).toEqual([2, 5]);
+  });
+
+  it("lets a Free reader switch the default lines off", () => {
+    const s = resolveSettings(parseOverrides('{"linesOff":["price","filings","nonsense"]}'), config, false);
+    expect([s.priceLineOn, s.volumeLineOn, s.filingsLineOn]).toEqual([false, true, false]);
   });
 
   it("lets the user's choices win over the defaults", () => {

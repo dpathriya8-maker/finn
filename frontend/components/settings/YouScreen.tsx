@@ -33,7 +33,7 @@ import { nameInitials, setProfileName, useProfileName } from "@/lib/profile";
 import { CASE_URL } from "@/lib/links";
 import { restartOnboarding } from "@/lib/onboarding";
 import { backToFree, openUpgrade, requirePro, usePlan } from "@/lib/plan";
-import { resetSettings, setAlertCategory, setMuted, updateSettings, useSettings } from "@/lib/settings";
+import { resetSettings, setAlertCategory, setLine, setMuted, updateSettings, useSettings } from "@/lib/settings";
 import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
@@ -55,7 +55,7 @@ function PlansRow() {
     <div className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-2">
       <span className="min-w-0 text-sm">
         <span className="block font-medium">{plan.pro ? "Pro (demo)" : "Free"}</span>
-        <span className="block text-xs text-ink-faint">{plan.pro ? "50 stocks, custom lines, instant alerts" : "10 stocks, daily digest, default lines"}</span>
+        <span className="block text-xs text-ink-faint">{plan.pro ? "Unlimited stocks and follows, custom values, instant alerts" : "10 invested stocks, 10 follows, daily digest, default lines"}</span>
       </span>
       {plan.pro ? (
         <button type="button" onClick={backToFree} className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-medium">
@@ -292,6 +292,7 @@ export function YouScreen() {
   const config = configState.kind === "ready" ? configState.data : null;
   const settings = useSettings(config);
   const holdings = useInvested();
+  const plan = usePlan();
   const [confirmSample, setConfirmSample] = useState(false);
 
   if (configState.kind === "loading" || briefState.kind === "loading") {
@@ -437,7 +438,18 @@ export function YouScreen() {
           <WindowPicker value={settings.windowHours} onChange={(windowHours) => updateSettings({ windowHours })} />
         </div>
 
-        <h3 className="mt-7 text-sm font-semibold">Unusual moves</h3>
+        <h3 className="mt-7 text-sm font-semibold">Your three lines</h3>
+        <p className="mt-0.5 text-xs text-ink-faint">Switch each one on or off. Changing the numbers is part of Pro.</p>
+        <Card>
+          <SwitchRow label={`Price move beyond ±${settings.priceMovePct}%`} checked={settings.priceLineOn} onChange={(on) => setLine("price", on)} />
+          <SwitchRow label={`Volume above ${settings.volumeMultiple}× the ${config.defaults.volume_lookback_days}-day average`} checked={settings.volumeLineOn} onChange={(on) => setLine("volume", on)} />
+          <SwitchRow label="New filings" checked={settings.filingsLineOn} onChange={(on) => setLine("filings", on)} />
+        </Card>
+
+        <h3 className="mt-7 flex items-baseline gap-2 text-sm font-semibold">
+          Unusual moves
+          {!plan.pro && <span className="rounded bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Custom values are Pro</span>}
+        </h3>
         <p className="mt-0.5 text-xs text-ink-faint">When a stock&apos;s end-of-day price or volume counts as unusual</p>
         <Card>
           <RangeSetting
@@ -479,7 +491,7 @@ export function YouScreen() {
               label={c.label}
               hint={c.why}
               checked={settings.alertCategories[c.id] ?? c.default_alert}
-              onChange={(on) => requirePro() && setAlertCategory(c.id, on, c.default_alert)}
+              onChange={(on) => setAlertCategory(c.id, on, c.default_alert)}
             />
           ))}
         </Card>

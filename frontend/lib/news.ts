@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import type { Follow } from "@/lib/follow";
+import { canAddFollow, followKey } from "@/lib/plan";
 
 /** News the capture script (scripts/capture_news.py) took from a public RSS feed. Never written by hand. */
 export type NewsTag = { kind: "company" | "topic" | "person"; id: string };
@@ -65,6 +66,7 @@ export function parseNewsFollow(raw: string): NewsFollow {
 export function toggleNewsFollow(kind: keyof NewsFollow, id: string): void {
   const current = parseNewsFollow(readRaw());
   const list = current[kind];
+  if (!list.includes(id) && !canAddFollow(followKey(`news-${kind}`, id))) return; // Free plan: the 11th follow opens the plans sheet
   const next = { ...current, [kind]: list.includes(id) ? list.filter((x) => x !== id) : [...list, id] };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));

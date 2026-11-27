@@ -102,7 +102,7 @@ describe("signalAlerts", () => {
 
 describe("filingAlerts", () => {
   const settings = (over: Partial<Settings> = {}): Settings => ({
-    windowHours: 24, windowChosen: false, volumeMultiple: 2, priceMovePct: 5, mutedSymbols: [], alertCategories: { results: true, dividend: false, insider_trading: false }, ...over,
+    windowHours: 24, windowChosen: false, volumeMultiple: 2, priceMovePct: 5, mutedSymbols: [], alertCategories: { results: true, dividend: false, insider_trading: false }, priceLineOn: true, volumeLineOn: true, filingsLineOn: true, ...over,
   });
 
   it("includes only the categories the user switched on", () => {
@@ -175,3 +175,17 @@ describe("filingNote", () => {
   });
 });
 
+
+describe("switched-off lines", () => {
+  const brief = {
+    companies: [{ symbol: "A", name: "A Ltd" }],
+    signals: [{ symbol: "A", sessions: [{ day: "2026-11-13", close: 1, change_pct: -10, volume: 1, avg_volume: 1, volume_ratio: 5 }] }],
+  } as unknown as Brief;
+  const lines = { windowHours: 24, priceMovePct: 5, volumeMultiple: 2, mutedSymbols: [] };
+  it("drops the price reason when the price line is off, keeps volume", () => {
+    expect(signalAlerts(brief, { ...lines, priceLineOn: false })[0].reasons).toEqual(["volume"]);
+  });
+  it("gives no signal when both lines are off", () => {
+    expect(signalAlerts(brief, { ...lines, priceLineOn: false, volumeLineOn: false })).toEqual([]);
+  });
+});

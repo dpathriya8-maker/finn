@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useDemoMode } from "@/lib/demo";
+import { usePlan } from "@/lib/plan";
 import type { AppConfig } from "@/lib/types";
 
 /** Demo mode only: the window a reader sees until they choose one, wide enough for the captured filings (the newest is two weeks old). */
@@ -17,7 +18,12 @@ export type Overrides = {
   mutedSymbols?: string[];
   /** category id -> alert on or off, only where the user differs from the default */
   alertCategories?: Record<string, boolean>;
+  /** The default lines the reader switched off. Free readers may do this; custom values need Pro. */
+  linesOff?: Line[];
 };
+
+export type Line = "price" | "volume" | "filings";
+const LINES: readonly Line[] = ["price", "volume", "filings"];
 
 export type Settings = {
   windowHours: number;
@@ -28,6 +34,10 @@ export type Settings = {
   mutedSymbols: string[];
   /** category id -> whether it pushes an alert */
   alertCategories: Record<string, boolean>;
+  /** Whether each of the three default lines is switched on. */
+  priceLineOn: boolean;
+  volumeLineOn: boolean;
+  filingsLineOn: boolean;
 };
 
 const KEY = "finn.settings.v1";
@@ -81,10 +91,12 @@ export function parseOverrides(raw: string): Overrides {
       Object.entries(o.alertCategories).filter((entry): entry is [string, boolean] => typeof entry[1] === "boolean"),
     );
   }
+  if (Array.isArray(o.linesOff)) out.linesOff = LINES.filter((l) => (o.linesOff as unknown[]).includes(l));
   return out;
 }
 
-export function resolveSettings(overrides: Overrides, config: AppConfig | null): Settings {
+/** `pro` false means custom threshold values are not allowed: the published defaults apply whatever is stored. */
+export function resolveSettings(overrides: Overrides, config: AppConfig | null, pro = true): Settings {
   const defaults = config?.defaults ?? FALLBACK;
   const alertCategories: Record<string, boolean> = {};
   for (const category of config?.categories ?? []) {
@@ -93,10 +105,13 @@ export function resolveSettings(overrides: Overrides, config: AppConfig | null):
   return {
     windowHours: overrides.windowHours ?? defaults.window_hours,
     windowChosen: overrides.windowHours !== undefined,
-    volumeMultiple: overrides.volumeMultiple ?? defaults.volume_multiple,
-    priceMovePct: overrides.priceMovePct ?? defaults.price_move_pct,
+    volumeMultiple: pro ? (overrides.volumeMultiple ?? defaults.volume_multiple) : defaults.volume_multiple,
+    priceMovePct: pro ? (overrides.priceMovePct ?? defaults.price_move_pct) : defaults.price_move_pct,
     mutedSymbols: overrides.mutedSymbols ?? [],
     alertCategories,
+    priceLineOn: !overrides.linesOff?.includes("price"),
+    volumeLineOn: !overrides.linesOff?.includes("volume"),
+    filingsLineOn: !overrides.linesOff?.includes("filings"),
   };
 }
 
@@ -131,6 +146,14 @@ export function setAlertCategory(id: string, on: boolean, defaultOn: boolean): v
   updateSettings({ alertCategories: map });
 }
 
+/** Switch one of the three default lines on or off. */
+export function setLine(line: Line, on: boolean): void {
+  const off = new Set(overridesNow().linesOff ?? []);
+  if (on) off.delete(line);
+  else off.add(line);
+  updateSettings({ linesOff: [...off] });
+}
+
 /** Forget every choice and go back to the published defaults. */
 export function resetSettings(): void {
   try {
@@ -144,8 +167,9 @@ export function resetSettings(): void {
 export function useSettings(config: AppConfig | null): Settings {
   const raw = useSyncExternalStore(subscribe, readRaw, () => EMPTY);
   const demo = useDemoMode();
+  const { pro } = usePlan();
   return useMemo(() => {
-    const s = resolveSettings(parseOverrides(raw), config);
+    const s = resolveSettings(parseOverrides(raw), config, pro);
     return demo && !s.windowChosen ? { ...s, windowHours: DEMO_WINDOW_HOURS } : s;
-  }, [raw, config, demo]);
+  }, [raw, config, demo, pro]);
 }

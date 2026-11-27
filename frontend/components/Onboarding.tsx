@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toggleFollow, useFollow } from "@/lib/follow";
 import { shortName } from "@/lib/headline";
 import { finishOnboarding, useOnboarded } from "@/lib/onboarding";
-import { FREE_STOCK_LIMIT } from "@/lib/plan";
+import { FREE_FOLLOW_LIMIT } from "@/lib/plan";
 import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
@@ -51,7 +51,7 @@ export function Onboarding() {
             <h1 id="onb-title" className="mt-2 text-2xl font-semibold tracking-tight">
               Pick your stocks
             </h1>
-            <p className="mt-1 text-sm leading-6 text-ink-soft">FINN tells you what changed in them. Free covers {FREE_STOCK_LIMIT}.</p>
+            <p className="mt-1 text-sm leading-6 text-ink-soft">FINN tells you what changed in them. Free covers {FREE_FOLLOW_LIMIT}.</p>
             {companies.length === 0 ? (
               <div className="mt-6 h-40 animate-pulse rounded-2xl bg-line" aria-label="Loading companies" />
             ) : (

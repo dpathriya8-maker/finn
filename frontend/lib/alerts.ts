@@ -3,7 +3,7 @@ import { shortCategory } from "@/lib/labels";
 import type { Settings } from "@/lib/settings";
 import type { Brief, Item, Session } from "@/lib/types";
 
-type Lines = Pick<Settings, "windowHours" | "priceMovePct" | "volumeMultiple" | "mutedSymbols">;
+type Lines = Pick<Settings, "windowHours" | "priceMovePct" | "volumeMultiple" | "mutedSymbols"> & Partial<Pick<Settings, "priceLineOn" | "volumeLineOn">>;
 
 export type SignalAlert = {
   symbol: string;
@@ -38,8 +38,8 @@ export function signalAlerts(brief: Brief, lines: Lines): SignalAlert[] {
   for (const { symbol, sessions } of brief.signals) {
     if (muted.has(symbol)) continue;
     for (const session of sessions.slice(-sessionCount(lines.windowHours))) {
-      const price = Math.abs(session.change_pct) > lines.priceMovePct;
-      const volume = session.volume_ratio !== null && session.volume_ratio > lines.volumeMultiple;
+      const price = lines.priceLineOn !== false && Math.abs(session.change_pct) > lines.priceMovePct;
+      const volume = lines.volumeLineOn !== false && session.volume_ratio !== null && session.volume_ratio > lines.volumeMultiple;
       if (!price && !volume) continue;
       out.push({
         symbol,
@@ -64,8 +64,9 @@ export function signalAlerts(brief: Brief, lines: Lines): SignalAlert[] {
 /** Filings in the categories the user asked to hear about, whether or not the Brief calls them routine. */
 export function filingAlerts(
   brief: Brief,
-  lines: Pick<Settings, "windowHours" | "alertCategories" | "mutedSymbols">,
+  lines: Pick<Settings, "windowHours" | "alertCategories" | "mutedSymbols"> & Partial<Pick<Settings, "filingsLineOn">>,
 ): Item[] {
+  if (lines.filingsLineOn === false) return [];
   return selectItems(brief, lines.windowHours, lines.mutedSymbols)
     .filter((item) => lines.alertCategories[item.category])
     .sort((a, b) => b.priority - a.priority || Date.parse(b.published_at) - Date.parse(a.published_at));

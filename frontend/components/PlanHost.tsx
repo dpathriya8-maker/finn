@@ -1,16 +1,17 @@
 "use client";
 
 import { BottomSheet } from "@/components/ui/BottomSheet";
-import { closeUpgrade, FREE_STOCK_LIMIT, startPro, usePlan } from "@/lib/plan";
+import { closeUpgrade, FREE_FOLLOW_LIMIT, FREE_INVESTED_LIMIT, startPro, usePlan } from "@/lib/plan";
 
 const WHY = {
-  stocks: `Free covers ${FREE_STOCK_LIMIT} stocks. Pro covers 50.`,
-  lines: "Free uses the default alert lines. Pro lets you change them.",
+  invested: `Free covers ${FREE_INVESTED_LIMIT} invested stocks. Pro has no limit.`,
+  follows: `Free covers ${FREE_FOLLOW_LIMIT} follows. Pro has no limit.`,
+  lines: "Free keeps the default values. Pro lets you set your own, such as ±3% or 1.5×.",
   plans: "Two plans. Nothing is charged in this demo.",
 } as const;
 
-const FREE = ["10 stocks", "Daily digest", "Default alert lines"];
-const PRO = ["50 stocks", "Custom alert lines", "Instant alerts", "Follow unlimited", "Promised-vs-delivered research"];
+const FREE = [`${FREE_INVESTED_LIMIT} invested stocks`, `${FREE_FOLLOW_LIMIT} follows`, "Daily digest", "3 default lines, on or off", "Choose which filings alert you"];
+const PRO = ["Unlimited invested stocks and follows", "Custom line values (±3%, 1.5×)", "Instant alerts", "Promised-vs-delivered research"];
 
 function Plan({ name, price, note, items, tone }: { name: string; price: string; note?: string; items: string[]; tone: "free" | "pro" }) {
   return (
@@ -49,7 +50,7 @@ export function PlanHost() {
         <p className="mt-2 text-center text-xs text-ink-faint">Demo only. No payment is taken.</p>
       </BottomSheet>
       {plan.toast && (
-        <div role="status" className="fixed inset-x-0 bottom-24 z-[60] mx-auto w-fit max-w-[90%] rounded-full bg-ink px-4 py-2 text-sm font-medium text-page shadow-lg">
+        <div role="status" className="fixed inset-x-0 bottom-24 z-[90] mx-auto w-fit max-w-[90%] rounded-full bg-ink px-4 py-2 text-sm font-medium text-page shadow-lg">
           {plan.toast}
         </div>
       )}
