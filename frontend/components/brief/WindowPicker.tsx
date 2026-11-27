@@ -5,7 +5,7 @@ import { WINDOWS } from "@/lib/brief";
 /** The time window, as a thumb-sized segmented control. */
 export function WindowPicker({ value, onChange }: { value: number; onChange: (hours: number) => void }) {
   return (
-    <div role="radiogroup" aria-label="Time window" className="grid grid-cols-3 gap-1 rounded-full bg-line p-1">
+    <div role="radiogroup" aria-label="Time window" className="grid grid-cols-4 gap-1 rounded-full bg-line p-1">
       {WINDOWS.map((w) => {
         const selected = w.hours === value;
         return (

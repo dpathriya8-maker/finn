@@ -1,5 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { useDemoMode } from "@/lib/demo";
 import type { AppConfig } from "@/lib/types";
+
+/** Demo mode only: the window a reader sees until they choose one, wide enough for the captured filings (the newest is two weeks old). */
+export const DEMO_WINDOW_HOURS = 336;
 
 /**
  * User settings live in localStorage: no accounts, no personal data. Only what the user changed is
@@ -139,5 +143,9 @@ export function resetSettings(): void {
 
 export function useSettings(config: AppConfig | null): Settings {
   const raw = useSyncExternalStore(subscribe, readRaw, () => EMPTY);
-  return useMemo(() => resolveSettings(parseOverrides(raw), config), [raw, config]);
+  const demo = useDemoMode();
+  return useMemo(() => {
+    const s = resolveSettings(parseOverrides(raw), config);
+    return demo && !s.windowChosen ? { ...s, windowHours: DEMO_WINDOW_HOURS } : s;
+  }, [raw, config, demo]);
 }

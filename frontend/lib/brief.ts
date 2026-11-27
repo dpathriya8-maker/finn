@@ -121,6 +121,7 @@ export const WINDOWS = [
   { hours: 24, label: "24 hours" },
   { hours: 72, label: "3 days" },
   { hours: 168, label: "7 days" },
+  { hours: 336, label: "14 days" },
 ] as const;
 
 /**
