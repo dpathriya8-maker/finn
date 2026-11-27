@@ -32,7 +32,7 @@ def with_helpers(js: str) -> str:
 def define(scenario) -> None:
     scenario(
         "tints-brief",
-        "/",
+        "/filings",
         setup=[SEVEN],
         wait=5,
         shot_name="tints-brief",

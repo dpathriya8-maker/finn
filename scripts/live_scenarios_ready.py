@@ -31,12 +31,12 @@ def define(scenario) -> None:
         wait=5,
         shot_name="stale-brief",
         checks=[
-            ("old data: the heading is 'Latest highlights'", "document.querySelector('h1').textContent.trim() === 'Latest highlights'"),
+            ("old data: the home says 'Latest highlights', never 'Today'", "(() => { const t = document.querySelector('section[aria-label=Summary]').textContent; return t.includes('Latest highlights') && !t.includes(\"Today's\"); })()"),
             (
                 "the line reads 'Data as of <date, time>' and says it is the older data",
                 "/^Data as of\\s\\d{1,2}\\s\\w{3},\\s\\d{1,2}:\\d{2}\\s(am|pm)\\sIST/.test(document.querySelector('[data-testid=data-as-of]').textContent.trim())",
             ),
-            ("it also says what window is shown, from the data's time", "/Showing the last .* before then/.test(document.querySelector('h1').closest('section').textContent)"),
+            ("it also says what window is shown", "/Latest highlights: \\d+ (hours|days)/.test(document.querySelector('section[aria-label=Summary]').textContent)"),
             ("the Brief is not empty ten days later", "!!document.querySelector('[data-testid=summary]') && document.querySelector('[data-testid=summary]').textContent.length > 0 && document.querySelectorAll('article').length > 0"),
             ("the footer does not say 'all caught up' or 'today' about old data", "document.querySelector('[data-testid=caught-up]').textContent.includes(\"That's everything in the latest data\") && !document.querySelector('[data-testid=caught-up]').textContent.includes('Today')"),
             ("the summary does not say it is a quiet day when filings exist", "!document.querySelector('[data-testid=summary]').textContent.startsWith('Quiet day') || document.querySelectorAll('article').length === 0"),
@@ -58,8 +58,8 @@ def define(scenario) -> None:
         init=[FRESH],
         wait=5,
         checks=[
-            ("fresh data keeps the normal heading", "document.querySelector('h1').textContent.trim() !== 'Latest highlights'"),
-            ("and the footer says all caught up", "document.querySelector('[data-testid=caught-up]').textContent.includes(\"You're all caught up\")"),
+            ("fresh data is not called old", "!document.querySelector('section[aria-label=Summary]').textContent.includes('Latest highlights')"),
+            ("and the footer says that is everything", "document.querySelector('[data-testid=caught-up]').textContent.includes(\"That's everything in the latest data\")"),
             ("and the data time is not in the warning colour", "!document.querySelector('[data-testid=data-as-of] p').className.includes('text-watch')"),
         ],
     )
@@ -79,7 +79,7 @@ def define(scenario) -> None:
             (
                 "if nothing material in 24 hours, the Brief looks back and says so; if something is, it does not",
                 f"(async () => {{ const m24 = await {MATERIAL_IN}(24); const note = document.querySelector('[data-testid=widened-note]'); const wider = (await {MATERIAL_IN}(72)) + (await {MATERIAL_IN}(168)); "
-                "return m24 > 0 ? !note : (wider === 0 ? !note : (!!note && /Nothing material in the last 24 hours/.test(note.textContent) && document.querySelector('h1').textContent.trim() !== \"Today's Highlights\")); })()",
+                "return m24 > 0 ? !note : (wider === 0 ? !note : (!!note && /Nothing material in the last 24 hours/.test(note.textContent) && !document.querySelector('section[aria-label=Summary]').textContent.includes(\"Today's\"))); })()",
             ),
             (
                 "it then shows material cards, not an empty day",
@@ -96,7 +96,7 @@ def define(scenario) -> None:
         checks=[
             (
                 "a window the reader picked is never widened for them",
-                "!document.querySelector('[data-testid=widened-note]') && /Showing the last 24 hours/.test(document.querySelector('h1').closest('section').textContent) && document.querySelector('h1').textContent.trim() === \"Today's Highlights\"",
+                "!document.querySelector('[data-testid=widened-note]') && document.querySelector('section[aria-label=Summary]').textContent.includes(\"Today's Highlights\")",
             )
         ],
     )
@@ -136,7 +136,7 @@ def define(scenario) -> None:
     )
     scenario(
         "figures-as-printed",
-        "/",
+        "/filings",
         setup=[SEVEN],
         wait=5,
         checks=[

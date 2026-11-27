@@ -29,9 +29,12 @@ def define(scenario) -> None:
     import live_scenarios_tints
 
     live_scenarios_tints.define(scenario)
+    import live_scenarios_home
+
+    live_scenarios_home.define(scenario)
     scenario("brief", "/", checks=[("summary line is shown", "!!document.querySelector('[data-testid=summary]')"),
                                    ("no portfolio card without amounts", f"!{SUMMARY}")])
-    scenario("brief-open", "/", setup=[SEVEN], expand=True, wait=5, shot_name="brief-open")
+    scenario("brief-open", "/filings", setup=[SEVEN], expand=True, wait=5, shot_name="brief-open")
     scenario("interested", "/", steps=["document.getElementById('tab-interested').click()"], expand=True)
     scenario("alerts", "/alerts")
     scenario("research", "/research")
@@ -70,7 +73,7 @@ def define(scenario) -> None:
     )
     scenario(
         "portfolio-holding-line",
-        "/",
+        "/filings",
         setup=[SEVEN, MY_HOLDINGS],
         wait=5,
         checks=[
@@ -161,6 +164,17 @@ def define(scenario) -> None:
         wait=5,
         checks=[
             ("the summary card says Sample holdings", f"{SUMMARY}.textContent.includes('Sample holdings')"),
-            ("so does a company header", "[...document.querySelectorAll('[data-testid=holding-line]')].some(e => e.textContent.includes('Sample holdings'))"),
+        ],
+    )
+    scenario(
+        "filings-sample",
+        "/filings",
+        setup=[
+            SEVEN,
+            "localStorage.setItem('finn.holdings.v2', JSON.stringify({RELIANCE:{amount:50000,buyPrice:1200,sample:true},HDFCBANK:{amount:30000,buyPrice:900,sample:true}})); true",
+        ],
+        wait=5,
+        checks=[
+            ("a company header says Sample holdings", "[...document.querySelectorAll('[data-testid=holding-line]')].some(e => e.textContent.includes('Sample holdings'))"),
         ],
     )
