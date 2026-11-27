@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RecordView } from "@/components/research/RecordView";
 import { runResearchFlow, type ResearchState } from "@/lib/research";
-import { realDeps } from "@/lib/researchApi";
+import { useDemoMode } from "@/lib/demo";
+import { demoDeps, realDeps } from "@/lib/researchApi";
 
 function Panel({ title, tone = "text-ink", children, role }: { title: string; tone?: string; children: React.ReactNode; role?: "status" | "alert" }) {
   return (
@@ -27,11 +28,12 @@ function BackLink() {
 export function CompanyResearch({ symbol }: { symbol: string }) {
   const [state, setState] = useState<ResearchState>({ kind: "checking" });
   const [attempt, setAttempt] = useState(0);
+  const demo = useDemoMode();
 
   useEffect(() => {
     // The flow reports "checking" itself as its first step, and stops when the company changes or the screen closes.
-    return runResearchFlow(symbol, realDeps, setState);
-  }, [symbol, attempt]);
+    return runResearchFlow(symbol, demo ? demoDeps : realDeps, setState);
+  }, [symbol, attempt, demo]);
 
   const retry = (
     <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-2 inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium">
@@ -74,7 +76,16 @@ export function CompanyResearch({ symbol }: { symbol: string }) {
       )}
       {state.kind === "unconfigured" && (
         <Panel title={`${symbol} has not been researched yet`}>
-          <p>Only companies researched in advance are available in this version, and the live engine is not connected here.</p>
+          {demo ? (
+            <>
+              <p>This demo has the companies researched in advance (the Research tab lists them). Researching a new company needs live mode and a running engine.</p>
+              <Link href={`/research?symbol=${encodeURIComponent(symbol)}&live=1`} className="mt-2 inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium">
+                Try live mode
+              </Link>
+            </>
+          ) : (
+            <p>Only companies researched in advance are available in this version, and the live engine is not connected here.</p>
+          )}
         </Panel>
       )}
       {state.kind === "ready" && <RecordView record={state.record} source={state.source} />}

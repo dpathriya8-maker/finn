@@ -1,12 +1,15 @@
 /** The calls the Research screen makes: the record shipped with the app, and the engine's research and ask routes. */
 import { API_URL } from "@/lib/api";
+import { loadAskSnapshot, presetAnswer } from "@/lib/demo";
 import type { AskResult, FlowDeps, ResearchRecord } from "@/lib/research";
 
 const REQUEST_TIMEOUT_MS = 12_000;
+const ASK_TIMEOUT_MS = 6_000; // a question never keeps a spinner up longer than this
+const DEMO_DELAY_MS = 150;
 
-async function request(url: string, init: RequestInit = {}): Promise<Response> {
+async function request(url: string, init: RequestInit = {}, timeoutMs = REQUEST_TIMEOUT_MS): Promise<Response> {
   const life = new AbortController();
-  const timer = setTimeout(() => life.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => life.abort(), timeoutMs);
   try {
     return await fetch(url, { cache: "no-store", ...init, signal: life.signal });
   } finally {
@@ -54,17 +57,20 @@ export const realDeps: FlowDeps = {
   },
 };
 
+/** Demo mode never reaches for the engine to research a ticker that was not prepared: the Research screen says so instead of waiting. */
+export const demoDeps: FlowDeps = { ...realDeps, configured: false };
+
 export type AskOutcome =
-  | { kind: "result"; result: AskResult }
+  | { kind: "result"; result: AskResult; fromSnapshot?: boolean } // fromSnapshot: the captured answer, not a live one
   | { kind: "refused"; message: string } // the engine said no, in words fit to show
+  | { kind: "needs-live" } // demo mode, a question that was not captured, and the engine did not answer in time
   | { kind: "unreachable" }; // the engine could not be reached (asleep, offline, or not configured)
 
-/** Ask the documents. Only the engine can answer, so a sleeping engine is a state, not an error. */
-export async function askDocuments(ticker: string, question: string): Promise<AskOutcome> {
+async function askLive(ticker: string, question: string): Promise<AskOutcome> {
   if (!API_URL) return { kind: "unreachable" };
   let res: Response;
   try {
-    res = await request(`${API_URL}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker, question }) });
+    res = await request(`${API_URL}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker, question }) }, ASK_TIMEOUT_MS);
   } catch {
     return { kind: "unreachable" };
   }
@@ -73,4 +79,20 @@ export async function askDocuments(ticker: string, question: string): Promise<As
   const body = (await res.json().catch(() => ({}))) as { detail?: unknown };
   const message = typeof body.detail === "string" ? body.detail : "The documents could not be searched just now. Try again in a moment.";
   return res.status >= 500 ? { kind: "unreachable" } : { kind: "refused", message };
+}
+
+/**
+ * Ask the documents. Demo mode: a captured question answers at once; any other question tries the engine for 6 seconds, then says
+ * it needs live mode. Live mode: the engine first, and the captured answer if the engine cannot be reached.
+ */
+export async function askDocuments(ticker: string, question: string, demo = false): Promise<AskOutcome> {
+  const captured = presetAnswer(await loadAskSnapshot(), ticker, question);
+  if (demo && captured) {
+    await new Promise((resolve) => setTimeout(resolve, DEMO_DELAY_MS));
+    return { kind: "result", result: captured, fromSnapshot: true };
+  }
+  const live = await askLive(ticker, question);
+  if (live.kind !== "unreachable") return live;
+  if (captured) return { kind: "result", result: captured, fromSnapshot: true };
+  return demo ? { kind: "needs-live" } : live;
 }

@@ -1,0 +1,326 @@
+{
+ "schema": 1,
+ "capturedAt": "2026-11-27T07:48:50+00:00",
+ "answers": {
+  "BAJFINANCE": {
+   "What did they say about margins?": {
+    "question": "What did they say about margins?",
+    "answer": "Management has previously guided for margin moderation in FY '27, noting a projected moderation of 10 to 15 basis points at the current juncture.",
+    "citations": [
+     {
+      "doc": "d3",
+      "page": 13,
+      "quote": "We guided for margin moderation in FY '27, but are we more comfortable with where the margins stay"
+     },
+     {
+      "doc": "d3",
+      "page": 14,
+      "quote": "moderation 10 - 15 basis points is what we foresee at this juncture"
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d3",
+      "title": "Q1 FY27 earnings call transcript",
+      "period": "Q1 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b101e24e-b807-4c74-9025-90009f4b47a5.pdf"
+     }
+    ]
+   },
+   "What risks did they mention?": {
+    "question": "What risks did they mention?",
+    "answer": "The Company mentions various dimensions of risk, including credit risk, operational risk, fraud risk, compliance risk, market risk, technology risk, and reputation risk. Additional risks mentioned include ESG (including climate risk), debt management, outsourcing risk, cyber security, information security, and conduct risk.",
+    "citations": [
+     {
+      "doc": "d5",
+      "page": 53,
+      "quote": "credit risk, operational risk, fraud risk, compliance risk, market risk, technology risk and reputation risk"
+     },
+     {
+      "doc": "d5",
+      "page": 119,
+      "quote": "Operational Risk, Cyber security, Information security, Outsourcing Risk, Conduct Risk"
+     },
+     {
+      "doc": "d5",
+      "page": 165,
+      "quote": "Credit, Financial & Liquidity, Debt Management, Operational & Service, Technology, ESG (including climate risk), Reputational & Market (investment), Outsourcing risk and other risk"
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d5",
+      "title": "Annual report FY26",
+      "period": "FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a2357f0b-2828-4790-8a02-61064bd1929b.pdf"
+     }
+    ]
+   },
+   "What is their capex plan?": {
+    "question": "What is their capex plan?",
+    "answer": "The company does not publish its overall capital expenditure (capex) metrics. As for specific capex investments, 44% in FY2026 and 47% in FY2025 of their total capex investments were made in technologies to improve the environmental and social impacts of products and processes.",
+    "citations": [
+     {
+      "doc": "d2",
+      "page": 13,
+      "quote": "Now in terms of overall capex, first question to Sandeep, is do we publish capex, or we don't? We don't. We don't."
+     },
+     {
+      "doc": "d5",
+      "page": 210,
+      "quote": "Percentage of R&D and capital expenditure (capex) investments in specific technologies to improve the environmental and social impacts of product and processes to total R&D and capex investments made by the entity, respectively. FY2026 FY2025 Details of improvements in environmental and social impacts R&D - - Please refer the below note Capex 44% 47%"
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d2",
+      "title": "Q4 FY26 earnings call transcript",
+      "period": "Q4 FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a448b6b0-edb5-4b99-a122-d602950310af.pdf"
+     },
+     {
+      "id": "d5",
+      "title": "Annual report FY26",
+      "period": "FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a2357f0b-2828-4790-8a02-61064bd1929b.pdf"
+     }
+    ]
+   }
+  },
+  "ASIANPAINT": {
+   "What did they say about margins?": {
+    "question": "What did they say about margins?",
+    "answer": "Management has discussed maintaining an EBITDA margin band of 18% to 20% and noted that innovations in categories like premium-luxury help corroborate and keep overall margins healthy.",
+    "citations": [
+     {
+      "doc": "d4",
+      "page": 28,
+      "quote": "risk to that 18% to 20% band that we were looking to stick with at the EBITDA margin level"
+     },
+     {
+      "doc": "d3",
+      "page": 19,
+      "quote": "they possibly corroborate our overall margins. Therefore, they would be a propellant of keeping our margins overall healthy in that space."
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d3",
+      "title": "Q1 FY27 earnings call transcript",
+      "period": "Q1 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6e0d5627-2b8b-4bf1-a7ce-9d0160833a0f.pdf"
+     },
+     {
+      "id": "d4",
+      "title": "Q2 FY27 earnings call transcript",
+      "period": "Q2 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee7e6efe-1f9b-4b5e-bff7-1da18902ffeb.pdf"
+     }
+    ]
+   },
+   "What risks did they mention?": {
+    "question": "What risks did they mention?",
+    "answer": "The excerpts mention margin pressures and risks to the EBITDA margin band. This is referenced when asking, \"do you see any risk to that 18% to 20% band that we were looking to stick with at the EBITDA margin level?\".",
+    "citations": [
+     {
+      "doc": "d4",
+      "page": 28,
+      "quote": "do you see any risk to that 18% to 20% band that we were looking to stick with at the EBITDA margin level?"
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d4",
+      "title": "Q2 FY27 earnings call transcript",
+      "period": "Q2 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee7e6efe-1f9b-4b5e-bff7-1da18902ffeb.pdf"
+     }
+    ]
+   },
+   "What is their capex plan?": {
+    "question": "What is their capex plan?",
+    "answer": "The total CapEx for the phase is about Rs. 3,250 crores.",
+    "citations": [
+     {
+      "doc": "d4",
+      "page": 13,
+      "quote": "Today we have got the phase 1 of it, out of the total CapEx of about Rs. 3,250 crores which is there."
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d4",
+      "title": "Q2 FY27 earnings call transcript",
+      "period": "Q2 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee7e6efe-1f9b-4b5e-bff7-1da18902ffeb.pdf"
+     }
+    ]
+   }
+  },
+  "HAL": {
+   "What did they say about margins?": {
+    "question": "What did they say about margins?",
+    "answer": "Management has consistently maintained that they expect to achieve an EBITDA margin of around 30% to 31%. They also noted that there will be no reduction in repair and overhaul sales, and they do not anticipate any stress on profitability from manufacturing contracts as the revenue composition shifts.",
+    "citations": [
+     {
+      "doc": "d1",
+      "page": 6,
+      "quote": "And the EBITDA margin, we have always maintained around 30%, 31%, and it will be maintained."
+     },
+     {
+      "doc": "d1",
+      "page": 15,
+      "quote": "So that, we don't feel -- and there will not be any stress on the profitability from the manufacturing contract."
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d1",
+      "title": "Q4 FY26 earnings call transcript",
+      "period": "Q4 FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/344500e7-2fff-4cc6-a792-c4693e0340f6.pdf"
+     }
+    ]
+   },
+   "What risks did they mention?": {
+    "question": "What risks did they mention?",
+    "answer": "The excerpts mention health and safety risks, as well as risks monitored by the Risk Management Committee, including Financial, Operational, ESG, Cyber Security, and Business Continuity Plan risks.",
+    "citations": [
+     {
+      "doc": "d2",
+      "page": 122,
+      "quote": "Health and Safety Risk Since, health & safety issues may affect operational efficiency, it has been identified as risk."
+     },
+     {
+      "doc": "d2",
+      "page": 41,
+      "quote": "Financial, Operational, ESG, Cyber Security and Business Continuity Plan, etc."
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d2",
+      "title": "Annual report FY26",
+      "period": "FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/3acba06e-38a8-4dd8-8524-1875087acd5b.pdf"
+     }
+    ]
+   },
+   "What is their capex plan?": {
+    "question": "What is their capex plan?",
+    "answer": null,
+    "citations": [],
+    "passages": [],
+    "status": "not_found",
+    "note": "Not found in the documents.",
+    "documents": []
+   }
+  },
+  "NAUKRI": {
+   "What did they say about margins?": {
+    "question": "What did they say about margins?",
+    "answer": "The company noted an improvement in their Jobseeker business margins, stating that their EBITDA margin has increased from 35-40% to close to 60-63% in the quarter. Additionally, investments in Job Hai are acting as a drag on recruitment margins by roughly Rs. 15-20 crores a quarter, which could potentially add to overall margins once it breaks even.",
+    "citations": [
+     {
+      "doc": "d3",
+      "page": 13,
+      "quote": "We used to operate at an EBITDA margin of 35-40% till about a year back. Now our operating margin in that business, EBITDA margin is close to 60%, 63% in the quarter."
+     },
+     {
+      "doc": "d4",
+      "page": 16,
+      "quote": "Will it be fair to say that the drag on your margins, the recruitment margins, is roughly around Rs.15-20 crores a quarter because of Job Hai investments that you're doing right now? Potentially, as and when Job Hai breakseven, this could add to your overall margins."
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d3",
+      "title": "Q1 FY27 earnings call transcript",
+      "period": "Q1 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9d1f5c76-a45b-47ae-9339-94dcd6f7468a.pdf"
+     },
+     {
+      "id": "d4",
+      "title": "Q2 FY27 earnings call transcript",
+      "period": "Q2 FY27",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ba48b19b-df01-4d0e-a769-564a6d0f2d62.pdf"
+     }
+    ]
+   },
+   "What risks did they mention?": {
+    "question": "What risks did they mention?",
+    "answer": "The company is exposed to market risk, which includes foreign exchange rate risk, interest rate risk, and the market value of investments. Additionally, they face a risk concerning whether companies might renegotiate subscription pricing if AI reduces the need for resume access.",
+    "citations": [
+     {
+      "doc": "d5",
+      "page": 230,
+      "quote": "Market risk is the risk arising from changes in market prices - such as foreign exchange rates and interest rates - will affect the Group's income or the value of its holdings of financial instruments."
+     },
+     {
+      "doc": "d5",
+      "page": 230,
+      "quote": "The Group is exposed to market risk primarily related to foreign exchange rate risk, interest rate risk and the market value of the investments."
+     },
+     {
+      "doc": "d1",
+      "page": 17,
+      "quote": "Assuming tomorrow, because of AI, the access required by the companies reduces meaningfully. Is there a possibility that the companies will also want to renegotiate on the pricing of the subscriptions that they pay for?"
+     }
+    ],
+    "passages": [],
+    "status": "answered",
+    "note": "Answered from the documents. Every quote is word for word from the page shown.",
+    "documents": [
+     {
+      "id": "d1",
+      "title": "Q3 FY26 earnings call transcript",
+      "period": "Q3 FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a195232e-629e-4049-92ae-029080af0ee1.pdf"
+     },
+     {
+      "id": "d5",
+      "title": "Annual report FY26",
+      "period": "FY26",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4da0b5a8-d981-447c-82fe-a52fb4f5277f.pdf"
+     }
+    ]
+   },
+   "What is their capex plan?": {
+    "question": "What is their capex plan?",
+    "answer": null,
+    "citations": [],
+    "passages": [],
+    "status": "not_found",
+    "note": "Not found in the documents.",
+    "documents": []
+   }
+  }
+ }
+}

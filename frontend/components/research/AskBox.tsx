@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadAskSnapshot, presetQuestions, useDemoMode, type AskSnapshot } from "@/lib/demo";
 import { askDocuments } from "@/lib/researchApi";
+import { dateLabel } from "@/lib/research";
 import { pageLink, type AskResult } from "@/lib/research";
 
 const MAX = 300;
@@ -9,7 +11,8 @@ const MAX = 300;
 type View =
   | { kind: "idle" }
   | { kind: "asking" }
-  | { kind: "result"; result: AskResult }
+  | { kind: "result"; result: AskResult; fromSnapshot: boolean }
+  | { kind: "needs-live" }
   | { kind: "refused"; message: string }
   | { kind: "asleep" };
 
@@ -58,13 +61,35 @@ function Result({ result }: { result: AskResult }) {
 export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: string[] }) {
   const [question, setQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
+  const demo = useDemoMode();
+  const [snap, setSnap] = useState<AskSnapshot | null>(null);
+  const [toast, setToast] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadAskSnapshot().then((loaded) => !cancelled && setSnap(loaded));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(false), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const captured = presetQuestions(snap, symbol);
+  const chips = captured.length > 0 ? captured : suggestions;
 
   async function submit(text: string) {
     const q = text.trim();
     if (q.length < 4) return setView({ kind: "refused", message: "Ask a full question, for example “What did management say about capex?”" });
     setView({ kind: "asking" });
-    const outcome = await askDocuments(symbol, q);
-    if (outcome.kind === "result") setView({ kind: "result", result: outcome.result });
+    const outcome = await askDocuments(symbol, q, demo);
+    if (outcome.kind === "result") {
+      setView({ kind: "result", result: outcome.result, fromSnapshot: Boolean(outcome.fromSnapshot) });
+      if (outcome.fromSnapshot && !demo) setToast(true); // live mode could not reach the engine and fell back to the capture
+    } else if (outcome.kind === "needs-live") setView({ kind: "needs-live" });
     else if (outcome.kind === "refused") setView({ kind: "refused", message: outcome.message });
     else setView({ kind: "asleep" });
   }
@@ -105,7 +130,7 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
       </form>
 
       <ul className="mt-3 flex flex-wrap gap-2">
-        {suggestions.map((s) => (
+        {chips.map((s) => (
           <li key={s}>
             <button
               type="button"
@@ -123,6 +148,14 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
 
       <div className="mt-4" aria-live="polite">
         {view.kind === "result" && <Result result={view.result} />}
+        {view.kind === "result" && view.fromSnapshot && snap && (
+          <p className="mt-3 text-xs leading-5 text-ink-faint">Captured answer from {dateLabel(snap.capturedAt)}, read from the same filings.</p>
+        )}
+        {view.kind === "needs-live" && (
+          <p role="status" className="text-sm leading-6 text-ink-soft">
+            Custom questions need live mode — try one of these.
+          </p>
+        )}
         {view.kind === "refused" && (
           <p role="alert" className="text-sm leading-6 text-watch">
             {view.message}
@@ -134,6 +167,13 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
           </p>
         )}
       </div>
+      {toast && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 mx-auto max-w-[430px] px-5">
+          <p role="status" className="rounded-xl bg-ink px-4 py-3 text-sm text-page shadow-lg">
+            Live data unavailable — showing demo snapshot
+          </p>
+        </div>
+      )}
     </section>
   );
 }

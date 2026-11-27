@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-16T06:05:39+05:30",
+  "generated_at": "2026-11-27T13:13:29+05:30",
   "item_days": 14,
   "companies": 18,
   "research_companies": 4,
@@ -10,13 +10,13 @@
   },
   "cards": {
     "results": {
-      "ok": 3,
-      "partial": 1,
-      "failed": 1
+      "ok": 1,
+      "partial": 0,
+      "failed": 0
     },
     "management": {
-      "ok": 4,
-      "partial": 0,
+      "ok": 2,
+      "partial": 2,
       "failed": 0
     }
   },

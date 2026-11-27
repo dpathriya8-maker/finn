@@ -53,7 +53,7 @@ def main() -> int:
             tab.js(SET_VALUE_JS)
 
         # 0. a clean first visit
-        go("/", 1.0)
+        go("/?live=1", 1.0)
         tab.js("try { localStorage.clear(); } catch (e) {} true")
 
         print("Step 1: Brief, the Kaynes results card")
