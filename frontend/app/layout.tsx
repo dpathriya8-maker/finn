@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/BottomNav";
 import { FinnMark } from "@/components/FinnMark";
+import { Onboarding } from "@/components/Onboarding";
 import { PlanHost } from "@/components/PlanHost";
 import { StatusPill } from "@/components/StatusPill";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <main className="min-w-0 flex-1 px-5 pb-8">{children}</main>
           <BottomNav />
           <PlanHost />
+          <Onboarding />
         </div>
       </body>
     </html>

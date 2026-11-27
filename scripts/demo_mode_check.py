@@ -58,15 +58,14 @@ def main() -> int:
 
         print("Cold load, Brief")
         tab.call("Page.navigate", url="about:blank")
-        tab.js("try { sessionStorage.clear(); localStorage.clear(); } catch (e) {} true")
+        tab.js("try { sessionStorage.clear(); localStorage.clear(); localStorage.setItem('finn.onboarded.v1', '1'); } catch (e) {} true")
         started = go("/")
         found = wait_for(tab, "document.querySelectorAll('article').length > 0", 15)
         took = time.time() - started
         record(f"the first cards are on screen in under 2 s ({took:.2f} s)", found and took < 2.0, f"{took:.2f}s")
         time.sleep(1)
-        pill = tab.js("(() => { const p = document.querySelector('header [role=status]'); if (!p) return null; const r = p.getBoundingClientRect(); return {text: p.textContent.trim(), h: r.height, right: r.right, bottom: r.bottom}; })()")
-        record("the header pill says Demo snapshot with the data's own date", pill and pill["text"].startswith("Demo snapshot · as of "), str(pill))
-        record("the pill fits in the header (390 px wide, under 60 px from the top)", pill and pill["right"] <= 390 and pill["bottom"] < 60, str(pill))
+        record("no header pill in demo mode", not tab.js("!!document.querySelector('header [role=status]')"))
+        record("the Kaynes results card is on the first screen of the Brief (default demo window)", tab.js("[...document.querySelectorAll('article')].some(x => x.textContent.includes('Kaynes') && /result/i.test(x.textContent))"))
         record("no 'Waking up' or 'Engine offline' anywhere", not tab.js("/Waking up|Engine offline|Engine not configured|Checking engine/.test(document.body.textContent)"))
         record("no sideways scroll", tab.js("document.documentElement.scrollWidth <= 390"))
         if shots:
@@ -82,7 +81,7 @@ def main() -> int:
         tab.js("""(() => { const a = [...document.querySelectorAll('article')].find(x => x.textContent.includes('Kaynes') && /result/i.test(x.textContent));
           if (a) a.querySelector('button[aria-expanded]')?.click(); })()""")
         record("a results card (14-day window) shows Revenue, EBITDA, PBT, PAT with QoQ and YoY", wait_for(tab, "['Revenue','EBITDA','PBT','PAT','QoQ','YoY'].every(w => document.body.textContent.includes(w))", 4))
-        tab.js("localStorage.clear(); true")
+        tab.js("localStorage.clear(); localStorage.setItem('finn.onboarded.v1', '1'); true")
 
         print("Alerts")
         go("/alerts")

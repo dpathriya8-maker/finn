@@ -30,6 +30,8 @@ import {
 import { priceView } from "@/lib/prices";
 import type { ResearchIndex } from "@/lib/research";
 import { nameInitials, setProfileName, useProfileName } from "@/lib/profile";
+import { CASE_URL } from "@/lib/links";
+import { restartOnboarding } from "@/lib/onboarding";
 import { backToFree, openUpgrade, requirePro, usePlan } from "@/lib/plan";
 import { resetSettings, setAlertCategory, setMuted, updateSettings, useSettings } from "@/lib/settings";
 import type { AppConfig, Brief } from "@/lib/types";
@@ -38,6 +40,14 @@ import { useJson } from "@/lib/useJson";
 function Card({ children }: { children: ReactNode }) {
   return <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">{children}</div>;
 }
+
+const WHY_FINN = [
+  "Only what changed in your stocks",
+  "Risks first",
+  "Every number links its source",
+  "Your thresholds, your control",
+  "A feed that ends",
+];
 
 function PlansRow() {
   const plan = usePlan();
@@ -484,6 +494,23 @@ export function YouScreen() {
             ✓
           </span>
         </div>
+      </Section>
+
+      <Section id="why" title="Why FINN" hint="Five things it does.">
+        <ul className="mt-3 space-y-2">
+          {WHY_FINN.map((line) => (
+            <li key={line} className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-medium">
+              {line}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs leading-5 text-ink-faint">FINN shares factual information from company filings. It does not give buy/sell recommendations.</p>
+        <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface text-sm font-medium">
+          Read the case
+        </a>
+        <button type="button" onClick={() => { restartOnboarding(); }} className="mt-2 min-h-11 w-full rounded-full border border-line bg-surface text-sm font-medium">
+          Restart onboarding
+        </button>
       </Section>
 
       <Section id="how" title="How FINN works" hint="Three rules it keeps.">
