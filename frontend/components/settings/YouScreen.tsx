@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PlanBadge } from "@/components/PlanBadge";
 import { RangeSetting, SwitchRow } from "@/components/settings/controls";
 import { PersonIcon } from "@/components/ui/Icons";
 import { filingAlerts, signalAlerts } from "@/lib/alerts";
@@ -10,7 +11,7 @@ import { avatarClass } from "@/lib/headline";
 import { useInvested } from "@/lib/invested";
 import { CASE_URL } from "@/lib/links";
 import { restartOnboarding } from "@/lib/onboarding";
-import { backToFree, FREE_INVESTED_LIMIT, openUpgrade, requirePro, usePlan } from "@/lib/plan";
+import { backToFree, LIMITS, openUpgrade, requireCustomLines, usePlan, type Tier } from "@/lib/plan";
 import { usePortfolioBrief } from "@/lib/portfolio";
 import { nameInitials, setProfileName, useProfileName } from "@/lib/profile";
 import { setAlertCategory, setLine, updateSettings, useSettings } from "@/lib/settings";
@@ -23,7 +24,7 @@ const WHY_LINES = ["Only what changed in your stocks", "Risks first", "Every num
  * Who you are, without an account: an initials circle, an optional name and the plan. The name lives in this browser only. The
  * field keeps its own draft while you type (so a space between two words survives), and saves the tidied name as you go.
  */
-function Profile({ plan }: { plan: string }) {
+function Profile({ tier }: { tier: Tier }) {
   const name = useProfileName();
   const [draft, setDraft] = useState<string | null>(null);
   const shown = draft ?? name;
@@ -39,9 +40,7 @@ function Profile({ plan }: { plan: string }) {
           <label htmlFor="your-name" className="text-sm font-medium">
             Your name
           </label>
-          <span className="rounded-full bg-neutral-bg px-2 py-0.5 text-xs font-semibold text-ink-soft" data-testid="plan-badge">
-            {plan}
-          </span>
+          <PlanBadge tier={tier} />
         </div>
         <input
           id="your-name"
@@ -99,7 +98,7 @@ function AlertLines() {
       </div>
       <h3 className="mt-4 flex items-baseline gap-2 text-sm font-semibold">
         Your own values
-        {!plan.pro && <span className="rounded-full bg-neutral-bg px-1.5 py-0.5 text-xs font-medium text-ink-soft">Pro</span>}
+        {!LIMITS[plan.tier].customLines && <span className="rounded-full bg-teal-bg px-1.5 py-0.5 text-xs font-medium text-teal">Plus</span>}
       </h3>
       <div className="card mt-2 divide-y divide-divider">
         <RangeSetting
@@ -112,7 +111,7 @@ function AlertLines() {
           value={settings.priceMovePct}
           defaultValue={config.defaults.price_move_pct}
           hint={`Alert when a stock closes more than ${settings.priceMovePct}% up or down on the day.`}
-          onChange={(priceMovePct) => requirePro() && updateSettings({ priceMovePct })}
+          onChange={(priceMovePct) => requireCustomLines() && updateSettings({ priceMovePct })}
         />
         <RangeSetting
           id="volume-multiple"
@@ -124,7 +123,7 @@ function AlertLines() {
           value={settings.volumeMultiple}
           defaultValue={config.defaults.volume_multiple}
           hint={`Alert when more than ${settings.volumeMultiple} times the usual number of shares trade.`}
-          onChange={(volumeMultiple) => requirePro() && updateSettings({ volumeMultiple })}
+          onChange={(volumeMultiple) => requireCustomLines() && updateSettings({ volumeMultiple })}
         />
       </div>
       <details className="card mt-2">
@@ -149,26 +148,26 @@ export function YouScreen() {
   const holdings = useInvested();
   const plan = usePlan();
   const count = Object.keys(holdings).length;
-  const planName = plan.pro ? "Pro (demo)" : "Free";
+  const limit = LIMITS[plan.tier].stocks;
+  const planName = `${LIMITS[plan.tier].name}${plan.trialEnds ? " trial" : plan.student ? " student" : ""}${plan.tier === "free" ? "" : " (demo)"}`;
 
   return (
     <div>
-      <Profile plan={planName} />
+      <Profile tier={plan.tier} />
 
-      <section aria-label="Your plan" className="card mt-3 flex min-h-14 items-center justify-between gap-3 px-4 py-3">
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold">{planName} plan</span>
-          <span className="block text-xs text-ink-faint">{plan.pro ? `${count} holdings` : `${count} of ${FREE_INVESTED_LIMIT} holdings`}</span>
-        </span>
-        {plan.pro ? (
-          <button type="button" onClick={backToFree} className="btn-secondary shrink-0">
-            Back to Free
+      <section aria-label="Your plan" className="card mt-3 px-4 py-3">
+        <p className="text-sm font-semibold">{planName} plan</p>
+        <p className="text-xs text-ink-faint">{Number.isFinite(limit) ? `${count} of ${limit} holdings` : `${count} holdings · unlimited (fair use)`}</p>
+        <div className="mt-2 flex gap-2">
+          <button type="button" onClick={() => openUpgrade("plans")} className="btn-primary flex-1">
+            {plan.tier === "pro" ? "See plans" : "Upgrade"}
           </button>
-        ) : (
-          <button type="button" onClick={() => openUpgrade("plans")} className="btn-primary shrink-0">
-            Upgrade
-          </button>
-        )}
+          {plan.tier !== "free" && (
+            <button type="button" onClick={backToFree} className="btn-secondary flex-1">
+              Back to Free
+            </button>
+          )}
+        </div>
       </section>
 
       <LinkRow href="/settings/investments" title="My investments" hint={count > 0 ? `${count} ${count === 1 ? "company" : "companies"} added` : "Add the companies you hold"} />

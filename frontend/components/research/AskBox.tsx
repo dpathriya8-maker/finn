@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { loadAskSnapshot, presetQuestions, useDemoMode, type AskSnapshot } from "@/lib/demo";
+import { canAsk, countQuestion, LIMITS, usePlan } from "@/lib/plan";
 import { askDocuments } from "@/lib/researchApi";
 import { dateLabel } from "@/lib/research";
 import { pageLink, type AskResult } from "@/lib/research";
@@ -62,6 +63,8 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
   const [question, setQuestion] = useState("");
   const [view, setView] = useState<View>({ kind: "idle" });
   const demo = useDemoMode();
+  const plan = usePlan();
+  const daily = LIMITS[plan.tier].questions;
   const [snap, setSnap] = useState<AskSnapshot | null>(null);
   const [toast, setToast] = useState(false);
 
@@ -84,9 +87,11 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
   async function submit(text: string) {
     const q = text.trim();
     if (q.length < 4) return setView({ kind: "refused", message: "Ask a full question, for example “What did management say about capex?”" });
+    if (!canAsk()) return; // today's questions are used up: the plans sheet opens instead
     setView({ kind: "asking" });
     const outcome = await askDocuments(symbol, q, demo);
     if (outcome.kind === "result") {
+      countQuestion();
       setView({ kind: "result", result: outcome.result, fromSnapshot: Boolean(outcome.fromSnapshot) });
       if (outcome.fromSnapshot && !demo) setToast(true); // live mode could not reach the engine and fell back to the capture
     } else if (outcome.kind === "needs-live") setView({ kind: "needs-live" });
@@ -123,6 +128,7 @@ export function AskBox({ symbol, suggestions }: { symbol: string; suggestions: s
           <span>
             {question.length}/{MAX}
           </span>
+          {Number.isFinite(daily) && <span>{Math.max(0, daily - plan.asked)} of {daily} questions left today</span>}
         </div>
         <button type="submit" disabled={view.kind === "asking"} className="btn-primary mt-2 min-h-12 w-full">
           {view.kind === "asking" ? "Searching the filings…" : "Ask"}

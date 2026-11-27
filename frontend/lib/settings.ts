@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useDemoMode } from "@/lib/demo";
-import { usePlan } from "@/lib/plan";
+import { LIMITS, usePlan } from "@/lib/plan";
 import type { AppConfig } from "@/lib/types";
 
 /** Demo mode only: the window a reader sees until they choose one, wide enough for the captured filings (the newest is two weeks old). */
@@ -18,7 +18,7 @@ export type Overrides = {
   mutedSymbols?: string[];
   /** category id -> alert on or off, only where the user differs from the default */
   alertCategories?: Record<string, boolean>;
-  /** The default lines the reader switched off. Free readers may do this; custom values need Pro. */
+  /** The default lines the reader switched off. Free readers may do this; custom values need Plus or Pro. */
   linesOff?: Line[];
 };
 
@@ -157,7 +157,7 @@ export function setLine(line: Line, on: boolean): void {
 export function useSettings(config: AppConfig | null): Settings {
   const raw = useSyncExternalStore(subscribe, readRaw, () => EMPTY);
   const demo = useDemoMode();
-  const { pro } = usePlan();
+  const pro = LIMITS[usePlan().tier].customLines;
   return useMemo(() => {
     const s = resolveSettings(parseOverrides(raw), config, pro);
     return demo && !s.windowChosen ? { ...s, windowHours: DEMO_WINDOW_HOURS } : s;

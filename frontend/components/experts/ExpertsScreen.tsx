@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { avatarClass } from "@/lib/headline";
-import { ANNOUNCEMENTS, DISCLAIMER, EXPERTS, initials, SEBI_BADGE, SLOTS, type Expert } from "@/lib/experts";
+import { ANNOUNCEMENTS, DISCLAIMER, EXPERTS, initials, REVIEW_NOTE, SEBI_BADGE, SLOTS, type Expert } from "@/lib/experts";
+import { LIMITS, NO_PAYMENT, openUpgrade, sessionsLeft, TOPUPS, usePlan, spendSession } from "@/lib/plan";
 
 function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => void }) {
   return (
@@ -42,7 +43,7 @@ function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => 
       </dl>
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="text-sm text-ink-soft">
-          <span className="font-semibold text-ink">₹{expert.price15}</span> / 15 min · <span className="font-semibold text-ink">₹{expert.price30}</span> / 30 min
+          <span className="font-semibold text-ink">{TOPUPS[expert.kind].price}</span> / {TOPUPS[expert.kind].minutes} min
         </p>
         <button type="button" onClick={() => onBook(expert)} className="btn-primary shrink-0">
           Book
@@ -53,15 +54,27 @@ function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => 
 }
 
 function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () => void }) {
-  const [length, setLength] = useState<15 | 30>(15);
+  const plan = usePlan();
   const [slot, setSlot] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ note: string; minutes: number } | null>(null);
+  const kind = expert?.kind ?? "explain";
+  const left = expert ? sessionsLeft(kind) : 0;
+  const minutes = left > 0 && kind === "explain" ? LIMITS[plan.tier].explainMinutes : TOPUPS[kind].minutes;
 
   function close() {
-    setDone(false);
+    setDone(null);
     setSlot(null);
-    setLength(15);
     onClose();
+  }
+
+  function confirm() {
+    if (left > 0) {
+      spendSession(kind);
+      setDone({ note: "Used 1 session from your plan.", minutes });
+    } else {
+      // Beyond the plan's credits: the plans sheet opens, with the single session on it.
+      openUpgrade("booking", { kind, run: () => setDone({ note: `Single session ${TOPUPS[kind].price}.`, minutes }) });
+    }
   }
 
   return (
@@ -70,28 +83,20 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
         (done ? (
           <div role="status">
             <p className="text-sm leading-6 text-ink-soft">
-              Booked (demo) — no payment taken. {expert.name}, {length} minutes, {slot}.
+              Booked {NO_PAYMENT}. {expert.name}, {done.minutes} minutes, {slot}. {done.note}
             </p>
+            {kind === "review" && <p className="mt-2 text-xs leading-5 text-ink-faint">{REVIEW_NOTE}</p>}
             <button type="button" onClick={close} className="btn-secondary mt-4 w-full">
               Done
             </button>
           </div>
         ) : (
           <div>
-            <div role="radiogroup" aria-label="Session length" className="grid grid-cols-2 gap-1 rounded-full bg-line p-1">
-              {([15, 30] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="radio"
-                  aria-checked={length === m}
-                  onClick={() => setLength(m)}
-                  className={`min-h-11 rounded-full text-sm font-medium ${length === m ? "bg-surface font-semibold text-accent shadow-card" : "text-ink-soft"}`}
-                >
-                  {m} min · ₹{m === 15 ? expert.price15 : expert.price30}
-                </button>
-              ))}
-            </div>
+            <p className="rounded-button bg-muted px-3 py-2 text-sm text-ink-soft" data-testid="session-cost">
+              {TOPUPS[kind].label}, {minutes} min ·{" "}
+              <span className="font-semibold text-ink">{left > 0 ? `included in your plan (${left} left, they roll over)` : TOPUPS[kind].price}</span>
+            </p>
+            {kind === "review" && <p className="mt-2 text-xs leading-5 text-ink-faint">{REVIEW_NOTE}</p>}
             <p className="mt-4 text-xs font-medium text-ink-faint">Pick a slot</p>
             <ul className="mt-2 grid grid-cols-1 gap-2" aria-label="Slots">
               {SLOTS.map((s) => (
@@ -107,12 +112,7 @@ function BookingSheet({ expert, onClose }: { expert: Expert | null; onClose: () 
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              disabled={!slot}
-              onClick={() => setDone(true)}
-              className="btn-primary mt-4 w-full"
-            >
+            <button type="button" disabled={!slot} onClick={confirm} className="btn-primary mt-4 w-full">
               Confirm booking
             </button>
             <p className="mt-2 text-center text-xs text-ink-faint">Demo only. No payment is taken.</p>
@@ -162,7 +162,7 @@ export function ExpertsScreen() {
         <h2 id="review-title" className="text-heading font-semibold tracking-tight">
           Portfolio Review
         </h2>
-        <p className="mt-0.5 text-xs leading-5 text-ink-faint">SEBI-registered advisers only.</p>
+        <p className="mt-0.5 text-xs leading-5 text-ink-faint">{REVIEW_NOTE}</p>
         <ul className="mt-3 space-y-3">
           {review.map((e) => (
             <Card key={e.id} expert={e} onBook={setBooking} />

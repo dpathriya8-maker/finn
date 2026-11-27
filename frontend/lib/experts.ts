@@ -6,13 +6,10 @@ export type Expert = {
   id: string;
   kind: "explain" | "review";
   name: string;
-  /** Explain experts: the degree. Review experts: the registration line. */
+  /** Explain experts: the degree. Review experts: the registration line. A session's price is by kind: TOPUPS in lib/plan. */
   credential: string;
   years: number;
   sessions: number;
-  /** Rupees for a 15-minute and a 30-minute session. */
-  price15: number;
-  price30: number;
   response: string;
   about: string;
 };
@@ -27,8 +24,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "M.Com, CFA Level III candidate",
     years: 8,
     sessions: 412,
-    price15: 149,
-    price30: 249,
     response: "Replies within 2 hours",
     about: "Explains quarterly results, concall language and what a filing type means.",
   },
@@ -39,8 +34,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "CA, B.Com",
     years: 11,
     sessions: 689,
-    price15: 199,
-    price30: 349,
     response: "Replies within 1 hour",
     about: "Explains balance sheets, cash flow and accounting terms in plain words.",
   },
@@ -51,8 +44,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "MBA Finance",
     years: 5,
     sessions: 203,
-    price15: 99,
-    price30: 179,
     response: "Replies within 4 hours",
     about: "Explains management changes, credit ratings and fund-raise filings.",
   },
@@ -63,8 +54,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "Registered Investment Adviser",
     years: 14,
     sessions: 931,
-    price15: 499,
-    price30: 899,
     response: "Replies within 1 day",
     about: "Reviews how your holdings are spread across sectors and what that means for risk.",
   },
@@ -75,8 +64,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "Registered Investment Adviser",
     years: 9,
     sessions: 540,
-    price15: 399,
-    price30: 749,
     response: "Replies within 1 day",
     about: "Reviews a portfolio against your goals and time horizon.",
   },
@@ -87,8 +74,6 @@ export const EXPERTS: readonly Expert[] = [
     credential: "Registered Investment Adviser",
     years: 12,
     sessions: 777,
-    price15: 599,
-    price30: 999,
     response: "Replies within 2 days",
     about: "Reviews long-term plans, tax-aware planning and rebalancing questions.",
   },
@@ -103,6 +88,8 @@ export const ANNOUNCEMENTS: readonly Announcement[] = [
 ];
 
 export const SLOTS = ["Tomorrow, 10:00 am", "Tomorrow, 6:30 pm", "Saturday, 11:00 am", "Saturday, 4:00 pm", "Sunday, 10:30 am"] as const;
+
+export const REVIEW_NOTE = "Delivered by SEBI-registered investment advisers under their own agreement with you.";
 
 export const DISCLAIMER = "Experts explain information. Stockwise does not give investment advice. Views on a portfolio come only from SEBI-registered advisers.";
 
