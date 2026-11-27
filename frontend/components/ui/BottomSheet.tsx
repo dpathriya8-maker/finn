@@ -25,8 +25,8 @@ export function BottomSheet({ open, onClose, title, children }: { open: boolean;
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-panel relative w-full max-w-md rounded-t-3xl bg-surface px-5 pb-8 pt-4 shadow-xl">
+      <div className="absolute inset-0 bg-scrim" onClick={onClose} aria-hidden="true" />
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-panel relative w-full max-w-md max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-card bg-surface px-4 pb-8 pt-4 shadow-card">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" aria-hidden="true" />
         <div className="flex items-center justify-between gap-3">
           <h2 id={titleId} className="text-base font-semibold">

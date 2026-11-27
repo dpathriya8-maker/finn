@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { WindowPicker } from "@/components/brief/WindowPicker";
 import { RangeSetting, SwitchRow } from "@/components/settings/controls";
+import { ThemePicker } from "@/components/settings/ThemePicker";
 import Link from "next/link";
 import { PersonIcon } from "@/components/ui/Icons";
 import { filingAlerts, signalAlerts } from "@/lib/alerts";
@@ -432,7 +433,13 @@ export function YouScreen() {
       </Section>
 
       <Section id="preferences" title="Preferences" hint="You decide what is worth your attention. Changes apply at once.">
-        <h3 className="mt-4 text-sm font-semibold">Time window</h3>
+        <h3 className="mt-4 text-sm font-semibold">Theme</h3>
+        <p className="mt-0.5 text-xs text-ink-faint">Light or dark. Kept on this phone.</p>
+        <div className="mt-3">
+          <ThemePicker />
+        </div>
+
+        <h3 className="mt-7 text-sm font-semibold">Time window</h3>
         <p className="mt-0.5 text-xs text-ink-faint">How far back the Brief and Alerts look. The same window on both.</p>
         <div className="mt-3">
           <WindowPicker value={settings.windowHours} onChange={(windowHours) => updateSettings({ windowHours })} />

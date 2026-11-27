@@ -6,6 +6,8 @@ import { FinnMark } from "@/components/FinnMark";
 import { Onboarding } from "@/components/Onboarding";
 import { PlanHost } from "@/components/PlanHost";
 import { StatusPill } from "@/components/StatusPill";
+import { ThemeSync } from "@/components/ThemeSync";
+import { BAR_COLOUR, THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,8 +28,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1f2e" },
+    { media: "(prefers-color-scheme: light)", color: BAR_COLOUR.light },
+    { media: "(prefers-color-scheme: dark)", color: BAR_COLOUR.dark },
   ],
 };
 
@@ -37,8 +39,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   preload("/data/brief.json", { as: "fetch", crossOrigin: "anonymous" });
   preload("/data/config.json", { as: "fetch", crossOrigin: "anonymous" });
   return (
-    <html lang="en">
+    // The script sets data-theme on <html> before the first paint, so React is told to accept what it finds there.
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
+        <ThemeSync />
         {/* Phone-sized column, centred on wider screens. The header and the nav stay mounted as you move
             between tabs, so the engine status is not re-checked on every tap. It is `relative` and clips sideways overflow:
             nothing inside can widen the page, and the nav below is a child of this same column (sticky, not fixed), so
