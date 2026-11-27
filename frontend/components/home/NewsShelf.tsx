@@ -22,7 +22,7 @@ export function NewsShelf() {
 
   return (
     <div data-testid="news-section">
-      <Shelf title="From what you follow" hint="Headlines from a public news feed" tint="bg-tint-follow" seeAll="/filings?show=news">
+      <Shelf title="From what you follow" hint="Headlines from a public news feed" tint="tint-follow" seeAll="/filings?show=news">
         {matched.slice(0, SHELF_MAX).map((item) => {
           const because = becauseNames(item, follow, news, invested);
           const company = item.tags.find((t) => t.kind === "company");

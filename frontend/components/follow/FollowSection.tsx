@@ -63,7 +63,7 @@ function Search({ brief, follow }: { brief: Brief; follow: Follow }) {
         className="min-h-11 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-base placeholder:text-ink-faint"
       />
       {typing && (
-        <ul id={listId} className="mt-2 divide-y divide-line overflow-hidden card" data-testid="suggestions">
+        <ul id={listId} className="mt-2 divide-y divide-divider overflow-hidden card" data-testid="suggestions">
           {results.map((s) => {
             const on = isFollowed(follow, s.kind, s.id);
             return (

@@ -25,6 +25,11 @@ export function categoryShelf(groups: Groups, category: string): CompanyGroup[] 
   return riskFirst(groupByCompany([...groups.high, ...groups.medium, ...groups.low].filter((item) => item.category === category)));
 }
 
+/** The Results shelf: results that are not already under Needs attention, so a risky result is shown once. */
+export function resultsShelf(groups: Groups): CompanyGroup[] {
+  return categoryShelf({ ...groups, high: [] }, "results");
+}
+
 /** The filings the shelves do not show: material but not urgent, and lower priority (results have their own shelf). */
 export function leftOver(groups: Groups): { worth: Item[]; low: Item[] } {
   const other = (item: Item) => item.category !== "results";

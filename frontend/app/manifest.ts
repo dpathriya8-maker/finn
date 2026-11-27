@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BAR_COLOUR } from "@/lib/themeBoot";
+import { BAR_COLOUR } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: BAR_COLOUR.light,
-    theme_color: BAR_COLOUR.light,
+    background_color: BAR_COLOUR,
+    theme_color: BAR_COLOUR,
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

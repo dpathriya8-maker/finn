@@ -342,7 +342,7 @@ def main() -> int:
     args = parser.parse_args()
     load_scenarios()
     only = {k for k in args.only.split(",") if k} or None
-    themes = [False] if args.light_only else [False, True]
+    themes = [False]  # light only: the app has no dark mode
     run = run_scenarios(args.base, only, args.shots, [int(w) for w in args.widths.split(",")], themes, args.ignore)
     failed = [r for r in run.results if not r.ok]
     print(f"\n{len(run.results) - len(failed)} of {len(run.results)} checks passed")

@@ -83,7 +83,7 @@ export function Onboarding() {
               Three lines are on
             </h1>
             <p className="mt-1 text-sm leading-6 text-ink-soft">You hear about a stock when one of these is crossed. You can change them later in You.</p>
-            <ul className="mt-5 divide-y divide-line card" aria-label="Default lines">
+            <ul className="mt-5 divide-y divide-divider card" aria-label="Default lines">
               {lines.map((l) => (
                 <li key={l} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 text-sm font-medium">
                   <span className="min-w-0">{l}</span>

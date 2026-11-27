@@ -77,12 +77,12 @@ export function HomeFeed({ feed }: { feed: ReturnType<typeof useHomeFeed> }) {
       )}
 
       {attention.length > 0 && (
-        <Shelf title="Needs attention" count={filings(attention)} hint="Risks and the biggest filings first" tint="bg-tint-attention" seeAll="/filings?show=attention">
+        <Shelf title="Needs attention" count={filings(attention)} hint="Risks and the biggest filings first" tint="tint-attention" seeAll="/filings?show=attention">
           {cards("attention", attention)}
         </Shelf>
       )}
       {results.length > 0 && (
-        <Shelf title="Results" count={filings(results)} hint="Quarterly numbers, from the filing" tint="bg-tint-results" seeAll="/filings?show=results">
+        <Shelf title="Results" count={filings(results)} hint="Quarterly numbers, from the filing" tint="tint-results" seeAll="/filings?show=results">
           {cards("results", results)}
         </Shelf>
       )}

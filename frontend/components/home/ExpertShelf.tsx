@@ -7,7 +7,7 @@ import { SHELF_MAX } from "@/lib/home";
 /** The way into "Explain my alert", then the experts' sample announcements. Everything here is labelled as a sample. */
 export function ExpertShelf() {
   return (
-    <Shelf title="Experts" hint="Sample profiles. Demo booking, no payment" tint="bg-tint-experts" seeAll="/experts">
+    <Shelf title="Experts" hint="Sample profiles. Demo booking, no payment" tint="tint-experts" seeAll="/experts">
       {[
         <Link key="explain" href="/experts#explain" className="card flex h-full min-w-0 flex-col p-3">
           <span className="block text-name font-medium">Explain my alert</span>

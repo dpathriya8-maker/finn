@@ -268,7 +268,7 @@ function Documents({ record }: { record: ResearchRecord }) {
       <h2 id="docs-title" className="text-sm font-semibold">
         The documents read
       </h2>
-      <ul className="mt-2 divide-y divide-line card">
+      <ul className="mt-2 divide-y divide-divider card">
         {record.documents.map((d) => (
           <li key={d.id} className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="min-w-0">

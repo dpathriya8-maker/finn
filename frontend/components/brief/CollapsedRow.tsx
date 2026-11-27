@@ -40,7 +40,7 @@ export function CollapsedRow({
         <Chevron open={open} />
       </button>
       {open && (
-        <ul id={listId} className="divide-y divide-line border-t border-line">
+        <ul id={listId} className="divide-y divide-divider border-t border-line">
           {items.map((item) => (
             <CollapsedItem key={item.id} item={item} referenceIso={referenceIso} />
           ))}

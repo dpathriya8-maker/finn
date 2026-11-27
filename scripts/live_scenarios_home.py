@@ -61,26 +61,3 @@ def define(scenario) -> None:
     scenario("following", "/settings/following", setup=[FOLLOW], shot_name="following")
     scenario("plans", "/settings", steps=["window.__byText('button', 'See plans').click()"], shot_name=None)
     scenario("onboarding", "/", init=["localStorage.removeItem('finn.onboarded.v1')"], wait=4)
-    scenario(
-        "theme-switch",
-        "/settings",
-        wait=4,
-        contrast=False,
-        checks=[
-            (
-                "Dark is applied at once and remembered, and Light switches back",
-                later(
-                    "(() => { window.__byText('[role=radiogroup][aria-label=Theme] button', 'Dark').click(); "
-                    "const dark = document.documentElement.dataset.theme === 'dark' && localStorage.getItem('finn.theme.v1') === 'dark'; "
-                    "window.__byText('[role=radiogroup][aria-label=Theme] button', 'Light').click(); return dark && document.documentElement.dataset.theme === 'light'; })()"
-                ),
-            )
-        ],
-    )
-    scenario(
-        "theme-kept-over-device",
-        "/",
-        setup=["localStorage.setItem('finn.theme.v1', 'dark'); true"],
-        wait=4,
-        checks=[("a saved Dark choice wins over a light device@all", "document.documentElement.dataset.theme === 'dark'")],
-    )

@@ -3,12 +3,11 @@
 import { useState, type ReactNode } from "react";
 import { WindowPicker } from "@/components/brief/WindowPicker";
 import { RangeSetting, SwitchRow } from "@/components/settings/controls";
-import { ThemePicker } from "@/components/settings/ThemePicker";
 import Link from "next/link";
 import { PersonIcon } from "@/components/ui/Icons";
 import { filingAlerts, signalAlerts } from "@/lib/alerts";
 import { windowLabel } from "@/lib/brief";
-import { hueFor, shortName } from "@/lib/headline";
+import { avatarClass, shortName } from "@/lib/headline";
 import {
   applySample,
   arrowInrPct,
@@ -39,7 +38,7 @@ import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 
 function Card({ children }: { children: ReactNode }) {
-  return <div className="mt-3 divide-y divide-line card">{children}</div>;
+  return <div className="mt-3 divide-y divide-divider card">{children}</div>;
 }
 
 const WHY_FINN = [
@@ -99,8 +98,7 @@ function Profile() {
   return (
     <section aria-label="Your name" className="flex items-center gap-4 card p-4">
       <span
-        className={`inline-flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${initials ? "avatar" : "bg-line text-ink-soft"}`}
-        style={{ ["--h" as string]: hueFor(shown || "you") }}
+        className={`inline-flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${initials ? avatarClass(shown) : "bg-line text-ink-soft"}`}
         aria-hidden="true"
       >
         {initials || <PersonIcon size={26} />}
@@ -433,12 +431,6 @@ export function YouScreen() {
       </Section>
 
       <Section id="preferences" title="Preferences" hint="You decide what is worth your attention. Changes apply at once.">
-        <h3 className="mt-4 text-sm font-semibold">Theme</h3>
-        <p className="mt-0.5 text-xs text-ink-faint">Light or dark. Kept on this phone.</p>
-        <div className="mt-3">
-          <ThemePicker />
-        </div>
-
         <h3 className="mt-7 text-sm font-semibold">Time window</h3>
         <p className="mt-0.5 text-xs text-ink-faint">How far back the Brief and Alerts look. The same window on both.</p>
         <div className="mt-3">

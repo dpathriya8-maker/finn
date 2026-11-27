@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
-import { hueFor } from "@/lib/headline";
+import { avatarClass } from "@/lib/headline";
 import { ANNOUNCEMENTS, DISCLAIMER, EXPERTS, initials, SEBI_BADGE, SLOTS, type Expert } from "@/lib/experts";
 
 function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => void }) {
   return (
     <li className="card p-4">
       <div className="flex items-start gap-3">
-        <span aria-hidden="true" className="avatar inline-flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold" style={{ ["--h" as string]: hueFor(expert.name) }}>
+        <span aria-hidden="true" className={`${avatarClass(expert.name)} inline-flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold`}>
           {initials(expert.name)}
         </span>
         <div className="min-w-0 flex-1">
@@ -18,7 +18,11 @@ function Card({ expert, onBook }: { expert: Expert; onBook: (expert: Expert) => 
             <span className="rounded-full bg-line px-1.5 py-0.5 text-xs font-medium text-ink-soft">Sample profile</span>
           </p>
           <p className="mt-0.5 text-xs leading-5 text-ink-soft">{expert.credential}</p>
-          {expert.kind === "review" && <p className="mt-1 inline-block rounded-full bg-good-bg px-1.5 py-0.5 text-xs font-medium text-good">{SEBI_BADGE}</p>}
+          {expert.kind === "review" && (
+            <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-good-bg px-1.5 py-0.5 text-xs font-medium text-good">
+              <span aria-hidden="true">✓</span> {SEBI_BADGE}
+            </p>
+          )}
         </div>
       </div>
       <p className="mt-3 text-sm leading-6 text-ink-soft">{expert.about}</p>
@@ -126,13 +130,13 @@ export function ExpertsScreen() {
 
   return (
     <div>
-      <section aria-labelledby="ann-title" className="mt-2">
+      <section aria-labelledby="ann-title" className="tint-announce on-tint mt-3 rounded-section p-3">
         <h2 id="ann-title" className="text-heading font-semibold">
           Announcements
         </h2>
         <ul className="mt-2 space-y-2">
           {ANNOUNCEMENTS.map((a) => (
-            <li key={a.id} className="card bg-section px-4 py-3">
+            <li key={a.id} className="card px-4 py-3">
               <p className="text-sm font-medium leading-snug">{a.title}</p>
               <p className="mt-0.5 text-xs text-ink-faint">
                 {a.by} · {a.when} · Sample post
@@ -142,7 +146,7 @@ export function ExpertsScreen() {
         </ul>
       </section>
 
-      <section id="explain" aria-labelledby="explain-title" className="mt-8 scroll-mt-4">
+      <section id="explain" aria-labelledby="explain-title" className="tint-experts on-tint mt-4 scroll-mt-4 rounded-section p-3">
         <h2 id="explain-title" className="text-heading font-semibold tracking-tight">
           Explain my alert
         </h2>
@@ -154,7 +158,7 @@ export function ExpertsScreen() {
         </ul>
       </section>
 
-      <section id="review" aria-labelledby="review-title" className="mt-8 scroll-mt-4">
+      <section id="review" aria-labelledby="review-title" className="tint-experts on-tint mt-4 scroll-mt-4 rounded-section p-3">
         <h2 id="review-title" className="text-heading font-semibold tracking-tight">
           Portfolio Review
         </h2>

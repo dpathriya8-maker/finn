@@ -1,95 +1,67 @@
 @import "tailwindcss";
 
 /*
-  Design tokens: the one place that says what Stockwise looks like. Components use the token names (bg-surface, text-ink-faint,
-  rounded-card, btn-primary ...) and never a literal colour, so the light and dark themes switch the whole app at once.
+  Design tokens: the one place that says what Stockwise looks like. Light only, on every phone. Components use the token names
+  (bg-surface, text-ink-faint, rounded-card, btn-primary ...) and never a literal colour.
 
-  Colour carries meaning only (CLAUDE.md section 9): green = up or good, red = down or bad, amber = watch. Indigo is for
-  buttons, tabs, links and focus rings. The four section tints say which shelf of the Brief you are on.
+  Colour carries meaning only (CLAUDE.md section 9): green = up or good, red = down or bad, amber = watch. Indigo is the
+  brand: buttons, tabs, links and focus rings. The section tints say which shelf you are on.
   Spacing uses the 4 / 8 / 12 / 16 / 24 steps (Tailwind 1, 2, 3, 4, 6).
 */
 
-/* Light is the default. */
 :root {
-  --page: #f5f7fb;
+  /* Surfaces */
+  --page: #f6f7fb;
   --surface: #ffffff;
-  --ink: #111827;
-  --ink-soft: #4b5563;
-  --ink-faint: #6b7280;
-  /* The secondary grey, one step darker, for text that sits on a tint or a soft fill and still has to reach 4.5:1. */
-  --ink-faint-strong: #565e6e;
-  --line: #e5e7eb;
-  /* On a wide screen the phone-sized column sits on this; inside cards it is the soft fill behind chips. */
-  --backdrop: #eceff5;
-  /* The soft box a section of cards sits in. */
-  --section: #ebeef6;
+  --muted: #f1f3f8;
+  --line: #e4e7ee;
+  --divider: #eef0f4;
+  --backdrop: var(--muted); /* behind the column on a wide screen, and the soft fill behind chips */
+  --section: var(--muted);
 
-  --accent: #3f3dbc;
-  --accent-bg: #3f3dbc;
-  --accent-strong: #33319b; /* hover and pressed */
-  --accent-soft: #eef0ff;
+  /* Text. Small grey text uses the neutral slate so it stays readable; the lighter tertiary is for placeholders and icons. */
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #64748b;
+  --ink-faint-strong: #475569; /* on a tint or a soft fill */
+  --tertiary: #94a3b8;
+
+  /* Brand */
+  --accent: #3730a3;
+  --accent-bg: #3730a3;
+  --accent-strong: #312e81; /* pressed */
+  --accent-soft: #eef2ff;
   --on-accent: #ffffff;
 
-  --tint-attention: #fdecec;
-  --tint-results: #eaf2fd;
-  --tint-follow: #e7f6ef;
-  --tint-experts: #f1ecfd;
-
-  --good: #15803d; /* up */
-  --good-on-tint: #14753a; /* the same green a shade darker, for text on a tint (4.5:1) */
-  --good-bg: #e3f8ea;
-  --bad: #b91c1c; /* down */
-  --bad-bg: #fdecec;
-  --watch: #92400e;
+  /* Meaning */
+  --good: #0f8a5f;
+  --good-on-tint: #0b7350;
+  --good-bg: #e6f6ef;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+  --watch: #b45309;
   --watch-bg: #fef3c7;
-  /* Soft card tints: the status colour mixed into the card surface, never a fill. About 9% in light mode. */
-  --good-tint: color-mix(in srgb, var(--good) 9%, var(--surface));
-  --bad-tint: color-mix(in srgb, var(--bad) 9%, var(--surface));
-  --watch-tint: color-mix(in srgb, var(--watch) 10%, var(--surface));
+  --info: #1d4ed8;
+  --info-bg: #e8f0fe;
+  --neutral: #64748b;
+  --neutral-bg: #f1f5f9;
+  --good-tint: color-mix(in srgb, var(--good) 7%, var(--surface));
+  --bad-tint: color-mix(in srgb, var(--bad) 6%, var(--surface));
+  --watch-tint: color-mix(in srgb, var(--watch) 8%, var(--surface));
 
-  --elevation: 0 1px 4px rgb(17 24 39 / 0.07); /* the one shadow */
-  --scrim: rgb(17 24 39 / 0.45);
+  /* Icon tiles and plan badges that have no meaning colour of their own */
+  --teal: #0e7490;
+  --teal-bg: #e0f4f7;
+  --violet: #7c3aed;
+  --violet-bg: #f3eeff;
+  --orange: #c2410c;
+  --orange-bg: #fff1e6;
+  --gold: #a16207;
+  --gold-bg: #fef9e7;
+
+  --elevation: 0 1px 3px rgb(15 23 42 / 0.05); /* the one shadow */
+  --scrim: rgb(15 23 42 / 0.45);
   color-scheme: light;
-}
-
-/* Dark: a soft indigo-tinted charcoal page with cards one step lighter, under the same names. */
-:root[data-theme="dark"] {
-  --page: #1c1f2e;
-  --surface: #272b3d;
-  --ink: #f1f2f8;
-  --ink-soft: #c9cce0;
-  --ink-faint: #b3b8d1;
-  --ink-faint-strong: #bcc1d9;
-  --line: #3a3f57;
-  --backdrop: #151724;
-  --section: #181b2b;
-
-  --accent: #a5b4fc;
-  --accent-bg: #818cf8;
-  --accent-strong: #737ef0;
-  --accent-soft: #30355a;
-  --on-accent: #14162a;
-
-  --tint-attention: #372531;
-  --tint-results: #222f4d;
-  --tint-follow: #1d3335;
-  --tint-experts: #2e2848;
-
-  --good: #4ade80;
-  --good-on-tint: #4ade80;
-  --good-bg: rgb(74 222 128 / 0.14);
-  --bad: #ff8fa0;
-  --bad-bg: rgb(255 120 140 / 0.14);
-  --watch: #fbbf24;
-  --watch-bg: rgb(251 191 36 / 0.14);
-  /* In dark mode a tint needs a little more to show: about 16%. */
-  --good-tint: color-mix(in srgb, var(--good) 16%, var(--surface));
-  --bad-tint: color-mix(in srgb, var(--bad) 16%, var(--surface));
-  --watch-tint: color-mix(in srgb, var(--watch) 16%, var(--surface));
-
-  --elevation: 0 1px 4px rgb(0 0 0 / 0.25);
-  --scrim: rgb(0 0 0 / 0.55);
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -98,7 +70,9 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
+  --color-tertiary: var(--tertiary);
   --color-line: var(--line);
+  --color-divider: var(--divider);
   --color-backdrop: var(--backdrop);
   --color-section: var(--section);
   --color-accent: var(--accent);
@@ -106,27 +80,36 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
-  --color-tint-attention: var(--tint-attention);
-  --color-tint-results: var(--tint-results);
-  --color-tint-follow: var(--tint-follow);
-  --color-tint-experts: var(--tint-experts);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-bad: var(--bad);
   --color-bad-bg: var(--bad-bg);
   --color-watch: var(--watch);
   --color-watch-bg: var(--watch-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-neutral: var(--neutral);
+  --color-neutral-bg: var(--neutral-bg);
   --color-good-tint: var(--good-tint);
   --color-bad-tint: var(--bad-tint);
   --color-watch-tint: var(--watch-tint);
+  --color-teal: var(--teal);
+  --color-teal-bg: var(--teal-bg);
+  --color-violet: var(--violet);
+  --color-violet-bg: var(--violet-bg);
+  --color-orange: var(--orange);
+  --color-orange-bg: var(--orange-bg);
+  --color-gold: var(--gold);
+  --color-gold-bg: var(--gold-bg);
   --color-scrim: var(--scrim);
   --shadow-card: var(--elevation);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 @theme {
-  /* Radius: 16 for cards, 12 for buttons, chips are fully round (rounded-full). */
-  --radius-card: 1rem;
+  /* Radius: 20 for section boxes, 14 for cards, 12 for buttons, chips are fully round (rounded-full). */
+  --radius-section: 1.25rem;
+  --radius-card: 0.875rem;
   --radius-button: 0.75rem;
   /* Type: screen titles 20, section titles 18, item names 15, meta 13. */
   --text-xs: 0.8125rem;
@@ -141,7 +124,7 @@
 
 @layer base {
   /* On a tint or a soft fill the secondary grey steps one darker, so small text stays readable. */
-  :is(.on-tint, .bg-backdrop, .bg-line, .bg-section, .bg-accent-soft, .bg-good-tint, .bg-bad-tint, .bg-watch-tint) {
+  :is(.on-tint, .bg-neutral-bg, .bg-backdrop, .bg-line, .bg-section, .bg-accent-soft, .bg-good-tint, .bg-bad-tint, .bg-watch-tint) {
     --ink-faint: var(--ink-faint-strong);
   }
 }
@@ -192,10 +175,65 @@
   .btn-secondary:active {
     background: var(--accent-soft);
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--tertiary);
+  }
   .btn-primary:disabled,
   .btn-secondary:disabled {
     opacity: 0.45;
   }
+}
+
+/* A section box: a soft tint with a 1px edge a shade darker, holding white cards. */
+.tint-attention,
+.tint-results,
+.tint-follow,
+.tint-experts,
+.tint-announce {
+  border: 1px solid var(--tint-line);
+  background: var(--tint);
+}
+.tint-attention {
+  --tint: #fff4f3;
+  --tint-line: #f8dedb;
+}
+.tint-results {
+  --tint: #f0f5ff;
+  --tint-line: #dbe6fb;
+}
+.tint-follow {
+  --tint: #eef9f4;
+  --tint-line: #d5eee2;
+}
+.tint-experts {
+  --tint: #f5f1ff;
+  --tint-line: #e7defc;
+}
+.tint-announce {
+  --tint: #fff9ec;
+  --tint-line: #f7e8c3;
+}
+
+/* A company's avatar: one of six muted pastels, always the same one for a symbol, with dark initials. */
+.avatar {
+  background: #dce7ff;
+  color: var(--ink);
+}
+.avatar-1 {
+  background: #dff3ea;
+}
+.avatar-2 {
+  background: #f3e8ff;
+}
+.avatar-3 {
+  background: #ffe9d6;
+}
+.avatar-4 {
+  background: #e0f2f7;
+}
+.avatar-5 {
+  background: #fce7f3;
 }
 
 /* Green text on a status tint steps a shade darker. Not in a layer, so it wins over the text-good utility. */
@@ -222,6 +260,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -231,16 +270,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* A company's avatar: one calm, muted hue per symbol (--h), readable in light and dark. */
-.avatar {
-  background: hsl(var(--h) 42% 91%);
-  color: hsl(var(--h) 45% 30%);
-}
-:root[data-theme="dark"] .avatar {
-  background: hsl(var(--h) 30% 25%);
-  color: hsl(var(--h) 55% 82%);
 }
 
 /* Bottom sheets rise into place; with reduced motion they simply appear. */

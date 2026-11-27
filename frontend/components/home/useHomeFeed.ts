@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { groupItems, selectItems } from "@/lib/brief";
-import { attentionShelf, categoryShelf, leftOver, SHELF_MAX } from "@/lib/home";
+import { attentionShelf, leftOver, resultsShelf, SHELF_MAX } from "@/lib/home";
 import type { Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 import { useWindow } from "@/lib/useWindow";
@@ -16,7 +16,7 @@ export function useHomeFeed() {
   const feed = useMemo(() => {
     const groups = groupItems(brief ? selectItems(brief, win.hours, muted) : []);
     const attention = attentionShelf(groups);
-    const results = categoryShelf(groups, "results");
+    const results = resultsShelf(groups);
     // The cards actually on screen are the ones there are to review.
     const cards = [...attention.slice(0, SHELF_MAX), ...results.slice(0, SHELF_MAX)].map((g) => g.items.map((item) => item.id));
     return { groups, attention, results, rest: leftOver(groups), cards };

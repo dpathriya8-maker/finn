@@ -15,7 +15,7 @@ const MOVE = { good: "text-good", bad: "text-bad", flat: "text-ink-faint" } as c
 
 /**
  * A company on a shelf: initials, name, what changed (its most important filing), the latest day's price move on the right,
- * and the source. Tapping it opens the whole card in a bottom sheet. A risk or watch item keeps its coloured edge and its word.
+ * and the source. Tapping it opens the whole card in a bottom sheet. A risk or watch item keeps its coloured word.
  */
 export function StockCard({ group, open, onOpen, watch }: { group: CompanyGroup; open: boolean; onOpen: () => void; watch: boolean }) {
   const ref = useRef<HTMLElement>(null);
@@ -33,7 +33,7 @@ export function StockCard({ group, open, onOpen, watch }: { group: CompanyGroup;
   const more = group.items.length - 1;
 
   return (
-    <article ref={ref} aria-label={name} className={`card flex h-full min-w-0 flex-col overflow-hidden border-l-[3px] ${top.tone === "neutral" ? "border-l-line" : tone.border}`}>
+    <article ref={ref} aria-label={name} className={"card flex h-full min-w-0 flex-col overflow-hidden"}>
       <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={onOpen} className="block w-full min-w-0 flex-1 p-3 pb-1 text-left">
         <span className="flex min-w-0 items-start gap-2">
           <Avatar symbol={group.symbol} name={group.company} size={36} />

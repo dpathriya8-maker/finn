@@ -123,7 +123,7 @@ function Home() {
         {index.kind === "loading" && <div className="mt-2 h-24 animate-pulse rounded-card bg-line" aria-label="Loading the list" />}
         {index.kind === "error" && <p className="mt-2 text-sm text-ink-soft">The list could not be loaded. Type a ticker above.</p>}
         {index.kind === "ready" && (
-          <ul className="mt-2 divide-y divide-line overflow-hidden card">
+          <ul className="mt-2 divide-y divide-divider overflow-hidden card">
             {index.data.companies.map((company) => (
               <li key={company.symbol}>
                 <CompanyRow entry={company} />

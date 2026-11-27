@@ -2,7 +2,7 @@
 
 import { formatPrice } from "@/lib/format";
 import { closeCaption, moveLook, priceView, sparkPoints, trendLabel, type PriceView } from "@/lib/prices";
-import { hueFor, initials } from "@/lib/headline";
+import { avatarClass, initials } from "@/lib/headline";
 import type { Session } from "@/lib/types";
 
 const MOVE_CLASS = { good: "text-good", bad: "text-bad", flat: "text-ink-faint" } as const;
@@ -84,8 +84,8 @@ export function PriceTrend({ sessions, generatedAt }: { sessions?: readonly Sess
 export function Avatar({ symbol, name, size = 36 }: { symbol: string; name: string; size?: number }) {
   return (
     <span
-      className="avatar inline-flex shrink-0 items-center justify-center rounded-full text-xs font-semibold"
-      style={{ width: size, height: size, ["--h" as string]: hueFor(symbol) }}
+      className={`${avatarClass(symbol)} inline-flex shrink-0 items-center justify-center rounded-full text-xs font-semibold`}
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
       {initials(name)}

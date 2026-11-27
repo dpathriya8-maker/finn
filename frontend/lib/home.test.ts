@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { groupItems } from "@/lib/brief";
-import { attentionShelf, categoryShelf, homeSummary, leftOver, reviewProgress } from "@/lib/home";
+import { attentionShelf, categoryShelf, homeSummary, leftOver, resultsShelf, reviewProgress } from "@/lib/home";
 import { parseReviewed } from "@/lib/reviewed";
 import type { Item } from "@/lib/types";
 
@@ -77,5 +77,14 @@ describe("how far through the cards the reader is", () => {
     expect(parseReviewed('["a",1,null,"a","b"]')).toEqual(["a", "b"]);
     expect(parseReviewed("not json")).toEqual([]);
     expect(parseReviewed('{"a":1}')).toEqual([]);
+  });
+});
+
+describe("the Results shelf", () => {
+  it("leaves out a result that is already under Needs attention", () => {
+    const ids = (list: ReturnType<typeof resultsShelf>) => list.flatMap((g) => g.items.map((i) => i.id));
+    expect(ids(attentionShelf(groups))).toContain("risk");
+    expect(ids(resultsShelf(groups))).not.toContain("risk");
+    expect(ids(resultsShelf(groups))).toContain("midres");
   });
 });

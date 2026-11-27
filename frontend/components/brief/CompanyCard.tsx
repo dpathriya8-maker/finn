@@ -40,7 +40,7 @@ export function CompanyCard({ group, referenceIso, size, defaultOpen = false }: 
           {holding.sample && <span className="rounded-full bg-backdrop px-1.5 font-medium text-ink-soft">Sample holdings</span>}
         </p>
       )}
-      <div className="divide-y divide-line">
+      <div className="divide-y divide-divider">
         {group.items.map((item, i) => (
           <FilingRow key={item.id} item={item} referenceIso={referenceIso} size={size} defaultOpen={defaultOpen && i === 0} />
         ))}

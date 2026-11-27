@@ -28,6 +28,11 @@ export function hueFor(symbol: string): number {
   return h;
 }
 
+/** The classes of a company's avatar: one of the six pastels in app/globals.css. */
+export function avatarClass(symbol: string): string {
+  return `avatar avatar-${hueFor(symbol) % 6}`;
+}
+
 function clip(text: string, max: number): string {
   // Collapse ordinary whitespace only: a no-break space (arrow and number in "▼ 3.1%") must survive, and must not be a place to cut.
   const clean = text.replace(/[ \t\r\n\f\v]+/g, " ").trim();

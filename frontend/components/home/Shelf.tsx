@@ -8,7 +8,7 @@ import { useId, type ReactNode } from "react";
 export function Shelf({ title, count, hint, tint, seeAll, children }: { title: string; count?: number; hint: string; tint: string; seeAll: string; children: ReactNode[] }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={`on-tint mt-4 min-w-0 rounded-card py-3 ${tint}`}>
+    <section aria-labelledby={id} className={`on-tint mt-4 min-w-0 rounded-section py-3 ${tint}`}>
       <header className="px-3">
         <h2 id={id} className="flex items-baseline gap-2 text-heading font-semibold">
           {title}

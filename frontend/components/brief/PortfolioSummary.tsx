@@ -2,7 +2,6 @@
 
 import { useId, useMemo, useState } from "react";
 import { Chevron } from "@/components/brief/Chevron";
-import { toneBox, type Tone } from "@/components/brief/tone";
 import { useAllBriefPrices } from "@/components/brief/PricesContext";
 import { shortName } from "@/lib/headline";
 import { arrowInr, arrowInrPct, directionOf, formatInr, plainPct, quoteOf, summarize, useInvested, type Direction, type Summary } from "@/lib/invested";
@@ -10,7 +9,6 @@ import { priceView } from "@/lib/prices";
 import type { BriefCompany } from "@/lib/types";
 
 const TEXT: Record<Direction, string> = { good: "text-good", bad: "text-bad", flat: "text-ink" };
-const TONE_OF: Record<Direction, Tone> = { good: "good", bad: "bad", flat: "neutral" };
 
 function Figure({ label, children, tone = "flat" }: { label: string; children: React.ReactNode; tone?: Direction }) {
   return (
@@ -25,7 +23,7 @@ function Figure({ label, children, tone = "flat" }: { label: string; children: R
 function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string; basis: Summary["weightBasis"] }) {
   const pnlTone = row.pnl === null ? "flat" : directionOf(row.pnl);
   return (
-    <li className={`min-w-0 px-4 py-2.5 ${toneBox(TONE_OF[pnlTone])}`}>
+    <li className={"min-w-0 px-4 py-2.5"}>
       <div className="flex min-w-0 items-baseline justify-between gap-3">
         <span className="min-w-0 truncate text-sm font-medium">
           {name}
@@ -73,7 +71,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
   const todayTone = summary.today === null ? "flat" : directionOf(summary.today);
 
   return (
-    <section aria-label="My portfolio" className={`mb-4 min-w-0 overflow-hidden card ${toneBox(TONE_OF[overallTone === "flat" ? todayTone : overallTone], "bg-surface")}`}
+    <section aria-label="My portfolio" className="mb-4 min-w-0 overflow-hidden card"
       data-testid="portfolio-summary">
       <button
         type="button"
@@ -104,7 +102,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
       {open && (
         <div id={panelId} className="min-w-0 border-t border-line">
           <h3 className="px-4 pt-3 text-xs font-semibold text-ink-soft">By company, biggest loss first</h3>
-          <ul className="mt-1 divide-y divide-line">
+          <ul className="mt-1 divide-y divide-divider">
             {summary.rows.map((row) => (
               <Row key={row.symbol} row={row} name={names.get(row.symbol) ?? row.symbol} basis={summary.weightBasis} />
             ))}
