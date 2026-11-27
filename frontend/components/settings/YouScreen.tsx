@@ -220,7 +220,7 @@ function HoldingRow({
         />
         <NumberField
           id={`buy-${symbol}`}
-          label="Average buy price (₹)"
+          label="Average purchase price (₹)"
           saved={saved?.buyPrice}
           parse={parsePriceInput}
           onSave={(buyPrice) => setHolding(symbol, { buyPrice })}
@@ -240,11 +240,11 @@ function HoldingRow({
           ) : saved?.buyPrice !== undefined ? (
             "No price yet for this company, so no profit or loss."
           ) : (
-            "Add a buy price to see profit or loss. Without it, FINN shows only today's move."
+            "Add a purchase price to see profit or loss. Without it, FINN shows only today's move."
           )}
         </p>
       )}
-      {!mine && saved?.buyPrice !== undefined && <p className="mt-2 text-xs leading-5 text-ink-faint">Add the amount invested to use this buy price.</p>}
+      {!mine && saved?.buyPrice !== undefined && <p className="mt-2 text-xs leading-5 text-ink-faint">Add the amount invested to use this purchase price.</p>}
     </div>
   );
 }
@@ -354,7 +354,7 @@ export function YouScreen() {
         id="investments"
         title="My investments"
         count={total > 0 ? `Total invested ${formatInr(total)}` : undefined}
-        hint="Optional. What you put into each company and, if you know it, the average price you paid. Kept on this phone only. With a buy price FINN shows profit and loss; without one, only today's move. For understanding only, not advice."
+        hint="Optional. What you put into each company and, if you know it, the average price you paid. Kept on this phone only. With a purchase price FINN shows profit and loss; without one, only today's move. For understanding only, not advice."
       >
         <div className="mt-3 rounded-2xl border border-line bg-surface p-3">
           {sampleOn && (
@@ -366,7 +366,7 @@ export function YouScreen() {
           {confirmSample ? (
             <div role="alertdialog" aria-label="Replace your entries with sample holdings?" className="space-y-2">
               <p className="text-sm font-medium">Replace what you entered with sample holdings?</p>
-              <p className="text-xs leading-5 text-ink-soft">Your own amounts and buy prices will be removed. This cannot be undone.</p>
+              <p className="text-xs leading-5 text-ink-soft">Your own amounts and purchase prices will be removed. This cannot be undone.</p>
               <div className="flex gap-2">
                 <button
                   type="button"

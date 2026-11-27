@@ -2,7 +2,7 @@
 
 SEVEN = "localStorage.setItem('finn.settings.v1', JSON.stringify({windowHours:168})); true"
 
-# The reader's own entries (not sample): RELIANCE and HDFCBANK with a buy price, INFY with an amount only (no profit or loss).
+# The reader's own entries (not sample): RELIANCE and HDFCBANK with a purchase price, INFY with an amount only (no profit or loss).
 MY_HOLDINGS = (
     "localStorage.setItem('finn.holdings.v2', JSON.stringify({"
     "RELIANCE:{amount:50000,buyPrice:1000},HDFCBANK:{amount:30000,buyPrice:1000},INFY:{amount:20000}})); true"
@@ -58,13 +58,13 @@ def define(scenario) -> None:
         checks=[
             ("the summary card is shown", f"!!{SUMMARY}"),
             ("it has the four figures", f"['Total invested','Current value','Overall','Today'].every(t => {SUMMARY}.textContent.includes(t))"),
-            ("it says 2 of 3 have a buy price", f"{SUMMARY}.textContent.includes('(2 of 3)')"),
+            ("it says 2 of 3 have a purchase price", f"{SUMMARY}.textContent.includes('(2 of 3)')"),
             ("it says it is not advice", f"{SUMMARY}.textContent.includes('For understanding only, not advice')"),
             ("no sample badge on the reader's own numbers", f"!{SUMMARY}.textContent.includes('Sample')"),
             (
-                "the breakdown lists the loss first, then the gain, then the one without a buy price",
+                "the breakdown lists the loss first, then the gain, then the one without a purchase price",
                 f"(() => {{ {SUMMARY}.querySelector('button').click(); return new Promise(r => setTimeout(() => {{ const li = [...{SUMMARY}.querySelectorAll('li')]; "
-                "r(li.length === 3 && li[0].textContent.includes('HDFC') && li[0].textContent.includes('▼') && li[1].textContent.includes('Reliance') && li[1].textContent.includes('▲') && li[2].textContent.includes('No buy price')); }, 300)); })()",
+                "r(li.length === 3 && li[0].textContent.includes('HDFC') && li[0].textContent.includes('▼') && li[1].textContent.includes('Reliance') && li[1].textContent.includes('▲') && li[2].textContent.includes('No purchase price')); }, 300)); })()",
             ),
         ],
     )
@@ -75,11 +75,11 @@ def define(scenario) -> None:
         wait=5,
         checks=[
             (
-                "a company header shows 'Your ₹… · … today · … overall' when there is a buy price",
+                "a company header shows 'Your ₹… · … today · … overall' when there is a purchase price",
                 "[...document.querySelectorAll('[data-testid=holding-line]')].some(e => /Your ₹[\\d,]+\\s*· [▲▼] ₹[\\d,]+ today\\s*· [▲▼] ₹[\\d,]+ overall/.test(e.textContent.replace(/\\s+/g, ' ')))",
             ),
             (
-                "no 'overall' without a buy price",
+                "no 'overall' without a purchase price",
                 "[...document.querySelectorAll('[data-testid=holding-line]')].filter(e => e.textContent.includes('20,000')).every(e => !e.textContent.includes('overall'))",
             ),
         ],
@@ -94,12 +94,12 @@ def define(scenario) -> None:
         checks=[
             (
                 "two boxes per company with numeric keyboards",
-                "(() => { const a = document.getElementById('amount-RELIANCE'), b = document.getElementById('buy-RELIANCE'); return a.inputMode === 'decimal' && b.inputMode === 'decimal' && /Amount invested/.test(a.labels[0].textContent) && /Average buy price/.test(b.labels[0].textContent); })()",
+                "(() => { const a = document.getElementById('amount-RELIANCE'), b = document.getElementById('buy-RELIANCE'); return a.inputMode === 'decimal' && b.inputMode === 'decimal' && /Amount invested/.test(a.labels[0].textContent) && /Average purchase price/.test(b.labels[0].textContent); })()",
             ),
             ("saved numbers show Indian grouping", "document.getElementById('amount-RELIANCE').value === '50,000'"),
             ("a gain shows Worth ... ▲", "/Worth ₹[\\d,]+ now.*▲/.test(document.querySelector('[data-testid=holding-hint-RELIANCE]').textContent)"),
             ("a loss shows ▼", "document.querySelector('[data-testid=holding-hint-HDFCBANK]').textContent.includes('▼')"),
-            ("without a buy price it says so", "document.querySelector('[data-testid=holding-hint-INFY]').textContent.includes('Add a buy price')"),
+            ("without a purchase price it says so", "document.querySelector('[data-testid=holding-hint-INFY]').textContent.includes('Add a purchase price')"),
             (
                 "typing 1500000 shows 15,00,000 after leaving the box and keeps the number",
                 f"(() => {{ const el = document.getElementById('amount-ITC'); el.focus(); window.__setVal(el, '1500000'); el.blur(); return new Promise(r => setTimeout(() => r(document.getElementById('amount-ITC').value === '15,00,000' && {stored()}.ITC.amount === 1500000), 300)); }})()",
@@ -109,7 +109,7 @@ def define(scenario) -> None:
                 f"(() => {{ const el = document.getElementById('buy-ITC'); el.focus(); window.__setVal(el, 'abc'); return new Promise(r => setTimeout(() => {{ r(el.getAttribute('aria-invalid') === 'true' && !!document.getElementById('buy-ITC-error') && {stored()}.ITC.buyPrice === undefined); }}, 300)); }})()",
             ),
             (
-                "a buy price of 0 is refused",
+                "a purchase price of 0 is refused",
                 "(() => { const el = document.getElementById('buy-ITC'); window.__setVal(el, '0'); return new Promise(r => setTimeout(() => r(el.getAttribute('aria-invalid') === 'true'), 200)); })()",
             ),
         ],

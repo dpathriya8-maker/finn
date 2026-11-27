@@ -6,10 +6,10 @@ import type { PriceView } from "@/lib/prices";
  * "My money", without an account: how much the reader has put into each company, and optionally the average price they paid.
  * Kept in this browser's localStorage and nowhere else. Every rupee figure in the app that is about the reader's own money is
  * worked out here, in code, from real closes; nothing is estimated
- * where a number is missing: no buy price means no profit or loss, only the day's change.
+ * where a number is missing: no purchase price means no profit or loss, only the day's change.
  */
 const KEY = "finn.holdings.v2";
-const LEGACY_KEY = "finn.invested.v1"; // amounts only, from before buy prices; still read, never written
+const LEGACY_KEY = "finn.invested.v1"; // amounts only, from before purchase prices; still read, never written
 const MAX_AMOUNT = 1_000_000_000_000; // ₹1 lakh crore: far more than anyone types, and still exact in a number
 const MIN_PRICE = 0.01;
 const MAX_PRICE = 10_000_000; // ₹1 crore a share
@@ -38,7 +38,7 @@ export function parseAmountInput(text: string): ParsedInput {
   return parseNumber(text, 0, MAX_AMOUNT);
 }
 
-/** What was typed in the buy price box: the same, but a price must be at least 1 paisa. */
+/** What was typed in the purchase price box: the same, but a price must be at least 1 paisa. */
 export function parsePriceInput(text: string): ParsedInput {
   return parseNumber(text, MIN_PRICE, MAX_PRICE);
 }
@@ -229,14 +229,14 @@ export type Position = {
   amount: number;
   buyPrice: number | null;
   sample: boolean;
-  /** Shares held, from amount ÷ buy price; null without a buy price. */
+  /** Shares held, from amount ÷ purchase price; null without a purchase price. */
   shares: number | null;
-  /** What it is worth at the latest close; null without a buy price (or a price). */
+  /** What it is worth at the latest close; null without a purchase price (or a price). */
   value: number | null;
-  /** value − amount, in rupees and in percent of the amount. Null without a buy price (or a price): no fake profit or loss. */
+  /** value − amount, in rupees and in percent of the amount. Null without a purchase price (or a price): no fake profit or loss. */
   pnl: number | null;
   pnlPct: number | null;
-  /** Today's move in rupees: shares × (close − previous close) with a buy price, else amount × the day's change; null with no price. */
+  /** Today's move in rupees: shares × (close − previous close) with a purchase price, else amount × the day's change; null with no price. */
   today: number | null;
 };
 
@@ -255,7 +255,7 @@ export function position(symbol: string, holding: Holding | undefined, quote: Qu
   return { ...base, shares, value, pnl, pnlPct: (pnl / amount) * 100, today };
 }
 
-/** "Your ₹50,000 · ▼ ₹775 today · ▲ ₹4,200 overall": overall only when there is a buy price. */
+/** "Your ₹50,000 · ▼ ₹775 today · ▲ ₹4,200 overall": overall only when there is a purchase price. */
 export type HoldingPart = { text: string; tone: Direction };
 export type HoldingLine = { lead: string; parts: HoldingPart[]; sample: boolean };
 
@@ -276,7 +276,7 @@ export function holdingLine(p: Position): HoldingLine {
 export type Summary = {
   /** Holdings with an amount. */
   count: number;
-  /** Of those, how many have a buy price and a price (so a value and a profit or loss). */
+  /** Of those, how many have a purchase price and a price (so a value and a profit or loss). */
   priced: number;
   /** Of those, how many are SAMPLE. */
   sampleCount: number;
@@ -331,12 +331,12 @@ export function summarize(holdings: Holdings, symbols: readonly string[], quoteO
 
 // ------------------------------------------------------------------------------------------------------------ sample holdings
 const SAMPLE_AMOUNTS = [50_000, 25_000, 100_000, 15_000, 75_000, 40_000];
-// What each sample company's buy price is, as a share of its latest close: a mix of gains and losses, so the screens show both.
+// What each sample company's purchase price is, as a share of its latest close: a mix of gains and losses, so the screens show both.
 const SAMPLE_COST_FACTORS = [0.86, 1.12, 0.95, 1.3, 1.04, 0.78];
 
 /**
  * Made-up holdings so the screens can be tried without typing: the first six portfolio companies (in the order given) that have a
- * price, each with a fixed amount, and a buy price set to a fixed share of its latest close. They are SAMPLE, and are labelled so
+ * price, each with a fixed amount, and a purchase price set to a fixed share of its latest close. They are SAMPLE, and are labelled so
  * everywhere they appear. Nothing here pretends to be the reader's money.
  */
 export function sampleHoldings(companies: readonly { symbol: string; close: number | null }[]): Holdings {

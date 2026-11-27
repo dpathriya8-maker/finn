@@ -21,7 +21,7 @@ function Figure({ label, children, tone = "flat" }: { label: string; children: R
   );
 }
 
-/** One company in the breakdown: its profit or loss (or, with no buy price, today's move), then what it is worth and its share. */
+/** One company in the breakdown: its profit or loss (or, with no purchase price, today's move), then what it is worth and its share. */
 function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string; basis: Summary["weightBasis"] }) {
   const pnlTone = row.pnl === null ? "flat" : directionOf(row.pnl);
   return (
@@ -32,7 +32,7 @@ function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string;
           {row.sample && <span className="ml-1.5 rounded bg-backdrop px-1.5 text-xs font-medium text-ink-soft">Sample</span>}
         </span>
         <span className={`shrink-0 text-sm font-semibold tabular-nums ${TEXT[pnlTone]}`}>
-          {row.pnl !== null && row.pnlPct !== null ? arrowInrPct(row.pnl, row.pnlPct) : "No buy price"}
+          {row.pnl !== null && row.pnlPct !== null ? arrowInrPct(row.pnl, row.pnlPct) : "No purchase price"}
         </span>
       </div>
       <p className="mt-0.5 flex min-w-0 flex-wrap items-baseline gap-x-2 text-xs tabular-nums text-ink-faint">
@@ -51,7 +51,7 @@ function Row({ row, name, basis }: { row: Summary["rows"][number]; name: string;
 /**
  * The reader's whole portfolio in four numbers, shown only when at least one amount is set: invested, worth now, overall profit
  * or loss, and today's move. Tap for a per-company breakdown, biggest loss first. Every figure is worked out in `lib/invested.ts`
- * from the amounts and buy prices the reader typed and the latest real closes. Without a buy price a company has no profit or
+ * from the amounts and purchase prices the reader typed and the latest real closes. Without a purchase price a company has no profit or
  * loss, so "worth now" and "overall" cover only the companies that do, and the card says how many.
  */
 export function PortfolioSummary({ companies }: { companies: readonly BriefCompany[] }) {
@@ -91,9 +91,9 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
         </span>
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
           <Figure label="Total invested">{formatInr(summary.invested)}</Figure>
-          <Figure label={`Current value${scope}`}>{summary.value === null ? "Add a buy price" : formatInr(summary.value)}</Figure>
+          <Figure label={`Current value${scope}`}>{summary.value === null ? "Add a purchase price" : formatInr(summary.value)}</Figure>
           <Figure label={`Overall${scope}`} tone={overallTone}>
-            {summary.overall === null || summary.overallPct === null ? "Add a buy price" : arrowInrPct(summary.overall, summary.overallPct)}
+            {summary.overall === null || summary.overallPct === null ? "Add a purchase price" : arrowInrPct(summary.overall, summary.overallPct)}
           </Figure>
           <Figure label="Today" tone={todayTone}>
             {summary.today === null ? "No price yet" : directionOf(summary.today) === "flat" ? "No change" : arrowInr(summary.today)}
@@ -111,7 +111,7 @@ export function PortfolioSummary({ companies }: { companies: readonly BriefCompa
           </ul>
           {partial && (
             <p className="px-4 pt-2 text-xs leading-5 text-ink-faint">
-              Current value and overall cover the {summary.priced} of {summary.count} holdings that have a buy price. For the rest, today&apos;s move uses your amount as today&apos;s value.
+              Current value and overall cover the {summary.priced} of {summary.count} holdings that have a purchase price. For the rest, today&apos;s move uses your amount as today&apos;s value.
             </p>
           )}
         </div>

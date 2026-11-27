@@ -118,3 +118,5 @@ Next blocker / question:
 
 ## Status (27 Nov 2026)
 Night-2 add-ons shipped: calculator and demo pill removed, 14-day demo window, Following + "From what you follow" (real RSS headlines via scripts/capture_news.py), Experts tab (sample profiles, demo booking), Free vs Pro demo sheet, onboarding, Why FINN. Tests and demo_mode_check pass.
+
+Status (27 Nov 2026, night 3): Free = 10 invested + 10 follows, 3 lines on/off free, custom values and instant alerts Pro; news matching tightened (whole-word title match, 7 days, reasons shown); CASE_URL set; "buy price" renamed "purchase price" in the UI. 683 backend tests, 224 frontend tests, demo_mode_check 19/19.
