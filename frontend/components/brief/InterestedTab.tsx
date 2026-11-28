@@ -20,6 +20,7 @@ import { useSettings } from "@/lib/settings";
 import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
 import { useCompanyPrices } from "@/lib/useSessions";
+import { BRAND_NAME } from "@/lib/brand";
 
 const PEOPLE_SHOWN = 5;
 
@@ -159,7 +160,7 @@ function People({ brief }: { brief: Brief }) {
   return (
     <SectionBox
       title="People in the filings"
-      hint="Named in real management-change filings. Follow one and any filing that names them shows up in your feed. Stockwise does not send push notifications yet."
+      hint={`Named in real management-change filings. Follow one and any filing that names them shows up in your feed. ${BRAND_NAME} does not send push notifications yet.`}
       className="mt-4"
     >
       <ul className="flex flex-col gap-2.5">

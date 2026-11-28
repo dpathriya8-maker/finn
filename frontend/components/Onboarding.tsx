@@ -8,6 +8,7 @@ import { finishOnboarding, useOnboarded } from "@/lib/onboarding";
 import { LIMITS } from "@/lib/plan";
 import type { AppConfig, Brief } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
+import { BRAND_NAME } from "@/lib/brand";
 
 /**
  * First visit only. Step 1: pick your stocks. Step 2: the three default lines, already on. Then straight to the Brief.
@@ -51,7 +52,7 @@ export function Onboarding() {
             <h1 id="onb-title" className="mt-2 text-title font-semibold tracking-tight">
               Pick your stocks
             </h1>
-            <p className="mt-1 text-sm leading-6 text-ink-soft">Stockwise tells you what changed in them. Free covers {LIMITS.free.follows}.</p>
+            <p className="mt-1 text-sm leading-6 text-ink-soft">{BRAND_NAME} tells you what changed in them. Free covers {LIMITS.free.follows}.</p>
             {companies.length === 0 ? (
               <div className="mt-6 h-40 animate-pulse rounded-card bg-line" aria-label="Loading companies" />
             ) : (

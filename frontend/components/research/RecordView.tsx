@@ -36,6 +36,7 @@ import {
   type Scorecard,
   type TrackedPromise,
 } from "@/lib/research";
+import { BRAND_NAME } from "@/lib/brand";
 
 /** Bad news first (design rule 4): the order the verdict groups appear in. "Too early" is not here: it is one collapsed row. */
 const GROUPS: PromiseStatus[] = ["Missed", "Not followed up", "Partly", "Kept"];
@@ -318,7 +319,7 @@ export function RecordView({ record }: { record: ResearchRecord; source: "shippe
       {!noDocuments && tooFewCalls(record) && (
         <section className={`card p-4 ${toneBox("watch")}`} role="note">
           <h3 className="text-sm font-semibold">{fewCallsText(record)}</h3>
-          <p className="mt-1 text-sm leading-6 text-ink-soft">A promise is judged by what a later call says, so Stockwise needs at least two. What management said is below, word for word with its page.</p>
+          <p className="mt-1 text-sm leading-6 text-ink-soft">A promise is judged by what a later call says, so {BRAND_NAME} needs at least two. What management said is below, word for word with its page.</p>
         </section>
       )}
 
@@ -326,7 +327,7 @@ export function RecordView({ record }: { record: ResearchRecord; source: "shippe
         <section className="rounded-card bg-watch-bg p-4 text-watch" role="note">
           <h3 className="text-sm font-semibold">No verdict yet</h3>
           <p className="mt-1 text-sm leading-6">
-            Stockwise has read these filings, but no AI model has been run on them, so it cannot yet say which promises were kept. {record.model.reason ? `(${record.model.reason}) ` : ""}
+            {BRAND_NAME} has read these filings, but no AI model has been run on them, so it cannot yet say which promises were kept. {record.model.reason ? `(${record.model.reason}) ` : ""}
             What management said is below, found by rules and shown word for word with its source page.
           </p>
         </section>

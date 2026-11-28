@@ -7,21 +7,21 @@ import { FinnMark } from "@/components/FinnMark";
 import { Onboarding } from "@/components/Onboarding";
 import { PlanHost } from "@/components/PlanHost";
 import { StatusPill } from "@/components/StatusPill";
-import { BAR_COLOUR } from "@/lib/brand";
+import { BAR_COLOUR, BRAND_ICONS, BRAND_NAME } from "@/lib/brand";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Stockwise",
+  title: BRAND_NAME,
   description:
     "A calm morning brief of what changed in your portfolio, and research grounded only in company filings.",
-  applicationName: "Stockwise",
+  applicationName: BRAND_NAME,
   icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/apple-touch-icon.png",
+    icon: `${BRAND_ICONS}/icon-192.png`,
+    apple: `${BRAND_ICONS}/apple-touch-icon.png`,
   },
-  appleWebApp: { capable: true, title: "Stockwise", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: BRAND_NAME, statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <div className="flex min-h-11 items-center justify-between gap-3">
               <p className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
                 <FinnMark />
-                Stockwise
+                {BRAND_NAME}
               </p>
               <StatusPill />
             </div>

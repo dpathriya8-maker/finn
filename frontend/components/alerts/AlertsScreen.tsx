@@ -13,6 +13,7 @@ import { usePortfolioBrief } from "@/lib/portfolio";
 import { useSettings } from "@/lib/settings";
 import type { AppConfig } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
+import { BRAND_NAME } from "@/lib/brand";
 
 function ShowMore({ hidden, onClick }: { hidden: number; onClick: () => void }) {
   if (hidden <= 0) return null;
@@ -107,7 +108,7 @@ export function AlertsScreen() {
 
       <CaughtUp generatedAt={brief.generated_at} className="mt-10" />
       <p className="mx-auto mt-4 max-w-xs text-center text-xs leading-5 text-ink-faint">
-        Stockwise checks when you open it. Push notifications to your phone are not part of this version.
+        {BRAND_NAME} checks when you open it. Push notifications to your phone are not part of this version.
       </p>
     </PricesProvider>
   );

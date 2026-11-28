@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/lib/brand";
+
 /**
  * Sample expert profiles for the Experts tab. Every one is fictional and labelled "Sample profile": no real names, no photos.
  * Nothing here is booked, charged or sent anywhere.
@@ -91,7 +93,7 @@ export const SLOTS = ["Tomorrow, 10:00 am", "Tomorrow, 6:30 pm", "Saturday, 11:0
 
 export const REVIEW_NOTE = "Delivered by SEBI-registered investment advisers under their own agreement with you.";
 
-export const DISCLAIMER = "Experts explain information. Stockwise does not give investment advice. Views on a portfolio come only from SEBI-registered advisers.";
+export const DISCLAIMER = `Experts explain information. ${BRAND_NAME} does not give investment advice. Views on a portfolio come only from SEBI-registered advisers.`;
 
 export function initials(name: string): string {
   return name

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { AlertsScreen } from "@/components/alerts/AlertsScreen";
 import { WindowHeader } from "@/components/WindowHeader";
+import { BRAND_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Alerts · Stockwise" };
+export const metadata: Metadata = { title: `Alerts · ${BRAND_NAME}` };
 
 export default function AlertsPage() {
   return (

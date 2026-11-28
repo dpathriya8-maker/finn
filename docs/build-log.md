@@ -482,3 +482,6 @@ One entry per step: what was asked, what was done, what went wrong. Newest at th
 **Not done / known:** instant alerts, data export and gating of deep research are plan text only. `check_live.py` and `live_demo.py` still expect the old screens in places. README still says FINN.
 
 **Stronger colours (28 Nov 2026):** colour tokens only. Two texts were darkened to stay at 4.5:1 (small grey text; amber on the amber fill and in the Home heading). Contrast swept on Home, Experts, You, Filings and Alerts at 390 px.
+
+## 28 Nov 2026: two brands
+Asked: same app as Stockwise and as FINN. Done: name, logo letter and icons come from NEXT_PUBLIC_BRAND_NAME; second Vercel project finn-brand; finn-mocha.vercel.app moved to it; both deployed. 236 frontend tests pass; both live sites checked on five screens. Issue: npm test loads no files when started from Git Bash here; run it from PowerShell.

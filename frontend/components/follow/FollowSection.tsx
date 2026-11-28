@@ -14,6 +14,7 @@ import { becauseLine, isFollowed, nothingLine, namedPeople, reasonsFor, suggest,
 import { shortName } from "@/lib/headline";
 import { updateSettings } from "@/lib/settings";
 import type { Brief } from "@/lib/types";
+import { BRAND_NAME } from "@/lib/brand";
 
 const STORE_KEY = { company: "companies", person: "people", typed: "people", topic: "topics" } as const;
 
@@ -91,7 +92,7 @@ function Search({ brief, follow }: { brief: Brief; follow: Follow }) {
           })}
           {results.length === 0 && (
             <li className="px-4 py-3 text-sm leading-6 text-ink-soft" role="status">
-              No match among the {brief.companies.length} companies Stockwise follows, or the people and topics in their filings. Any NSE company is next. To follow a person, type their full name.
+              No match among the {brief.companies.length} companies {BRAND_NAME} follows, or the people and topics in their filings. Any NSE company is next. To follow a person, type their full name.
             </li>
           )}
         </ul>
@@ -244,7 +245,7 @@ export function FollowSection({ brief, hours, chosen, researchMissing }: { brief
       <div className="mt-3">{chips.length > 0 ? <Chips chips={chips} /> : <StarterTopics follow={follow} />}</div>
       {chips.length > 0 && <Feed brief={brief} follow={follow} hours={hours} chosen={chosen} chips={chips} />}
       <p className="mt-6 text-xs leading-5 text-ink-faint" data-testid="follow-note">
-        Stockwise follows filings from the {brief.companies.length} companies it tracks. Any NSE company is next.
+        {BRAND_NAME} follows filings from the {brief.companies.length} companies it tracks. Any NSE company is next.
         {researchMissing ? " The filings of the research companies are not available right now." : ""}
       </p>
     </section>

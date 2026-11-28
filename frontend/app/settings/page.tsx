@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { YouScreen } from "@/components/settings/YouScreen";
+import { BRAND_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "You · Stockwise" };
+export const metadata: Metadata = { title: `You · ${BRAND_NAME}` };
 
 // The route stays /settings so every existing link (the Brief's "Manage" muted companies, saved shortcuts) keeps working.
 export default function YouPage() {

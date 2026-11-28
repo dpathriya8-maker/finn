@@ -17,6 +17,7 @@ import { nameInitials, setProfileName, useProfileName } from "@/lib/profile";
 import { setAlertCategory, setLine, updateSettings, useSettings } from "@/lib/settings";
 import type { AppConfig } from "@/lib/types";
 import { useJson } from "@/lib/useJson";
+import { BRAND_NAME } from "@/lib/brand";
 
 const WHY_LINES = ["Only what changed in your stocks", "Risks first", "Every number links its source", "Your thresholds, your control", "A feed that ends"];
 
@@ -182,7 +183,7 @@ export function YouScreen() {
 
       <section id="why" aria-labelledby="why-title" className="mt-8 scroll-mt-4">
         <h2 id="why-title" className="text-heading font-semibold tracking-tight">
-          Why Stockwise
+          Why {BRAND_NAME}
         </h2>
         <ul className="mt-3 space-y-2">
           {WHY_LINES.map((line) => (
@@ -191,7 +192,7 @@ export function YouScreen() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs leading-5 text-ink-faint">Stockwise shares factual information from company filings. It does not give investment advice.</p>
+        <p className="mt-3 text-xs leading-5 text-ink-faint">{BRAND_NAME} shares factual information from company filings. It does not give investment advice.</p>
         <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 w-full">
           Read the case
         </a>

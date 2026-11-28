@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ResearchScreen } from "@/components/research/ResearchScreen";
+import { BRAND_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Research · Stockwise" };
+export const metadata: Metadata = { title: `Research · ${BRAND_NAME}` };
 
 export default function ResearchPage() {
   return (

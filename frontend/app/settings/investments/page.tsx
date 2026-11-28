@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InvestmentsScreen } from "@/components/investments/InvestmentsScreen";
+import { BRAND_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "My investments · Stockwise" };
+export const metadata: Metadata = { title: `My investments · ${BRAND_NAME}` };
 
 export default function InvestmentsPage() {
   return (

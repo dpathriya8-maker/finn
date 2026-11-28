@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ExpertsScreen } from "@/components/experts/ExpertsScreen";
+import { BRAND_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Experts · Stockwise" };
+export const metadata: Metadata = { title: `Experts · ${BRAND_NAME}` };
 
 export default function ExpertsPage() {
   return (
